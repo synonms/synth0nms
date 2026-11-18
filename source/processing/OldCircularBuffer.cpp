@@ -1,6 +1,6 @@
-#include "CircularBuffer.h"
+#include "OldCircularBuffer.h"
 
-void CircularBuffer::storeBlock(juce::AudioBuffer<float>& audioBuffer)
+void OldCircularBuffer::storeBlock(juce::AudioBuffer<float>& audioBuffer)
 {
     const int audioBufferSize = audioBuffer.getNumSamples();
     const int circularBufferSize = getNumSamples();
@@ -29,7 +29,7 @@ void CircularBuffer::storeBlock(juce::AudioBuffer<float>& audioBuffer)
     m_writePosition %= circularBufferSize;
 }
 
-juce::AudioBuffer<float> CircularBuffer::readBlock(const int startPositionOffset, const int numSamplesToRead) const
+juce::AudioBuffer<float> OldCircularBuffer::readBlock(const int startPositionOffset, const int numSamplesToRead) const
 {
     const int circularBufferSize = getNumSamples();
     const int numChannels = getNumChannels();

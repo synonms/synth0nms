@@ -1,9 +1,9 @@
 #pragma once
 
-#include "PluginProcessor.h"
-#include "ui/SynthesiserComponent.h"
-
 #include <juce_audio_utils/juce_audio_utils.h>
+
+#include "../processing/Synth0nmsAudioProcessor.h"
+#include "Synth0nmsLookAndFeel.h"
 
 //==============================================================================
 /**
@@ -21,8 +21,7 @@ public:
 
 private:
     Synth0nmsAudioProcessor& m_audioProcessor;
-
-    SynthesiserComponent m_synthesiserComponent;
+    Synth0nmsLookAndFeel lookAndFeel;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Synth0nmsAudioProcessorEditor)
 };

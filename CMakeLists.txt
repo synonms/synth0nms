@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 4.0)
 
 set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -53,7 +53,19 @@ target_link_libraries(${TARGET} PRIVATE
     juce::juce_graphics
     juce::juce_gui_basics
     juce::juce_gui_extra
+
+    # Recommended: Link static runtime for easier distribution
+    juce::juce_recommended_config_flags
+    juce::juce_recommended_lto_flags
+    juce::juce_recommended_warning_flags
 )
+
+## Add assets
+juce_add_binary_data(Assets SOURCES
+    assets/images/candidate-rosette.charcoal.png
+    assets/images/candidate-text.charcoal.png
+)
+target_link_libraries(${TARGET} PRIVATE Assets)
 
 # Include JUCE modules for CLion IDE indexing
 target_include_directories(${TARGET} PRIVATE

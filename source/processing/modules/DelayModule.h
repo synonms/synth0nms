@@ -4,12 +4,12 @@
 #include <juce_dsp/juce_dsp.h>
 
 #include "ISoundModule.h"
-#include "../CircularBuffer.h"
+#include "../OldCircularBuffer.h"
 
 class DelayModule : public ISoundModule
 {
 public:
-    DelayModule(CircularBuffer& circularBuffer);
+    DelayModule(OldCircularBuffer& circularBuffer);
     virtual ~DelayModule() = default;
 
     // ISoundModule
@@ -23,7 +23,7 @@ public:
     }
 
 private:
-    CircularBuffer& m_circularBuffer;
+    OldCircularBuffer& m_circularBuffer;
     float m_sampleRate {44100};
     float m_delayInSeconds { 0.5f };
     float m_intensity {0.5f};

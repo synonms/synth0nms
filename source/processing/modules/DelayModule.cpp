@@ -1,6 +1,6 @@
 #include "DelayModule.h"
 
-DelayModule::DelayModule(CircularBuffer& circularBuffer)
+DelayModule::DelayModule(OldCircularBuffer& circularBuffer)
     : m_circularBuffer(circularBuffer)
 {
 }
