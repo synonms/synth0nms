@@ -3,35 +3,26 @@
 #include <cmath>
 #include <numbers>
 
-void PolyBlepOscillator::setSampleRate(const double sampleRate)
+void PolyBlepOscillator::initialise(const juce::dsp::ProcessSpec& processSpec)
 {
-    this->sampleRate = sampleRate;
+    m_sampleRate = processSpec.sampleRate;
     updateIncrement();
-}
-
-void PolyBlepOscillator::setFrequency(const double frequencyHz)
-{
-    this->frequency = frequencyHz;
-    updateIncrement();
-}
-
-void PolyBlepOscillator::setWaveForm(const WaveForm waveform)
-{
-    this->currentWaveform = waveform;
 }
 
 float PolyBlepOscillator::getNextSample()
 {
-    if (std::abs(targetIncrement - phaseIncrement) > 0.0000001)
+    if (!m_isEnabled) return 0.0f;
+
+    if (std::abs(m_targetIncrement - m_phaseIncrement) > 0.0000001)
     {
-        phaseIncrement += (targetIncrement - phaseIncrement) * smoothingFactor;
+        m_phaseIncrement += (m_targetIncrement - m_phaseIncrement) * m_smoothingFactor;
     }
 
-    double t = phase;
-    double dt = phaseIncrement;
+    double t = m_phase;
+    double dt = m_phaseIncrement;
     float output = 0;
 
-    switch (currentWaveform)
+    switch (m_currentWaveform)
     {
         case WaveForm::Sine:
             output = (float)std::sin(t * 2.0 * std::numbers::pi);
@@ -58,18 +49,37 @@ float PolyBlepOscillator::getNextSample()
     }
 
     // Advance phase
-    phase += phaseIncrement;
-    if (phase >= 1.0)
+    m_phase += m_phaseIncrement;
+    if (m_phase >= 1.0)
     {
-        phase -= 1.0;
+        m_phase -= 1.0;
     }
 
     return output;
 }
 
+
+void PolyBlepOscillator::setSampleRate(const double sampleRate)
+{
+    m_sampleRate = sampleRate;
+    updateIncrement();
+}
+
+void PolyBlepOscillator::setFrequency(const double frequencyHz)
+{
+    m_frequency = frequencyHz;
+    updateIncrement();
+}
+
+void PolyBlepOscillator::setWaveForm(const WaveForm waveform)
+{
+    m_currentWaveform = waveform;
+}
+
+
 void PolyBlepOscillator::updateIncrement()
 {
-    double nextInc = frequency / sampleRate;
+    double nextInc = m_frequency / m_sampleRate;
 
     // Clamp to prevent Nyquist explosion if frequency is too high
     // Usually capped at sampleRate / 2, or slightly lower
@@ -78,7 +88,7 @@ void PolyBlepOscillator::updateIncrement()
         nextInc = 0.5;
     }
 
-    targetIncrement = nextInc;
+    m_targetIncrement = nextInc;
 }
 
 double PolyBlepOscillator::polyBlep(double t, const double dt)

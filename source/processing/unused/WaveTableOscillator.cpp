@@ -1,4 +1,5 @@
 #include "WaveTableOscillator.h"
+
 #include <cmath>
 
 WaveTableOscillator::WaveTableOscillator(std::vector<float> waveTable, const double sampleRate)

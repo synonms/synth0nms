@@ -1,6 +1,6 @@
 #include "FilterComponent.h"
 
-FilterComponent::FilterComponent(StateParameters& stateParameters, const std::string& parameterPrefix)
+FilterComponent::FilterComponent(Synth0nmsAudioProcessor& audioProcessor, const std::string& parameterPrefix)
 {
     juce::StringArray filterTypes { "lowpass", "bandpass", "highpass" };
     m_filterTypeComboBox.addItemList(filterTypes, 1);
@@ -9,16 +9,8 @@ FilterComponent::FilterComponent(StateParameters& stateParameters, const std::st
     setSliderParams(m_cutoffSlider, m_cutoffLabel);
     setSliderParams(m_resonanceSlider, m_resonanceLabel);
 
-    stateParameters.addChoiceParameter(parameterPrefix + "TYPE", "Filter Type", juce::StringArray { "lowpass", "bandpass", "highpass" }, 0);
-    stateParameters.addFloatParameter(parameterPrefix + "CUTOFF", "Filter Cutoff", juce::NormalisableRange<float> { 20.0f, 20000.0f, 0.1f, 0.6f }, 0 );
-    stateParameters.addFloatParameter(parameterPrefix + "RES", "Filter Resonance", juce::NormalisableRange<float> { 1.0f, 10.0f, 0.1f }, 1.0f );
-
-    stateParameters.registerComboBoxAttachment(parameterPrefix + "TYPE", m_filterTypeComboBox);
-    stateParameters.registerSliderAttachment(parameterPrefix + "CUTOFF", m_cutoffSlider);
-    stateParameters.registerSliderAttachment(parameterPrefix + "RES", m_resonanceSlider);
+    // TODO: Attachments
 }
-
-FilterComponent::~FilterComponent() = default;
 
 void FilterComponent::paint(juce::Graphics& graphics)
 {

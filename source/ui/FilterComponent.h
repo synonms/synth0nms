@@ -3,13 +3,13 @@
 #include <juce_gui_basics/juce_gui_basics.h>
 #include <juce_audio_utils/juce_audio_utils.h>
 
-#include "../StateParameters.h"
+#include "../processing/Synth0nmsAudioProcessor.h"
 
 class FilterComponent : public juce::Component
 {
 public:
-    FilterComponent(StateParameters& stateParameters, const std::string& parameterPrefix);
-    ~FilterComponent() override;
+    FilterComponent(Synth0nmsAudioProcessor& audioProcessor, const std::string& parameterPrefix);
+    ~FilterComponent() override = default;
 
     void paint(juce::Graphics& graphics) override;
     void resized() override;

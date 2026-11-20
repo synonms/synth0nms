@@ -2,12 +2,12 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
-#include "../StateParameters.h"
+#include "../processing/Synth0nmsAudioProcessor.h"
 
 class MasterComponent : public juce::Component
 {
 public:
-    MasterComponent(StateParameters& stateParameters);
+    MasterComponent(Synth0nmsAudioProcessor& audioProcessor);
     ~MasterComponent() override = default;
 
     void paint(juce::Graphics& graphics) override;

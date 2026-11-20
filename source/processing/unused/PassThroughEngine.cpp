@@ -1,8 +1,8 @@
 #include "PassThroughEngine.h"
 
 void PassThroughEngine::audioDeviceIOCallbackWithContext(const float * const *inputChannelData, int numInputChannels,
-    float * const *outputChannelData, int numOutputChannels, int numSamples,
-    const juce::AudioIODeviceCallbackContext &context)
+                                                         float * const *outputChannelData, int numOutputChannels, int numSamples,
+                                                         const juce::AudioIODeviceCallbackContext &context)
 {
     // Safety clear: Silence output first to prevent noise if logic fails.
     for (int i = 0; i < numInputChannels; i++)

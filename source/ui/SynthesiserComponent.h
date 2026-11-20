@@ -1,17 +1,14 @@
 #pragma once
 
-#include "AdsrComponent.h"
-#include "DelayComponent.h"
-#include "FilterComponent.h"
-#include "MasterComponent.h"
-#include "OscillatorComponent.h"
+#include <juce_audio_utils/juce_audio_utils.h>
 
-#include "../StateParameters.h"
+#include "ChannelComponent.h"
+#include "MasterComponent.h"
 
 class SynthesiserComponent : public juce::Component
 {
 public:
-    SynthesiserComponent(StateParameters& stateParameters, juce::MidiKeyboardState& keyboardState);
+    SynthesiserComponent(Synth0nmsAudioProcessor& audioProcessor);
     ~SynthesiserComponent() override = default;
 
     void paint(juce::Graphics& graphics) override;
@@ -23,13 +20,9 @@ public:
     }
 
 private:
-    OscillatorComponent m_oscillator1Component;
-    OscillatorComponent m_oscillator2Component;
-    OscillatorComponent m_oscillator3Component;
-    FilterComponent m_filter1Component;
-    FilterComponent m_filter2Component;
-    DelayComponent m_delayComponent;
-    AdsrComponent m_amplitudeAdsrComponent;
+    ChannelComponent m_channel1Component;
+    ChannelComponent m_channel2Component;
+    ChannelComponent m_channel3Component;
     MasterComponent m_masterComponent;
 
     juce::MidiKeyboardComponent m_keyboardComponent;

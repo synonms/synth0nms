@@ -7,7 +7,7 @@
 class MeterComponent : public juce::Component, public juce::Timer
 {
 public:
-    MeterComponent(Synth0nmsAudioProcessor& ap);
+    MeterComponent(Synth0nmsAudioProcessor& audioProcessor);
 
     void timerCallback() override;
     void paint(juce::Graphics& g) override;

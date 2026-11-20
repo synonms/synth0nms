@@ -3,6 +3,8 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <juce_core/juce_core.h>
 
+#include "Synthesiser.h"
+
 class Synth0nmsAudioProcessor : public juce::AudioProcessor
 {
 public:
@@ -30,6 +32,11 @@ public:
     const juce::String getProgramName (int index) override;
     void changeProgramName (int index, const juce::String& newName) override;
 
+    juce::AudioProcessorValueTreeState& getValueTreeState()
+    {
+        return m_apValueTreeState;
+    }
+
     juce::MidiKeyboardState& getKeyboardState()
     {
         return m_keyboardState;
@@ -45,26 +52,19 @@ protected:
 
 private:
     // Never access this in processBlock()!!
-    juce::AudioProcessorValueTreeState apvts;
-    // Cached pointers for fast access
-    std::atomic<float>* cutoffPtr = nullptr;
-    std::atomic<float>* resPtr = nullptr;
+    juce::AudioProcessorValueTreeState m_apValueTreeState;
+    juce::MidiKeyboardState m_keyboardState;
+
+    Synthesiser m_synthesiser;
+    double m_currentSampleRate = 44100;
 
     // Smoother to prevent zipper noise
     // Generally use 10-20ms for knobs
     // Don't use smoothing for instant changes like waveform selector or bypass toggle
-    juce::LinearSmoothedValue<float> cutoffSmoother;
+    // TODO: Add smoothing to all knobs
+    juce::LinearSmoothedValue<float> m_cutoffSmoother;
 
     static juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Synth0nmsAudioProcessor)
-
-    std::vector<float> intermediateBuffer;
-    double currentSampleRate = 44100;
-    float currentGain;
-
-    // Mock filter class for example
-    struct MockFilter { void reset(double sr) {} } smoothingFilter;
-
-    juce::MidiKeyboardState m_keyboardState;
 };

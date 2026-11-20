@@ -1,12 +1,10 @@
 #include "MasterComponent.h"
 
-MasterComponent::MasterComponent(StateParameters& stateParameters)
+MasterComponent::MasterComponent(Synth0nmsAudioProcessor& audioProcessor)
 {
     setSliderParams(m_gainSlider, m_gainLabel);
 
-    stateParameters.addFloatParameter("GAIN", "Gain", juce::NormalisableRange<float> { 0.0f, 1.0f, 0.01 }, 0.5f );
-
-    stateParameters.registerSliderAttachment("GAIN", m_gainSlider);
+    // TODO: Attachments
 }
 
 void MasterComponent::paint(juce::Graphics& graphics)

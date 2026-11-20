@@ -7,9 +7,9 @@ Synth0nmsAudioProcessor::Synth0nmsAudioProcessor()
     : AudioProcessor (BusesProperties()
         .withInput("Input", juce::AudioChannelSet::stereo(), true)
         .withOutput ("Output", juce::AudioChannelSet::stereo(), true))
-    , apvts(*this, nullptr, "PARAMETERS", createParameterLayout())
+    , m_apValueTreeState(*this, nullptr, "PARAMETERS", createParameterLayout())
+    , m_synthesiser(m_apValueTreeState)
 {
-    currentGain = 1.0f;
 }
 
 Synth0nmsAudioProcessor::~Synth0nmsAudioProcessor() = default;
@@ -30,7 +30,7 @@ juce::AudioProcessorEditor* Synth0nmsAudioProcessor::createEditor()
 void Synth0nmsAudioProcessor::getStateInformation (juce::MemoryBlock& destData)
 {
     // Snapshot the state
-    auto state = apvts.copyState();
+    auto state = m_apValueTreeState.copyState();
 
     // Convert value tree to XML
     std::unique_ptr<juce::XmlElement> xml(state.createXml());
@@ -50,10 +50,10 @@ void Synth0nmsAudioProcessor::setStateInformation (const void* data, int sizeInB
         int version = xmlState->getIntAttribute("version", 1);
 
         // Verify the XML matches our expected layout
-        if (xmlState->hasTagName(apvts.state.getType()))
+        if (xmlState->hasTagName(m_apValueTreeState.state.getType()))
         {
             // Replace the current APVTS state with the loaded state
-            apvts.replaceState(juce::ValueTree::fromXml(*xmlState));
+            m_apValueTreeState.replaceState(juce::ValueTree::fromXml(*xmlState));
         }
     }
 }
@@ -157,26 +157,9 @@ juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter ()
 
 void Synth0nmsAudioProcessor::prepareToPlay (const double sampleRate, const int samplesPerBlock)
 {
-    currentSampleRate = sampleRate;
+    m_currentSampleRate = sampleRate;
 
-    // Cache pointers to atomics (Do this ONCE, not per block)
-    cutoffPtr = apvts.getRawParameterValue("cutoff");
-    resPtr = apvts.getRawParameterValue("resonance");
-
-    // Initialise smoothing
-    // We want the filter to glide over 20ms to prevent zipper noise
-    cutoffSmoother.reset(sampleRate, 0.02);
-
-
-
-    // Resize buffers to the maximum block size
-    // Add a safety margin (e.g. +16 samples) if using SIMD
-    intermediateBuffer.resize(samplesPerBlock + 16);
-
-    // Reset DSP states (clear filters, delay lines)
-    // This prevents tail noise when sample rate changes
-    std::fill(intermediateBuffer.begin(), intermediateBuffer.end(), 0);
-    smoothingFilter.reset(sampleRate);
+    m_synthesiser.initialise(sampleRate, samplesPerBlock, 2); // TODO: Do we need to provide output channels?
 }
 
 void Synth0nmsAudioProcessor::processBlock (juce::AudioBuffer<float>& audioBuffer, juce::MidiBuffer& midiBuffer)
@@ -204,44 +187,15 @@ void Synth0nmsAudioProcessor::processBlock (juce::AudioBuffer<float>& audioBuffe
     }
 
     // 5. Detect playback discontinuity
-    if (shouldResetState())
-    {
-        resetDeepState();
-    }
+//    if (shouldResetState())
+//    {
+//        resetDeepState();
+//    }
 
-    // 6. Processing loop
-    for (int channel = 0; channel < totalNumInputChannels; ++channel)
-    {
-        auto* channelData = audioBuffer.getWritePointer(channel);
+    // Inject virtual keyboard events into the MIDI buffer
+    m_keyboardState.processNextMidiBuffer (midiBuffer, 0, audioBuffer.getNumSamples(), true);
 
-        if (channelData == nullptr) continue;
-
-//        float smoothedCutoff = cutoffSmoother.getNextValue();
-
-        // tptFilter.setParameters(smoothedCutoff, resonance);
-
-        // Access pre-allocated buffer safely
-        // Note: We use numSamples, not buffer size
-        for (int sample = 0; sample < numSamples; ++sample)
-        {
-            float in = channelData[sample];
-
-            // DSP logic...
-
-            float out = tptFilter.process(in);
-
-            // Bounds check output (sanity clamp)
-            // Prevents a filter explosion from blowing speakers
-            if (std::abs(out) > 10.0f)
-            {
-                out = 0.0f;
-            }
-
-            // Simple processing: Gain
-            channelData[sample] = out;
-        }
-    }
-
+    m_synthesiser.processBlock(audioBuffer, midiBuffer);
 
 
     // Calculate RMS of current block (assume stereo)
@@ -251,20 +205,6 @@ void Synth0nmsAudioProcessor::processBlock (juce::AudioBuffer<float>& audioBuffe
     // Store in atomic.  This is wait free.
     currentRmsLevelLeft.store(rmsLevelLeft);
     currentRmsLevelRight.store(rmsLevelRight);
-
-    // ...DSP processing...
-
-    // Read state
-    float targetCutoff = cutoffPtr->load();
-    float resonance = resPtr->load();
-
-    // Update smoother target
-    cutoffSmoother.setTargetValue(targetCutoff);
-
-    // Inject virtual keyboard events into the MIDI buffer
-    m_keyboardState.processNextMidiBuffer (midiBuffer, 0, audioBuffer.getNumSamples(), true);
-
-    // Process audio
 }
 
 void Synth0nmsAudioProcessor::releaseResources()
@@ -276,15 +216,55 @@ juce::AudioProcessorValueTreeState::ParameterLayout Synth0nmsAudioProcessor::cre
 {
     juce::AudioProcessorValueTreeState::ParameterLayout layout;
 
-    // Filter cutoff
-    // Range: 20Hz to 20kHz. Skew factor 0.3 provides logarithmic feel
-    auto cutoffRange = juce::NormalisableRange<float>(20.0f, 20000.0f, 1.0f, 0.3f);
-    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("cutoff", 1), "Cutoff Frequency", cutoffRange, 1000.0f));
+    // OSC params
+
+    layout.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("ch1IsOscEnabled", 1), "Osc enabled", true));
+    layout.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("ch2IsOscEnabled", 1), "Osc enabled", true));
+    layout.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("ch3IsOscEnabled", 1), "Osc enabled", true));
 
     // Waveform selector
     // Maps 0, 1, 2 to Sine, Saw, Square
-    juce::StringArray waves {"Sine", "Saw", "Square"};
-    layout.add(std::make_unique<juce::AudioParameterChoice>(juce::ParameterID("waveType", 1), "Oscillator Waveform", waves, 1));
+    juce::StringArray waves {"Sine", "Sawtooth", "Square", "Triangle"};
+    layout.add(std::make_unique<juce::AudioParameterChoice>(juce::ParameterID("ch1OscWaveForm", 1), "Osc Waveform", waves, 1));
+    layout.add(std::make_unique<juce::AudioParameterChoice>(juce::ParameterID("ch2OscWaveForm", 1), "Osc Waveform", waves, 1));
+    layout.add(std::make_unique<juce::AudioParameterChoice>(juce::ParameterID("ch3OscWaveForm", 1), "Osc Waveform", waves, 1));
+    // Frequency Hz
+    auto oscFrequencyRange = juce::NormalisableRange<float>(20.0f, 20000.0f, 1.0f, 0.3f);
+    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch1OscFrequency", 1), "Osc Frequency", oscFrequencyRange, 440.0f));
+    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch2OscFrequency", 1), "Osc Frequency", oscFrequencyRange, 440.0f));
+    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch3OscFrequency", 1), "Osc Frequency", oscFrequencyRange, 440.0f));
+    // Is frequency driven by input (keyboard) - NOTE: This should disable FREQ slider
+    layout.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("ch1OscHasKeyboard", 1), "Osc has Keyboard", true));
+    layout.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("ch2OscHasKeyboard", 1), "Osc has Keyboard", true));
+    layout.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("ch3OscHasKeyboard", 1), "Osc has Keyboard", true));
+    // Detune Cents
+    // 1 cent: 1/100th of a semitone (a tiny pitch shift)
+    // 100 cents: 1 semitone (e.g., C to C♯)
+    // 200 cents: 1 whole tone (2 semitones)
+    // 1,200 cents: 1 octave (12 semitones)
+    auto oscDetuneRange = juce::NormalisableRange<float>(-1200.0f, 1200.0f, 10.0f, 0.3f);
+    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch1DetuneCents", 1), "Osc Detune", oscDetuneRange, 0));
+    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch2DetuneCents", 1), "Osc Detune", oscDetuneRange, 0));
+    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch3DetuneCents", 1), "Osc Detune", oscDetuneRange, 0));
+    // Modulation
+    layout.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("ch1IsOscFreqLfo", 1), "Osc Freq Mod LFO", false));
+    layout.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("ch2IsOscFreqLfo", 1), "Osc Freq Mod LFO", false));
+    layout.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("ch3IsOscFreqLfo", 1), "Osc Freq Mod LFO", false));
+    layout.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("ch1IsOscFreqAdsr", 1), "Osc Freq Mod ADSR", false));
+    layout.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("ch2IsOscFreqAdsr", 1), "Osc Freq Mod ADSR", false));
+    layout.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("ch3IsOscFreqAdsr", 1), "Osc Freq Mod ADSR", false));
+    layout.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("ch1IsOscDetuneLfo", 1), "Osc Detune Mod LFO", false));
+    layout.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("ch2IsOscDetuneLfo", 1), "Osc Detune Mod LFO", false));
+    layout.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("ch3IsOscDetuneLfo", 1), "Osc Detune Mod LFO", false));
+    layout.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("ch1IsOscDetuneAdsr", 1), "Osc Detune Mod ADSR", false));
+    layout.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("ch2IsOscDetuneAdsr", 1), "Osc Detune Mod ADSR", false));
+    layout.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("ch3IsOscDetuneAdsr", 1), "Osc Detune Mod ADSR", false));
+
+    // Filter cutoff
+    // Range: 20Hz to 20kHz. Skew factor 0.3 provides logarithmic feel
+    auto cutoffRange = juce::NormalisableRange<float>(20.0f, 20000.0f, 1.0f, 0.3f);
+    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch1FilterCutoff", 1), "Cutoff Frequency", cutoffRange, 1000.0f));
+
 
     // Bypass switch
     layout.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("bypass", 1), "Bypass", false));

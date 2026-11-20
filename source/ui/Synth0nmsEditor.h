@@ -4,11 +4,9 @@
 
 #include "../processing/Synth0nmsAudioProcessor.h"
 #include "Synth0nmsLookAndFeel.h"
+#include "SynthesiserComponent.h"
 
-//==============================================================================
-/**
-*/
-class Synth0nmsAudioProcessorEditor : public juce::AudioProcessorEditor, juce::Timer
+class Synth0nmsAudioProcessorEditor : public juce::AudioProcessorEditor
 {
 public:
     Synth0nmsAudioProcessorEditor (Synth0nmsAudioProcessor&);
@@ -17,11 +15,11 @@ public:
     //==============================================================================
     void paint (juce::Graphics&) override;
     void resized() override;
-    void timerCallback() override;
 
 private:
     Synth0nmsAudioProcessor& m_audioProcessor;
-    Synth0nmsLookAndFeel lookAndFeel;
+    Synth0nmsLookAndFeel m_lookAndFeel;
+    SynthesiserComponent m_synthesiserComponent;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Synth0nmsAudioProcessorEditor)
 };

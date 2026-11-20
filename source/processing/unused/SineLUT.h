@@ -16,6 +16,3 @@ private:
     std::vector<float> data;
     int size = 2048;
 };
-
-
-#endif //SYNTH0NMS_SINELUT_H

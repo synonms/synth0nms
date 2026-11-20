@@ -3,13 +3,13 @@
 #include <juce_gui_basics/juce_gui_basics.h>
 #include <juce_audio_utils/juce_audio_utils.h>
 
-#include "../StateParameters.h"
+#include "../processing/Synth0nmsAudioProcessor.h"
 
 class AdsrComponent : public juce::Component
 {
 public:
-    AdsrComponent(StateParameters& stateParameters, const juce::String& parameterPrefix);
-    ~AdsrComponent() override;
+    AdsrComponent(Synth0nmsAudioProcessor& audioProcessor, const juce::String& parameterPrefix);
+    ~AdsrComponent() override = default;
 
     void paint(juce::Graphics& graphics) override;
     void resized() override;
