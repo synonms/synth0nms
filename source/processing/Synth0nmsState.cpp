@@ -225,6 +225,76 @@ juce::AudioProcessorValueTreeState::ParameterLayout Synth0nmsState::createParame
     ch3FilterResonance = ch3FilterResonanceParam.get();
     layout.add(std::move(ch3FilterResonanceParam));
 
+    // ADSR
+    auto attackRange = juce::NormalisableRange<float>(0.0f, 1.0f, 0.1f);
+    auto decayRange = juce::NormalisableRange<float>(0.0f, 1.0f, 0.1f);
+    auto sustainRange = juce::NormalisableRange<float>(0.0f, 1.0f, 0.1f);
+    auto releaseRange = juce::NormalisableRange<float>(0.0f, 4.0f, 0.1f);
+
+    auto ch1AttackParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch1" + ParameterIds::attack, 1), "Attack", attackRange, 0.1f);
+    ch1Attack = ch1AttackParam.get();
+    layout.add(std::move(ch1AttackParam));
+
+    auto ch1DecayParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch1" + ParameterIds::decay, 1), "Decay", decayRange, 0.1f);
+    ch1Decay = ch1DecayParam.get();
+    layout.add(std::move(ch1DecayParam));
+
+    auto ch1SustainParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch1" + ParameterIds::sustain, 1), "Sustain", sustainRange, 0.5f);
+    ch1Sustain = ch1SustainParam.get();
+    layout.add(std::move(ch1SustainParam));
+
+    auto ch1ReleaseParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch1" + ParameterIds::release, 1), "Release", releaseRange, 1.0f);
+    ch1Release = ch1ReleaseParam.get();
+    layout.add(std::move(ch1ReleaseParam));
+
+    auto ch2AttackParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch2" + ParameterIds::attack, 1), "Attack", attackRange, 0.1f);
+    ch2Attack = ch2AttackParam.get();
+    layout.add(std::move(ch2AttackParam));
+
+    auto ch2DecayParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch2" + ParameterIds::decay, 1), "Decay", decayRange, 0.1f);
+    ch2Decay = ch2DecayParam.get();
+    layout.add(std::move(ch2DecayParam));
+
+    auto ch2SustainParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch2" + ParameterIds::sustain, 1), "Sustain", sustainRange, 0.5f);
+    ch2Sustain = ch2SustainParam.get();
+    layout.add(std::move(ch2SustainParam));
+
+    auto ch2ReleaseParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch2" + ParameterIds::release, 1), "Release", releaseRange, 1.0f);
+    ch2Release = ch2ReleaseParam.get();
+    layout.add(std::move(ch2ReleaseParam));
+
+    auto ch3AttackParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch3" + ParameterIds::attack, 1), "Attack", attackRange, 0.1f);
+    ch3Attack = ch3AttackParam.get();
+    layout.add(std::move(ch3AttackParam));
+
+    auto ch3DecayParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch3" + ParameterIds::decay, 1), "Decay", decayRange, 0.1f);
+    ch3Decay = ch3DecayParam.get();
+    layout.add(std::move(ch3DecayParam));
+
+    auto ch3SustainParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch3" + ParameterIds::sustain, 1), "Sustain", sustainRange, 0.5f);
+    ch3Sustain = ch3SustainParam.get();
+    layout.add(std::move(ch3SustainParam));
+
+    auto ch3ReleaseParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch3" + ParameterIds::release, 1), "Release", releaseRange, 1.0f);
+    ch3Release = ch3ReleaseParam.get();
+    layout.add(std::move(ch3ReleaseParam));
+
+    // GAIN
+    auto gainRange = juce::NormalisableRange<float>(0.0f, 1.0f, 0.1f);
+
+    auto ch1GainParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch1" + ParameterIds::gain, 1), "Gain", gainRange, 1.0f);
+    ch1Gain = ch1GainParam.get();
+    layout.add(std::move(ch1GainParam));
+
+    auto ch2GainParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch2" + ParameterIds::gain, 1), "Gain", gainRange, 1.0f);
+    ch2Gain = ch2GainParam.get();
+    layout.add(std::move(ch2GainParam));
+
+    auto ch3GainParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch3" + ParameterIds::gain, 1), "Gain", gainRange, 1.0f);
+    ch3Gain = ch3GainParam.get();
+    layout.add(std::move(ch3GainParam));
+
+
 
     // Bypass switch
     layout.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("bypass", 1), "Bypass", false));

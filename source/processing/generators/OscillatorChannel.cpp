@@ -7,7 +7,6 @@ void OscillatorChannel::initialise(const juce::dsp::ProcessSpec& processSpec)
     m_lfo.initialise(processSpec);
     m_oscillatorA.initialise(processSpec);
     m_oscillatorB.initialise(processSpec);
-    m_modulationEnvelope.initialise(processSpec);
     m_filter.initialise(processSpec);
     m_amplitudeEnvelope.initialise(processSpec);
     m_gainStage.initialise(processSpec);
@@ -36,18 +35,10 @@ float OscillatorChannel::getNextSample()
         modulatedOscSample = (modulatedOscSample * (1.0f - m_lfoModDepth)) + (lfoSample * m_lfoModDepth);
     }
 
-    // ADSR sample is [0..1]
-    if (m_adsrModDepth > 0)
-    {
-        const float adsrSample = m_modulationEnvelope.getNextSample();
-        float adsrGain  = 1.0f - m_adsrModDepth  + m_adsrModDepth  * adsrSample;
-        modulatedOscSample = modulatedOscSample * adsrGain;
-    }
-
     // Filter (Shapes the tone per note)
     const float filteredOscSample = isFiltered ? m_filter.modifySample(modulatedOscSample) : modulatedOscSample;
     // Amplitude Envelope (ADSR) (Shapes the volume per note)
-    const float ampSample = isAmpModulated ? m_amplitudeEnvelope.getNextSample() : 1.0f;
+    const float ampSample = m_amplitudeEnvelope.getNextSample();
     const float ampedOscSample = filteredOscSample * ampSample;
     const float gainStagedOscSample = m_gainStage.modifySample(ampedOscSample);
 
@@ -61,8 +52,6 @@ void OscillatorChannel::startNote(int midiNoteNumber, float velocity, juce::Synt
     m_oscillatorA.setFrequency(frequencyHz);
     m_oscillatorB.setFrequency(frequencyHz);
 
-    m_modulationEnvelope.noteOn();
-
     m_amplitudeEnvelope.noteOn();
 
     m_gainStage.setVelocity(velocity);
@@ -73,7 +62,6 @@ void OscillatorChannel::stopNote(const float velocity, const bool allowTailOff)
     if (allowTailOff)
     {
         // Enter release phase. The voice stays active until ADSR finishes.
-        m_modulationEnvelope.noteOff();
         m_amplitudeEnvelope.noteOff();
 
         m_gainStage.setVelocity(velocity);

@@ -20,7 +20,10 @@ private:
     juce::Slider m_sustainSlider;
     juce::Slider m_releaseSlider;
 
-    void setSliderParams(juce::Slider& slider);
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_attackAttachment;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_decayAttachment;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_sustainAttachment;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_releaseAttachment;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(AdsrComponent)
 };

@@ -7,6 +7,8 @@ ChannelComponent::ChannelComponent(Synth0nmsAudioProcessor& audioProcessor, cons
     : m_lfoComponent(audioProcessor, parameterPrefix)
     , m_oscillatorComponent(audioProcessor, parameterPrefix)
     , m_filterComponent(audioProcessor, parameterPrefix)
+    , m_adsrComponent(audioProcessor, parameterPrefix)
+    , m_gainStageComponent(audioProcessor, parameterPrefix)
 {
     UiHelpers::configureToggleButton(m_isEnabledButton, "Enabled");
     m_isEnabledButton.setState(isEnabledByDefault ? juce::Button::ButtonState::buttonDown : juce::Button::ButtonState::buttonNormal);
@@ -15,6 +17,8 @@ ChannelComponent::ChannelComponent(Synth0nmsAudioProcessor& audioProcessor, cons
     addAndMakeVisible(m_lfoComponent);
     addAndMakeVisible(m_oscillatorComponent);
     addAndMakeVisible(m_filterComponent);
+    addAndMakeVisible(m_adsrComponent);
+    addAndMakeVisible(m_gainStageComponent);
 
     Synth0nmsState& state = audioProcessor.getState();
 
@@ -36,15 +40,17 @@ void ChannelComponent::resized()
     -----------------------------------
     | LFO | OSC | FILTER | ADSR | AMP |
     -----------------------------------
-       1     2      1       2      2
+       1     2      1       2      1
     */
 
     const auto bounds = getLocalBounds();
     const auto headerHeight = bounds.getHeight() / 5;
     const auto bodyHeight = bounds.getHeight() - headerHeight;
-    const auto columnWidth = bounds.getWidth() / 8;
+    const auto columnWidth = bounds.getWidth() / 7;
 
     m_lfoComponent.setBounds(bounds.getX(), bounds.getY() + headerHeight, columnWidth, bodyHeight);
     m_oscillatorComponent.setBounds(m_lfoComponent.getRight(), m_lfoComponent.getY(), columnWidth * 2, bodyHeight);
     m_filterComponent.setBounds(m_oscillatorComponent.getRight(), m_oscillatorComponent.getY(), columnWidth, bodyHeight);
+    m_adsrComponent.setBounds(m_filterComponent.getRight(), m_filterComponent.getY(), columnWidth * 2, bodyHeight);
+    m_gainStageComponent.setBounds(m_adsrComponent.getRight(), m_adsrComponent.getY(), columnWidth, bodyHeight);
 }

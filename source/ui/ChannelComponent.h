@@ -2,7 +2,9 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
+#include "AdsrComponent.h"
 #include "FilterComponent.h"
+#include "GainStageComponent.h"
 #include "LfoComponent.h"
 #include "OscillatorComponent.h"
 #include "../processing/Synth0nmsAudioProcessor.h"
@@ -24,4 +26,6 @@ private:
     LfoComponent m_lfoComponent;
     OscillatorComponent m_oscillatorComponent;
     FilterComponent m_filterComponent;
+    AdsrComponent m_adsrComponent;
+    GainStageComponent m_gainStageComponent;
 };

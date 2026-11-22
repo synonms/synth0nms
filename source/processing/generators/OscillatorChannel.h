@@ -25,7 +25,7 @@ public:
         m_lfo.setWaveForm(static_cast<PolyBlepOscillator::WaveForm>(lfoWaveformIndex));
     }
 
-    void updateOscillatorParameters(const bool hasKeyboard, const int waveformAIndex, const int waveformBIndex, const float waveformBlend, const double frequencyHz, const float detuneCents, const float lfoModDepth, const float adsrModDepth)
+    void updateOscillatorParameters(const bool hasKeyboard, const int waveformAIndex, const int waveformBIndex, const float waveformBlend, const double frequencyHz, const float detuneCents, const float lfoModDepth)
     {
         m_hasKeyboard = hasKeyboard;
         m_oscillatorA.setWaveForm(static_cast<PolyBlepOscillator::WaveForm>(waveformAIndex));
@@ -33,7 +33,6 @@ public:
         m_waveformBlend = waveformBlend;
         m_detuneCents = detuneCents;
         m_lfoModDepth = lfoModDepth;
-        m_adsrModDepth = adsrModDepth;
         if (!hasKeyboard)
         {
             // TODO: Apply detune
@@ -49,11 +48,19 @@ public:
         m_filter.setParameters(cutoffHz, resonance);
     }
 
+    void updateAdsrParameters(const float attackSec, const float decaySec, const float sustainLevel, const float releaseSec)
+    {
+        m_amplitudeEnvelope.setParameters(attackSec, decaySec, sustainLevel, releaseSec);
+    }
+
+    void updateGainParameters(const float gain)
+    {
+        m_gainStage.setMasterGain(gain);
+    }
 
     [[nodiscard]] bool isActive() const { return m_amplitudeEnvelope.isActive(); }
     bool isEnabled = true;
     bool isFiltered = false;
-    bool isAmpModulated = false;
 
 private:
     double m_sampleRate = 44100;
@@ -61,13 +68,11 @@ private:
     float m_waveformBlend = 0;
     float m_detuneCents = 0;
     float m_lfoModDepth = 0;
-    float m_adsrModDepth = 0;
 
-    // 1 Channel = OSC + LFO MOD + ADSR MOD + FILTER + ADSR AMP + GAIN
+    // 1 Channel = OSC + LFO MOD + FILTER + ADSR AMP + GAIN
     PolyBlepOscillator m_lfo;
     PolyBlepOscillator m_oscillatorA;
     PolyBlepOscillator m_oscillatorB;
-    ModEnvelope m_modulationEnvelope;
     TptFilter m_filter;
     ModEnvelope m_amplitudeEnvelope;
     GainStage m_gainStage;

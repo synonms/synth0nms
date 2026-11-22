@@ -27,6 +27,13 @@ public:
         static constexpr std::string filterType = "FilterType";
         static constexpr std::string filterCutoff = "FilterCutoff";
         static constexpr std::string filterResonance = "FilterResonance";
+
+        static constexpr std::string attack = "Attack";
+        static constexpr std::string decay = "Decay";
+        static constexpr std::string sustain = "Sustain";
+        static constexpr std::string release = "Release";
+
+        static constexpr std::string gain = "Gain";
     };
 
     juce::AudioParameterChoice* ch1LfoWaveform = nullptr;
@@ -46,6 +53,13 @@ public:
     juce::AudioParameterFloat* ch1FilterCutoff = nullptr;
     juce::AudioParameterFloat* ch1FilterResonance = nullptr;
 
+    juce::AudioParameterFloat* ch1Attack = nullptr;
+    juce::AudioParameterFloat* ch1Decay = nullptr;
+    juce::AudioParameterFloat* ch1Sustain = nullptr;
+    juce::AudioParameterFloat* ch1Release = nullptr;
+
+    juce::AudioParameterFloat* ch1Gain = nullptr;
+
     juce::AudioParameterChoice* ch2LfoWaveform = nullptr;
     juce::AudioParameterFloat* ch2LfoFrequency = nullptr;
 
@@ -63,6 +77,13 @@ public:
     juce::AudioParameterFloat* ch2FilterCutoff = nullptr;
     juce::AudioParameterFloat* ch2FilterResonance = nullptr;
 
+    juce::AudioParameterFloat* ch2Attack = nullptr;
+    juce::AudioParameterFloat* ch2Decay = nullptr;
+    juce::AudioParameterFloat* ch2Sustain = nullptr;
+    juce::AudioParameterFloat* ch2Release = nullptr;
+
+    juce::AudioParameterFloat* ch2Gain = nullptr;
+
     juce::AudioParameterChoice* ch3LfoWaveform = nullptr;
     juce::AudioParameterFloat* ch3LfoFrequency = nullptr;
 
@@ -79,6 +100,13 @@ public:
     juce::AudioParameterChoice* ch3FilterType = nullptr;
     juce::AudioParameterFloat* ch3FilterCutoff = nullptr;
     juce::AudioParameterFloat* ch3FilterResonance = nullptr;
+
+    juce::AudioParameterFloat* ch3Attack = nullptr;
+    juce::AudioParameterFloat* ch3Decay = nullptr;
+    juce::AudioParameterFloat* ch3Sustain = nullptr;
+    juce::AudioParameterFloat* ch3Release = nullptr;
+
+    juce::AudioParameterFloat* ch3Gain = nullptr;
 
 
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> addButtonAttachment(const juce::String& parameterId, juce::Button& button);
