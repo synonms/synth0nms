@@ -43,6 +43,13 @@ public:
         }
     }
 
+    void updateFilterParameters(const int filterTypeIndex, const float cutoffHz, const float resonance)
+    {
+        m_filter.setMode(static_cast<TptFilter::Mode>(filterTypeIndex));
+        m_filter.setParameters(cutoffHz, resonance);
+    }
+
+
     [[nodiscard]] bool isActive() const { return m_amplitudeEnvelope.isActive(); }
     bool isEnabled = true;
     bool isFiltered = false;

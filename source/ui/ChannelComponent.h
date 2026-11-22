@@ -2,6 +2,8 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
+#include "FilterComponent.h"
+#include "LfoComponent.h"
 #include "OscillatorComponent.h"
 #include "../processing/Synth0nmsAudioProcessor.h"
 
@@ -19,5 +21,7 @@ private:
 
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> m_isEnabledAttachment;
 
+    LfoComponent m_lfoComponent;
     OscillatorComponent m_oscillatorComponent;
+    FilterComponent m_filterComponent;
 };

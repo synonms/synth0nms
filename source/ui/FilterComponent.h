@@ -23,5 +23,7 @@ private:
     juce::Slider m_resonanceSlider;
     juce::Label m_resonanceLabel {"RESONANCELABEL", "Resonance"};
 
-    void setSliderParams(juce::Slider& slider, juce::Label& label);
+    std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> m_filterTypeAttachment;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_cutoffAttachment;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_resonanceAttachment;
 };

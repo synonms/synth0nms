@@ -1,54 +1,52 @@
 #include "FilterComponent.h"
 
+#include "UiHelpers.h"
+
 FilterComponent::FilterComponent(Synth0nmsAudioProcessor& audioProcessor, const std::string& parameterPrefix)
 {
     juce::StringArray filterTypes { "lowpass", "bandpass", "highpass" };
     m_filterTypeComboBox.addItemList(filterTypes, 1);
     addAndMakeVisible(m_filterTypeComboBox);
 
-    setSliderParams(m_cutoffSlider, m_cutoffLabel);
-    setSliderParams(m_resonanceSlider, m_resonanceLabel);
+    UiHelpers::configureVerticalSlider(m_cutoffSlider);
+    addAndMakeVisible(m_cutoffSlider);
+    UiHelpers::configureVerticalSlider(m_resonanceSlider);
+    addAndMakeVisible(m_resonanceSlider);
 
-    // TODO: Attachments
+    Synth0nmsState& state = audioProcessor.getState();
+
+    m_filterTypeAttachment = state.addComboBoxAttachment(parameterPrefix + Synth0nmsState::ParameterIds::filterType, m_filterTypeComboBox);
+    m_cutoffAttachment = state.addSliderAttachment(parameterPrefix + Synth0nmsState::ParameterIds::filterCutoff, m_cutoffSlider);
+    m_resonanceAttachment = state.addSliderAttachment(parameterPrefix + Synth0nmsState::ParameterIds::filterResonance, m_resonanceSlider);
 }
 
 void FilterComponent::paint(juce::Graphics& graphics)
 {
-    graphics.fillAll(juce::Colours::ivory);
+    graphics.fillAll(juce::Colours::orange);
     graphics.setColour(juce::Colours::black);
     graphics.drawRect(getLocalBounds());
 }
 
 void FilterComponent::resized()
 {
-    const juce::Rectangle<int> bounds = getLocalBounds().reduced(10);
-    const int padding = 10;
-    const int width = bounds.getWidth() - (padding * 2);
-    const int height = 40;
-    const int x = 0 + padding;
-    const int y = 0 + padding;
+    /*
+    ------------------------------
+    |             | CUTOFF | RES |
+    | WAVEFORM    |   ^    |  ^  |
+    |             |   v    |  v  |
+    ------------------------------
+          2           1       1
+    */
 
-    m_filterTypeComboBox.setBounds (x, y, width, height);
+    auto padding = 10;
+    auto bounds = getLocalBounds().reduced(padding);
+    auto headerHeight = bounds.getHeight() / 4;
+    auto bodyHeight = bounds.getHeight() - headerHeight;
+    auto columnWidth = bounds.getWidth() / 4;
+    auto comboBoxHeight = 40;
 
-    const int fmBlockTop = m_filterTypeComboBox.getBottom() + padding;
-    const int fmBlockWidth = 200;
-    const int fmLabelHeight = 40;
-    const int fmDialHeight = 100;
+    m_filterTypeComboBox.setBounds(bounds.getX(), bounds.getY() + headerHeight, columnWidth * 2, comboBoxHeight);
 
-    m_cutoffLabel.setBounds (x, fmBlockTop, fmBlockWidth, fmLabelHeight);
-    m_cutoffSlider.setBounds (m_cutoffLabel.getX(), m_cutoffLabel.getBottom() + padding, fmBlockWidth, fmDialHeight);
-
-    m_resonanceLabel.setBounds (m_cutoffLabel.getRight() + padding, fmBlockTop, fmBlockWidth, fmLabelHeight);
-    m_resonanceSlider.setBounds (m_resonanceLabel.getX(), m_resonanceLabel.getBottom() + padding, fmBlockWidth, fmDialHeight);
-}
-
-void FilterComponent::setSliderParams(juce::Slider& slider, juce::Label& label)
-{
-    slider.setSliderStyle (juce::Slider::SliderStyle::RotaryHorizontalVerticalDrag);
-    slider.setTextBoxStyle(juce::Slider::TextBoxBelow, true, 100, 25);
-    addAndMakeVisible(slider);
-
-    label.setColour (juce::Label::ColourIds::textColourId, juce::Colours::black);
-    label.setJustificationType(juce::Justification::centred);
-    addAndMakeVisible(label);
+    m_cutoffSlider.setBounds(bounds.getX() + columnWidth * 2, bounds.getY() + headerHeight, columnWidth, bodyHeight);
+    m_resonanceSlider.setBounds(bounds.getX() + columnWidth * 3, bounds.getY() + headerHeight, columnWidth, bodyHeight);
 }
