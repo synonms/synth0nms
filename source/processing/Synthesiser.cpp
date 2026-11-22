@@ -5,8 +5,8 @@
 
 #include <juce_dsp/juce_dsp.h>
 
-Synthesiser::Synthesiser(juce::AudioProcessorValueTreeState& apValueTreeState)
-    : m_apValueTreeState(apValueTreeState)
+Synthesiser::Synthesiser(Synth0nmsState& state)
+    : m_state(state)
 {
     addSound(new SynthSound());
     addVoice(new SynthVoice());
@@ -30,20 +30,50 @@ void Synthesiser::initialise (const double sampleRate, const int samplesPerBlock
             voice->initialise(processSpec);
         }
     }
-
-    // TODO: Cache pointers to atomics (Do this ONCE, not per block)
-//    m_cutoffPtr = m_apValueTreeState.getRawParameterValue("cutoff");
-//    m_resPtr = m_apValueTreeState.getRawParameterValue("resonance");
 }
 
 void Synthesiser::processBlock (juce::AudioBuffer<float>& audioBuffer, const juce::MidiBuffer& midiBuffer)
 {
-    // TODO: Resolve apvts parameter values
+    bool ch1IsEnabled = m_state.ch1IsEnabled->get();
+    bool ch1HasKeyboard = m_state.ch1HasKeyboard->get();
+    int ch1OscAWaveForm = m_state.ch1OscAWaveform->getIndex();
+    int ch1OscBWaveForm = m_state.ch1OscBWaveform->getIndex();
+    float ch1WaveformBlend = m_state.ch1OscWaveformBlend->get();
+    float ch1OscFrequency = m_state.ch1OscFrequency->get();
+    float ch1OscDetuneCents = m_state.ch1OscDetuneCents->get();
+    float ch1OscLfoModDepth = m_state.ch1OscLfoModDepth->get();
+    float ch1OscAdsrModDepth = m_state.ch1OscAdsrModDepth->get();
+
+    bool ch2IsEnabled = m_state.ch1IsEnabled->get();
+    bool ch2HasKeyboard = m_state.ch1HasKeyboard->get();
+    int ch2OscAWaveForm = m_state.ch1OscAWaveform->getIndex();
+    int ch2OscBWaveForm = m_state.ch1OscBWaveform->getIndex();
+    float ch2WaveformBlend = m_state.ch1OscWaveformBlend->get();
+    float ch2OscFrequency = m_state.ch1OscFrequency->get();
+    float ch2OscDetuneCents = m_state.ch1OscDetuneCents->get();
+    float ch2OscLfoModDepth = m_state.ch1OscLfoModDepth->get();
+    float ch2OscAdsrModDepth = m_state.ch1OscAdsrModDepth->get();
+
+    bool ch3IsEnabled = m_state.ch1IsEnabled->get();
+    bool ch3HasKeyboard = m_state.ch1HasKeyboard->get();
+    int ch3OscAWaveForm = m_state.ch1OscAWaveform->getIndex();
+    int ch3OscBWaveForm = m_state.ch1OscBWaveform->getIndex();
+    float ch3WaveformBlend = m_state.ch1OscWaveformBlend->get();
+    float ch3OscFrequency = m_state.ch1OscFrequency->get();
+    float ch3OscDetuneCents = m_state.ch1OscDetuneCents->get();
+    float ch3OscLfoModDepth = m_state.ch1OscLfoModDepth->get();
+    float ch3OscAdsrModDepth = m_state.ch1OscAdsrModDepth->get();
 
     for (int i = 0; i < getNumVoices(); ++i) {
         if (auto* voice = dynamic_cast<SynthVoice*>(getVoice(i)))
         {
-            // TODO: Update voice parameters
+            // TODO:
+            voice->channel1.isEnabled = ch1IsEnabled;
+            voice->channel1.updateOscillatorParameters(ch1HasKeyboard, ch1OscAWaveForm, ch1OscBWaveForm, ch1WaveformBlend, ch1OscFrequency, ch1OscDetuneCents, ch1OscLfoModDepth, ch1OscAdsrModDepth);
+            voice->channel2.isEnabled = ch2IsEnabled;
+            voice->channel2.updateOscillatorParameters(ch2HasKeyboard, ch2OscAWaveForm, ch2OscBWaveForm, ch2WaveformBlend, ch2OscFrequency, ch2OscDetuneCents, ch2OscLfoModDepth, ch2OscAdsrModDepth);
+            voice->channel3.isEnabled = ch3IsEnabled;
+            voice->channel3.updateOscillatorParameters(ch3HasKeyboard, ch3OscAWaveForm, ch3OscBWaveForm, ch3WaveformBlend, ch3OscFrequency, ch3OscDetuneCents, ch3OscLfoModDepth, ch3OscAdsrModDepth);
         }
     }
 

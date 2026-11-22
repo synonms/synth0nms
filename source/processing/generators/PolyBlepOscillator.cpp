@@ -11,8 +11,6 @@ void PolyBlepOscillator::initialise(const juce::dsp::ProcessSpec& processSpec)
 
 float PolyBlepOscillator::getNextSample()
 {
-    if (!m_isEnabled) return 0.0f;
-
     if (std::abs(m_targetIncrement - m_phaseIncrement) > 0.0000001)
     {
         m_phaseIncrement += (m_targetIncrement - m_phaseIncrement) * m_smoothingFactor;
@@ -61,12 +59,16 @@ float PolyBlepOscillator::getNextSample()
 
 void PolyBlepOscillator::setSampleRate(const double sampleRate)
 {
+    if (std::abs(sampleRate - m_sampleRate) < 1) return;
+
     m_sampleRate = sampleRate;
     updateIncrement();
 }
 
 void PolyBlepOscillator::setFrequency(const double frequencyHz)
 {
+    if (std::abs(frequencyHz - m_frequency) < 1) return;
+
     m_frequency = frequencyHz;
     updateIncrement();
 }

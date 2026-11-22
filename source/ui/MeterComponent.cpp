@@ -31,17 +31,19 @@ void MeterComponent::timerCallback()
     }
 }
 
-void MeterComponent::paint(juce::Graphics &g)
+void MeterComponent::paint(juce::Graphics& graphics)
 {
+    graphics.fillAll(juce::Colours::darkred);
+
     auto bounds = getLocalBounds().toFloat();
 
     auto width = (bounds.getWidth() / 2) - 10;
     float heightLeft = bounds.getHeight() * currentLevelLeft;
     float heightRight = bounds.getHeight() * currentLevelRight;
 
-    g.setColour(juce::Colours::green);
+    graphics.setColour(juce::Colours::green);
 
-    g.fillRect(bounds.removeFromBottom(heightLeft).removeFromLeft(width));
-    g.fillRect(bounds.removeFromBottom(heightRight).removeFromRight(width));
+    graphics.fillRect(bounds.removeFromBottom(heightLeft).removeFromLeft(width));
+    graphics.fillRect(bounds.removeFromBottom(heightRight).removeFromRight(width));
 }
 

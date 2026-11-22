@@ -1,0 +1,67 @@
+#pragma once
+
+#include "ISampleGenerator.h"
+
+#include "ModEnvelope.h"
+#include "PolyBlepOscillator.h"
+#include "../modifiers/GainStage.h"
+#include "../modifiers/TptFilter.h"
+
+class OscillatorChannel : public ISampleGenerator
+{
+public:
+    virtual ~OscillatorChannel() = default;
+
+    // ISampleGenerator
+    void initialise(const juce::dsp::ProcessSpec& processSpec) override;
+    float getNextSample() override;
+
+    void startNote (int midiNoteNumber, float velocity, juce::SynthesiserSound* sound, int currentPitchWheelPosition);
+    void stopNote (float velocity, bool allowTailOff);
+
+    void updateLfoParameters(const int lfoWaveformIndex, const float lfoFrequencyHz)
+    {
+        m_lfo.setFrequency(lfoFrequencyHz);
+        m_lfo.setWaveForm(static_cast<PolyBlepOscillator::WaveForm>(lfoWaveformIndex));
+    }
+
+    void updateOscillatorParameters(const bool hasKeyboard, const int waveformAIndex, const int waveformBIndex, const float waveformBlend, const double frequencyHz, const float detuneCents, const float lfoModDepth, const float adsrModDepth)
+    {
+        m_hasKeyboard = hasKeyboard;
+        m_oscillatorA.setWaveForm(static_cast<PolyBlepOscillator::WaveForm>(waveformAIndex));
+        m_oscillatorB.setWaveForm(static_cast<PolyBlepOscillator::WaveForm>(waveformBIndex));
+        m_waveformBlend = waveformBlend;
+        m_detuneCents = detuneCents;
+        m_lfoModDepth = lfoModDepth;
+        m_adsrModDepth = adsrModDepth;
+        if (!hasKeyboard)
+        {
+            // TODO: Apply detune
+            m_oscillatorA.setFrequency(frequencyHz);
+            m_oscillatorB.setFrequency(frequencyHz);
+            m_gainStage.setVelocity(1);
+        }
+    }
+
+    [[nodiscard]] bool isActive() const { return m_amplitudeEnvelope.isActive(); }
+    bool isEnabled = true;
+    bool isFiltered = false;
+    bool isAmpModulated = false;
+
+private:
+    double m_sampleRate = 44100;
+    bool m_hasKeyboard = true;
+    float m_waveformBlend = 0;
+    float m_detuneCents = 0;
+    float m_lfoModDepth = 0;
+    float m_adsrModDepth = 0;
+
+    // 1 Channel = OSC + LFO MOD + ADSR MOD + FILTER + ADSR AMP + GAIN
+    PolyBlepOscillator m_lfo;
+    PolyBlepOscillator m_oscillatorA;
+    PolyBlepOscillator m_oscillatorB;
+    ModEnvelope m_modulationEnvelope;
+    TptFilter m_filter;
+    ModEnvelope m_amplitudeEnvelope;
+    GainStage m_gainStage;
+};

@@ -15,5 +15,9 @@ public:
     void resized() override;
 
 private:
+    juce::TextButton m_isEnabledButton;
+
+    std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> m_isEnabledAttachment;
+
     OscillatorComponent m_oscillatorComponent;
 };

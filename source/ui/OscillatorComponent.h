@@ -8,30 +8,28 @@
 class OscillatorComponent : public juce::Component
 {
 public:
-    OscillatorComponent(Synth0nmsAudioProcessor& audioProcessor, const std::string& parameterPrefix, bool isEnabledByDefault);
+    OscillatorComponent(Synth0nmsAudioProcessor& audioProcessor, const std::string& parameterPrefix);
     ~OscillatorComponent() override = default;
 
     void paint(juce::Graphics& graphics) override;
     void resized() override;
 
 private:
-    juce::TextButton m_isEnabledButton;
-    juce::ComboBox m_waveformComboBox;
+    juce::TextButton m_hasKeyboardButton;
+    juce::ComboBox m_waveformAComboBox;
+    juce::ComboBox m_waveformBComboBox;
+    juce::Slider m_waveformBlendSlider;
     juce::Slider m_frequencySlider;
     juce::Slider m_detuneSlider;
-    juce::TextButton m_hasKeyboardButton;
-    juce::TextButton m_isFreqLfoModulatedButton;
-    juce::TextButton m_isFreqAdsrModulatedButton;
-    juce::TextButton m_isDetuneLfoModulatedButton;
-    juce::TextButton m_isDetuneAdsrModulatedButton;
+    juce::Slider m_lfoModDepthSlider;
+    juce::Slider m_adsrModDepthSlider;
 
-    std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> m_isEnabledAttachment;
-    std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> m_waveformAttachment;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> m_hasKeyboardAttachment;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> m_waveformAAttachment;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> m_waveformBAttachment;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_waveformBlendAttachment;
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_frequencyAttachment;
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_detuneAttachment;
-    std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> m_hasKeyboardAttachment;
-    std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> m_isFreqLfoModulatedAttachment;
-    std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> m_isFreqAdsrModulatedAttachment;
-    std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> m_isDetuneLfoModulatedAttachment;
-    std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> m_isDetuneAdsrModulatedAttachment;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_lfoModDepthAttachment;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_adsrModDepthAttachment;
 };

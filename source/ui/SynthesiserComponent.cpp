@@ -18,7 +18,7 @@ SynthesiserComponent::SynthesiserComponent(Synth0nmsAudioProcessor& audioProcess
 
 void SynthesiserComponent::paint(juce::Graphics& graphics)
 {
-    graphics.fillAll(juce::Colours::ivory);
+    graphics.fillAll(juce::Colours::black);
 }
 
 void SynthesiserComponent::resized()

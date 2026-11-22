@@ -1,23 +1,20 @@
 #pragma once
 
 #include <juce_audio_basics/juce_audio_basics.h>
-#include <juce_audio_processors/juce_audio_processors.h>
+
+#include "Synth0nmsState.h"
 
 class Synthesiser : public juce::Synthesiser
 {
 public:
-    Synthesiser(juce::AudioProcessorValueTreeState& apValueTreeState);
+    Synthesiser(Synth0nmsState& state);
 
     void initialise (double sampleRate, int samplesPerBlock, int numOutputChannels);
     void processBlock (juce::AudioBuffer<float>& audioBuffer, const juce::MidiBuffer& midiBuffer);
 
 private:
-    juce::AudioProcessorValueTreeState& m_apValueTreeState;
+    Synth0nmsState& m_state;
 
     double m_sampleRate = 44100;
-
-    // Cached pointers for fast access
-    std::atomic<float>* m_cutoffPtr = nullptr;
-    std::atomic<float>* m_resPtr = nullptr;
 };
 

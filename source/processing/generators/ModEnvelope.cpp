@@ -9,8 +9,6 @@ void ModEnvelope::initialise(const juce::dsp::ProcessSpec& processSpec)
 
 float ModEnvelope::getNextSample()
 {
-    if (!m_isEnabled) return 0.0f;
-
     switch (m_state)
     {
         case State::Idle:

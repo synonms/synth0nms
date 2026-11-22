@@ -13,7 +13,7 @@ struct FilterState
 class GarbageCollector
 {
 public:
-    void add(FilterState* state)
+    void add(FilterState* /*state*/)
     {
         // PLACEHOLDER
     }

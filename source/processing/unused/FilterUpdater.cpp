@@ -17,7 +17,7 @@ void FilterUpdater::updateParams(float newCutoff, float newRes)
     garbageBin.add(oldState);
 }
 
-void FilterUpdater::calculateCoefficients(FilterState *state)
+void FilterUpdater::calculateCoefficients(FilterState* /*state*/)
 {
     // TODO
 }

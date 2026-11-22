@@ -4,6 +4,7 @@
 #include <juce_core/juce_core.h>
 
 #include "Synthesiser.h"
+#include "Synth0nmsState.h"
 
 class Synth0nmsAudioProcessor : public juce::AudioProcessor
 {
@@ -32,15 +33,8 @@ public:
     const juce::String getProgramName (int index) override;
     void changeProgramName (int index, const juce::String& newName) override;
 
-    juce::AudioProcessorValueTreeState& getValueTreeState()
-    {
-        return m_apValueTreeState;
-    }
-
-    juce::MidiKeyboardState& getKeyboardState()
-    {
-        return m_keyboardState;
-    }
+    Synth0nmsState& getState() { return m_state; }
+    juce::MidiKeyboardState& getKeyboardState() { return m_keyboardState; }
 
     std::atomic<float> currentRmsLevelLeft {0.0f};
     std::atomic<float> currentRmsLevelRight {0.0f};
@@ -51,8 +45,7 @@ protected:
 #endif
 
 private:
-    // Never access this in processBlock()!!
-    juce::AudioProcessorValueTreeState m_apValueTreeState;
+    Synth0nmsState m_state;
     juce::MidiKeyboardState m_keyboardState;
 
     Synthesiser m_synthesiser;
@@ -63,8 +56,6 @@ private:
     // Don't use smoothing for instant changes like waveform selector or bypass toggle
     // TODO: Add smoothing to all knobs
     juce::LinearSmoothedValue<float> m_cutoffSmoother;
-
-    static juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Synth0nmsAudioProcessor)
 };
