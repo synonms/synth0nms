@@ -18,6 +18,7 @@ public:
     // ISampleGenerator
     void initialise(const juce::dsp::ProcessSpec& processSpec) override;
     float getNextSample() override;
+    float getNextSample(double frequencyMultiplier);
 
     void setSampleRate(double sampleRate);
     void setFrequency(double frequencyHz);

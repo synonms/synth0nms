@@ -1,5 +1,6 @@
 #include "PolyBlepOscillator.h"
 
+#include <algorithm>
 #include <cmath>
 #include <numbers>
 
@@ -11,13 +12,22 @@ void PolyBlepOscillator::initialise(const juce::dsp::ProcessSpec& processSpec)
 
 float PolyBlepOscillator::getNextSample()
 {
+    return getNextSample(1.0);
+}
+
+float PolyBlepOscillator::getNextSample(const double frequencyMultiplier)
+{
     if (std::abs(m_targetIncrement - m_phaseIncrement) > 0.0000001)
     {
         m_phaseIncrement += (m_targetIncrement - m_phaseIncrement) * m_smoothingFactor;
     }
+    else
+    {
+        m_phaseIncrement = m_targetIncrement;
+    }
 
-    double t = m_phase;
-    double dt = m_phaseIncrement;
+    const double t = m_phase;
+    const double dt = std::clamp(m_phaseIncrement * frequencyMultiplier, 0.0, 0.5);
     float output = 0;
 
     switch (m_currentWaveform)
@@ -47,7 +57,7 @@ float PolyBlepOscillator::getNextSample()
     }
 
     // Advance phase
-    m_phase += m_phaseIncrement;
+    m_phase += dt;
     if (m_phase >= 1.0)
     {
         m_phase -= 1.0;
@@ -67,7 +77,7 @@ void PolyBlepOscillator::setSampleRate(const double sampleRate)
 
 void PolyBlepOscillator::setFrequency(const double frequencyHz)
 {
-    if (std::abs(frequencyHz - m_frequency) < 1) return;
+    if (std::abs(frequencyHz - m_frequency) < 1e-6) return;
 
     m_frequency = frequencyHz;
     updateIncrement();

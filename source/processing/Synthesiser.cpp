@@ -111,19 +111,19 @@ void Synthesiser::processBlock (juce::AudioBuffer<float>& audioBuffer, const juc
         {
             voice->channel1.isEnabled = ch1IsEnabled;
             voice->channel1.updateLfoParameters(ch1LfoWaveform, ch1LfoFrequency);
-            voice->channel1.updateOscillatorParameters(ch1HasKeyboard, ch1OscAWaveForm, ch1OscBWaveForm, ch1WaveformBlend, ch1OscFrequency, ch1OscDetuneCents, ch1LfoFreqModDepth);
+            voice->channel1.updateOscillatorParameters(ch1HasKeyboard, ch1OscAWaveForm, ch1OscBWaveForm, ch1WaveformBlend, ch1OscFrequency, ch1OscDetuneCents, ch1LfoFreqModDepth, ch1LfoAmpModDepth);
             voice->channel1.updateFilterParameters(ch1FilterType, ch1FilterCutoff, ch1FilterResonance);
             voice->channel1.updateAdsrParameters(ch1Attack, ch1Decay, ch1Sustain, ch1Release);
             voice->channel1.updateGainParameters(ch1Gain);
             voice->channel2.isEnabled = ch2IsEnabled;
             voice->channel2.updateLfoParameters(ch2LfoWaveform, ch2LfoFrequency);
-            voice->channel2.updateOscillatorParameters(ch2HasKeyboard, ch2OscAWaveForm, ch2OscBWaveForm, ch2WaveformBlend, ch2OscFrequency, ch2OscDetuneCents, ch2LfoFreqModDepth);
+            voice->channel2.updateOscillatorParameters(ch2HasKeyboard, ch2OscAWaveForm, ch2OscBWaveForm, ch2WaveformBlend, ch2OscFrequency, ch2OscDetuneCents, ch2LfoFreqModDepth, ch2LfoAmpModDepth);
             voice->channel2.updateFilterParameters(ch2FilterType, ch2FilterCutoff, ch2FilterResonance);
             voice->channel2.updateAdsrParameters(ch2Attack, ch2Decay, ch2Sustain, ch2Release);
             voice->channel2.updateGainParameters(ch2Gain);
             voice->channel3.isEnabled = ch3IsEnabled;
             voice->channel3.updateLfoParameters(ch3LfoWaveform, ch3LfoFrequency);
-            voice->channel3.updateOscillatorParameters(ch3HasKeyboard, ch3OscAWaveForm, ch3OscBWaveForm, ch3WaveformBlend, ch3OscFrequency, ch3OscDetuneCents, ch3LfoFreqModDepth);
+            voice->channel3.updateOscillatorParameters(ch3HasKeyboard, ch3OscAWaveForm, ch3OscBWaveForm, ch3WaveformBlend, ch3OscFrequency, ch3OscDetuneCents, ch3LfoFreqModDepth, ch3LfoAmpModDepth);
             voice->channel3.updateFilterParameters(ch3FilterType, ch3FilterCutoff, ch3FilterResonance);
             voice->channel3.updateAdsrParameters(ch3Attack, ch3Decay, ch3Sustain, ch3Release);
             voice->channel3.updateGainParameters(ch3Gain);

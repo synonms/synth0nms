@@ -1,5 +1,7 @@
 #pragma once
 
+#include <cmath>
+
 #include "ISampleGenerator.h"
 
 #include "ModEnvelope.h"
@@ -31,12 +33,15 @@ public:
         m_oscillatorA.setWaveForm(static_cast<PolyBlepOscillator::WaveForm>(waveformAIndex));
         m_oscillatorB.setWaveForm(static_cast<PolyBlepOscillator::WaveForm>(waveformBIndex));
         m_waveformBlend = waveformBlend;
-        m_detuneCents = detuneCents;
+        if (std::abs(detuneCents - m_detuneCents) > 1e-6f)
+        {
+            m_detuneCents = detuneCents;
+            m_detuneMultiplier = (std::abs(m_detuneCents) > 1e-6f) ? std::exp2(static_cast<double>(m_detuneCents) / 1200.0) : 1.0;
+        }
         m_lfoFreqModDepth = lfoFreqModDepth;
         m_lfoAmpModDepth = lfoAmpModDepth;
         if (!hasKeyboard)
         {
-            // TODO: Apply detune
             m_oscillatorA.setFrequency(frequencyHz);
             m_oscillatorB.setFrequency(frequencyHz);
             m_gainStage.setVelocity(1);
@@ -64,10 +69,13 @@ public:
     bool isFiltered = false;
 
 private:
+    static constexpr double kMaxPitchModSemitones = 2.0; // +/- 2 semitones at full depth
+
     double m_sampleRate = 44100;
     bool m_hasKeyboard = true;
     float m_waveformBlend = 0;
     float m_detuneCents = 0;
+    double m_detuneMultiplier = 1.0;
     float m_lfoFreqModDepth = 0;
     float m_lfoAmpModDepth = 0;
 
