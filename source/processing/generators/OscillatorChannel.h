@@ -25,14 +25,15 @@ public:
         m_lfo.setWaveForm(static_cast<PolyBlepOscillator::WaveForm>(lfoWaveformIndex));
     }
 
-    void updateOscillatorParameters(const bool hasKeyboard, const int waveformAIndex, const int waveformBIndex, const float waveformBlend, const double frequencyHz, const float detuneCents, const float lfoModDepth)
+    void updateOscillatorParameters(const bool hasKeyboard, const int waveformAIndex, const int waveformBIndex, const float waveformBlend, const double frequencyHz, const float detuneCents, const float lfoFreqModDepth, const float lfoAmpModDepth)
     {
         m_hasKeyboard = hasKeyboard;
         m_oscillatorA.setWaveForm(static_cast<PolyBlepOscillator::WaveForm>(waveformAIndex));
         m_oscillatorB.setWaveForm(static_cast<PolyBlepOscillator::WaveForm>(waveformBIndex));
         m_waveformBlend = waveformBlend;
         m_detuneCents = detuneCents;
-        m_lfoModDepth = lfoModDepth;
+        m_lfoFreqModDepth = lfoFreqModDepth;
+        m_lfoAmpModDepth = lfoAmpModDepth;
         if (!hasKeyboard)
         {
             // TODO: Apply detune
@@ -67,7 +68,8 @@ private:
     bool m_hasKeyboard = true;
     float m_waveformBlend = 0;
     float m_detuneCents = 0;
-    float m_lfoModDepth = 0;
+    float m_lfoFreqModDepth = 0;
+    float m_lfoAmpModDepth = 0;
 
     // 1 Channel = OSC + LFO MOD + FILTER + ADSR AMP + GAIN
     PolyBlepOscillator m_lfo;

@@ -29,10 +29,10 @@ float OscillatorChannel::getNextSample()
 
     // Modulation
     // LFO sample is [-1..1]
-    if (m_lfoModDepth > 0)
+    if (m_lfoFreqModDepth > 0)
     {
         const float lfoSample = m_lfo.getNextSample();
-        modulatedOscSample = (modulatedOscSample * (1.0f - m_lfoModDepth)) + (lfoSample * m_lfoModDepth);
+        modulatedOscSample = (modulatedOscSample * (1.0f - m_lfoFreqModDepth)) + (lfoSample * m_lfoFreqModDepth);
     }
 
     // Filter (Shapes the tone per note)
