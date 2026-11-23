@@ -14,6 +14,8 @@ ChannelComponent::ChannelComponent(Synth0nmsAudioProcessor& audioProcessor, cons
     m_isEnabledButton.setState(isEnabledByDefault ? juce::Button::ButtonState::buttonDown : juce::Button::ButtonState::buttonNormal);
     addAndMakeVisible(m_isEnabledButton);
 
+    addAndMakeVisible(m_titleLabel);
+
     addAndMakeVisible(m_lfoComponent);
     addAndMakeVisible(m_oscillatorComponent);
     addAndMakeVisible(m_filterComponent);
@@ -28,8 +30,8 @@ ChannelComponent::ChannelComponent(Synth0nmsAudioProcessor& audioProcessor, cons
 void ChannelComponent::paint(juce::Graphics& graphics)
 {
     graphics.fillAll(juce::Colours::ivory);
-    graphics.setColour(juce::Colours::black);
-    graphics.drawRect(getLocalBounds());
+    graphics.setColour(juce::Colours::darkgrey);
+    graphics.fillRoundedRectangle(getLocalBounds().removeFromTop(UiHelpers::defaultTitleBarHeight).toFloat(), UiHelpers::defaultCornerSize);
 }
 
 void ChannelComponent::resized()
@@ -44,9 +46,13 @@ void ChannelComponent::resized()
     */
 
     const auto bounds = getLocalBounds();
+    const auto padding = 10;
     const auto headerHeight = bounds.getHeight() / 5;
     const auto bodyHeight = bounds.getHeight() - headerHeight;
     const auto columnWidth = bounds.getWidth() / 7;
+
+    m_isEnabledButton.setBounds(bounds.getX() + padding, bounds.getY() + padding, headerHeight * 4, headerHeight - (padding * 2));
+    m_titleLabel.setBounds(m_isEnabledButton.getRight() + padding, m_isEnabledButton.getY(), bounds.getWidth() - m_isEnabledButton.getWidth() - padding, m_isEnabledButton.getHeight());
 
     m_lfoComponent.setBounds(bounds.getX(), bounds.getY() + headerHeight, columnWidth, bodyHeight);
     m_oscillatorComponent.setBounds(m_lfoComponent.getRight(), m_lfoComponent.getY(), columnWidth * 2, bodyHeight);

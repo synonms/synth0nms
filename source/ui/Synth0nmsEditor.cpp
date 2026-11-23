@@ -1,5 +1,6 @@
 #include "Synth0nmsEditor.h"
 
+#include "UiHelpers.h"
 #include "../processing/Synth0nmsAudioProcessor.h"
 
 Synth0nmsAudioProcessorEditor::Synth0nmsAudioProcessorEditor (Synth0nmsAudioProcessor& audioProcessor)
@@ -7,10 +8,8 @@ Synth0nmsAudioProcessorEditor::Synth0nmsAudioProcessorEditor (Synth0nmsAudioProc
     , m_audioProcessor (audioProcessor)
     , m_synthesiserComponent (audioProcessor)
 {
-    // Make sure that before the constructor has finished, you've set the
-    // editor's size to whatever you need it to be.
-    setSize (2048, 1024);
-    setResizable(true, true);
+    setSize (UiHelpers::defaultWidth, UiHelpers::defaultHeight);
+    setResizable(false, true);
     setResizeLimits(1024, 512, 4096, 2048);
     getConstrainer()->setFixedAspectRatio(2.0f);
 //    setLookAndFeel(&m_lookAndFeel);

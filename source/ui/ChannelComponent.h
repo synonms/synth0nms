@@ -20,6 +20,7 @@ public:
 
 private:
     juce::TextButton m_isEnabledButton;
+    juce::Label m_titleLabel {"CHANNELLABEL", "Channel"};
 
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> m_isEnabledAttachment;
 
