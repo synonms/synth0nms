@@ -8,8 +8,11 @@ LfoComponent::LfoComponent(Synth0nmsAudioProcessor& audioProcessor, const std::s
     m_waveformComboBox.addItemList(functions, 1);
     addAndMakeVisible(m_waveformComboBox);
 
-    UiHelpers::configureVerticalSlider(m_frequencySlider);
+    UiHelpers::configureRotarySlider(m_frequencySlider);
     addAndMakeVisible(m_frequencySlider);
+
+    UiHelpers::configureLabel(m_frequencyLabel);
+    addAndMakeVisible(m_frequencyLabel);
 
     Synth0nmsState& state = audioProcessor.getState();
 
@@ -19,30 +22,28 @@ LfoComponent::LfoComponent(Synth0nmsAudioProcessor& audioProcessor, const std::s
 
 void LfoComponent::paint(juce::Graphics& graphics)
 {
-    graphics.fillAll(juce::Colours::darkred);
+//    graphics.setColour(juce::Colours::ivory);
+//    graphics.fillRoundedRectangle(getLocalBounds().toFloat(), UiHelpers::Layout::defaultCornerRadius);
     graphics.setColour(juce::Colours::black);
-    graphics.drawRect(getLocalBounds());
+    graphics.drawRoundedRectangle(getLocalBounds().toFloat(), UiHelpers::Layout::defaultCornerRadius, 1.0);
 }
 
 void LfoComponent::resized()
 {
     /*
-    ----------------------
-    |             | FREQ |
-    | WAVEFORM    |  ^   |
-    |             |  v   |
-    ----------------------
-         3           1
+    ------------
+    | WAVEFORM |
+    |    []    |
+    |    ()    |
+    |   FREQ   |
+    ------------
     */
 
-    auto padding = 10;
-    auto bounds = getLocalBounds().reduced(padding);
-    auto headerHeight = bounds.getHeight() / 4;
-    auto bodyHeight = bounds.getHeight() - headerHeight;
-    auto columnWidth = bounds.getWidth() / 4;
-    auto comboBoxHeight = 40;
+    const auto bounds = getLocalBounds().reduced(UiHelpers::Layout::defaultPadding);
+    const auto centerX = bounds.getX() + (bounds.getWidth() / 2);
+    const auto labelY = bounds.getHeight() - UiHelpers::Layout::defaultFooterHeight;
 
-    m_waveformComboBox.setBounds(bounds.getX(), bounds.getY() + headerHeight, columnWidth * 3, comboBoxHeight);
-
-    m_frequencySlider.setBounds(bounds.getX() + columnWidth * 3, bounds.getY() + headerHeight, columnWidth, bodyHeight);
+    m_waveformComboBox.setBounds(bounds.getX(), bounds.getY(), bounds.getWidth(), UiHelpers::Controls::defaultComboBoxHeight);
+    m_frequencySlider.setBounds(centerX - UiHelpers::Controls::defaultRotarySliderOffsetX, UiHelpers::Layout::defaultBodyControlsY, UiHelpers::Controls::defaultRotarySliderWidth, UiHelpers::Controls::defaultRotarySliderHeight);
+    m_frequencyLabel.setBounds(bounds.getX(), labelY, bounds.getWidth(), UiHelpers::Layout::defaultFooterHeight);
 }

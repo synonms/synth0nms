@@ -16,13 +16,17 @@ public:
 
 private:
     juce::TextButton m_hasKeyboardButton;
+
     juce::ComboBox m_waveformAComboBox;
     juce::ComboBox m_waveformBComboBox;
     juce::Slider m_waveformBlendSlider;
+
     juce::Slider m_frequencySlider;
+    juce::Label m_frequencyLabel { "lblFreq", "Freq" };
     juce::Slider m_detuneSlider;
+    juce::Label m_detuneLabel { "lblFreq", "Detune" };
     juce::Slider m_lfoFreqModDepthSlider;
-    juce::Slider m_lfoAmpModDepthSlider;
+    juce::Label m_lfoFreqModLabel { "lblLfoFreqMod", "LFO Mod" };
 
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> m_hasKeyboardAttachment;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> m_waveformAAttachment;
@@ -31,5 +35,4 @@ private:
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_frequencyAttachment;
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_detuneAttachment;
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_lfoFreqModDepthAttachment;
-    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_lfoAmpModDepthAttachment;
 };

@@ -8,7 +8,7 @@ Synth0nmsAudioProcessorEditor::Synth0nmsAudioProcessorEditor (Synth0nmsAudioProc
     , m_audioProcessor (audioProcessor)
     , m_synthesiserComponent (audioProcessor)
 {
-    setSize (UiHelpers::defaultWidth, UiHelpers::defaultHeight);
+    setSize (UiHelpers::Window::defaultWidth, UiHelpers::Window::defaultHeight);
     setResizable(false, true);
     setResizeLimits(1024, 512, 4096, 2048);
     getConstrainer()->setFixedAspectRatio(2.0f);

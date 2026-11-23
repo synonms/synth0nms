@@ -17,6 +17,8 @@ public:
         static constexpr std::string lfoFrequency = "LfoFrequency";
         static constexpr std::string lfoFreqModDepth = "LfoFreqModDepth";
         static constexpr std::string lfoAmpModDepth = "LfoAmpModDepth";
+        static constexpr std::string lfoCutoffModDepth = "LfoCutModDepth";
+        static constexpr std::string lfoResModDepth = "LfoResModDepth";
 
         static constexpr std::string oscAWaveform = "OscAWaveform";
         static constexpr std::string oscBWaveform = "OscBWaveform";
@@ -52,6 +54,8 @@ public:
     juce::AudioParameterChoice* ch1FilterType = nullptr;
     juce::AudioParameterFloat* ch1FilterCutoff = nullptr;
     juce::AudioParameterFloat* ch1FilterResonance = nullptr;
+    juce::AudioParameterFloat* ch1LfoCutoffModDepth = nullptr;
+    juce::AudioParameterFloat* ch1LfoResModDepth = nullptr;
 
     juce::AudioParameterFloat* ch1Attack = nullptr;
     juce::AudioParameterFloat* ch1Decay = nullptr;
@@ -76,6 +80,8 @@ public:
     juce::AudioParameterChoice* ch2FilterType = nullptr;
     juce::AudioParameterFloat* ch2FilterCutoff = nullptr;
     juce::AudioParameterFloat* ch2FilterResonance = nullptr;
+    juce::AudioParameterFloat* ch2LfoCutoffModDepth = nullptr;
+    juce::AudioParameterFloat* ch2LfoResModDepth = nullptr;
 
     juce::AudioParameterFloat* ch2Attack = nullptr;
     juce::AudioParameterFloat* ch2Decay = nullptr;
@@ -100,6 +106,8 @@ public:
     juce::AudioParameterChoice* ch3FilterType = nullptr;
     juce::AudioParameterFloat* ch3FilterCutoff = nullptr;
     juce::AudioParameterFloat* ch3FilterResonance = nullptr;
+    juce::AudioParameterFloat* ch3LfoCutoffModDepth = nullptr;
+    juce::AudioParameterFloat* ch3LfoResModDepth = nullptr;
 
     juce::AudioParameterFloat* ch3Attack = nullptr;
     juce::AudioParameterFloat* ch3Decay = nullptr;

@@ -5,13 +5,47 @@
 class UiHelpers
 {
 public:
-    static constexpr int defaultWidth = 2048;
-    static constexpr int defaultHeight = 1024;
-    static constexpr int defaultTitleBarHeight = 50;
-    static constexpr int defaultCornerSize = 5;
+    class Window
+    {
+    public:
+        static constexpr int defaultWidth = 2048;
+        static constexpr int defaultHeight = 1024;
+    };
+
+    class Layout
+    {
+    public:
+        static constexpr int defaultPadding = 10;
+        static constexpr int defaultCornerRadius = 5;
+        static constexpr int defaultSidebarWidth = 50;
+
+        static constexpr int defaultHeaderHeight = 50;
+        static constexpr int defaultFooterHeight = 50;
+
+        static constexpr int defaultBodyControlsY = defaultHeaderHeight + defaultPadding;
+    };
+
+    class Controls
+    {
+    public:
+        static constexpr int defaultRotarySliderWidth = 80;
+        static constexpr int defaultRotarySliderOffsetX = defaultRotarySliderWidth / 2;
+        static constexpr int defaultRotarySliderHeight = 120;
+        static constexpr int defaultRotarySliderTextBoxWidth = 60;
+        static constexpr int defaultRotarySliderTextBoxHeight = 30;
+        static constexpr int defaultLinearSliderThickness = 30;
+        static constexpr int defaultLinearSliderOffset = defaultLinearSliderThickness / 2;
+        static constexpr int defaultLinearSliderTextBoxWidth = 60;
+        static constexpr int defaultLinearSliderTextBoxHeight = 30;
+        static constexpr int defaultComboBoxHeight = Layout::defaultHeaderHeight - (Layout::defaultPadding * 2);
+    };
+
 
     static void configureHorizonalSlider(juce::Slider& slider);
-    static void configureVerticalSlider(juce::Slider& slider);
+    static void configureLabel(juce::Label& label);
+    static void configureRotarySlider(juce::Slider& slider);
+    static void configureTitleLabel(juce::Label& label);
     static void configureToggleButton(juce::TextButton& button, const juce::String& label);
+    static void configureVerticalSlider(juce::Slider& slider);
 };
 

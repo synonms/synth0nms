@@ -10,10 +10,11 @@ ChannelComponent::ChannelComponent(Synth0nmsAudioProcessor& audioProcessor, cons
     , m_adsrComponent(audioProcessor, parameterPrefix)
     , m_gainStageComponent(audioProcessor, parameterPrefix)
 {
-    UiHelpers::configureToggleButton(m_isEnabledButton, "Enabled");
+    UiHelpers::configureToggleButton(m_isEnabledButton, "O");
     m_isEnabledButton.setState(isEnabledByDefault ? juce::Button::ButtonState::buttonDown : juce::Button::ButtonState::buttonNormal);
     addAndMakeVisible(m_isEnabledButton);
 
+    UiHelpers::configureTitleLabel(m_titleLabel);
     addAndMakeVisible(m_titleLabel);
 
     addAndMakeVisible(m_lfoComponent);
@@ -29,34 +30,36 @@ ChannelComponent::ChannelComponent(Synth0nmsAudioProcessor& audioProcessor, cons
 
 void ChannelComponent::paint(juce::Graphics& graphics)
 {
-    graphics.fillAll(juce::Colours::ivory);
+    auto bounds = getLocalBounds().reduced(UiHelpers::Layout::defaultPadding / 2).toFloat();
+    const auto sidebarBounds = bounds.removeFromLeft(UiHelpers::Layout::defaultSidebarWidth - UiHelpers::Layout::defaultPadding);
+
+    graphics.setColour(juce::Colours::ivory);
+    graphics.fillRoundedRectangle(bounds, UiHelpers::Layout::defaultCornerRadius);
+
     graphics.setColour(juce::Colours::darkgrey);
-    graphics.fillRoundedRectangle(getLocalBounds().removeFromTop(UiHelpers::defaultTitleBarHeight).toFloat(), UiHelpers::defaultCornerSize);
+    graphics.fillRoundedRectangle(sidebarBounds, UiHelpers::Layout::defaultCornerRadius);
 }
 
 void ChannelComponent::resized()
 {
     /*
-    -----------------------------------
-    | ENABLED [x] CHANNEL N           |
-    -----------------------------------
-    | LFO | OSC | FILTER | ADSR | AMP |
-    -----------------------------------
-       1     2      1       2      1
+    -----------------------------------------
+    | [x] | LFO | OSC | FILTER | ADSR | AMP |
+    -----------------------------------------
+       0     4      3       2      1     1
     */
 
-    const auto bounds = getLocalBounds();
-    const auto padding = 10;
-    const auto headerHeight = bounds.getHeight() / 5;
-    const auto bodyHeight = bounds.getHeight() - headerHeight;
-    const auto columnWidth = bounds.getWidth() / 7;
+    auto bounds = getLocalBounds().reduced(UiHelpers::Layout::defaultPadding);
 
-    m_isEnabledButton.setBounds(bounds.getX() + padding, bounds.getY() + padding, headerHeight * 4, headerHeight - (padding * 2));
-    m_titleLabel.setBounds(m_isEnabledButton.getRight() + padding, m_isEnabledButton.getY(), bounds.getWidth() - m_isEnabledButton.getWidth() - padding, m_isEnabledButton.getHeight());
+    const auto columnWidth = (bounds.getWidth() - UiHelpers::Layout::defaultSidebarWidth) / 11;
+    const auto buttonSize = UiHelpers::Layout::defaultSidebarWidth - (UiHelpers::Layout::defaultPadding * 2);
 
-    m_lfoComponent.setBounds(bounds.getX(), bounds.getY() + headerHeight, columnWidth, bodyHeight);
-    m_oscillatorComponent.setBounds(m_lfoComponent.getRight(), m_lfoComponent.getY(), columnWidth * 2, bodyHeight);
-    m_filterComponent.setBounds(m_oscillatorComponent.getRight(), m_oscillatorComponent.getY(), columnWidth, bodyHeight);
-    m_adsrComponent.setBounds(m_filterComponent.getRight(), m_filterComponent.getY(), columnWidth * 2, bodyHeight);
-    m_gainStageComponent.setBounds(m_adsrComponent.getRight(), m_adsrComponent.getY(), columnWidth, bodyHeight);
+    m_isEnabledButton.setBounds(UiHelpers::Layout::defaultPadding, UiHelpers::Layout::defaultPadding, buttonSize, buttonSize);
+    m_titleLabel.setBounds(200, 200, 200, UiHelpers::Layout::defaultSidebarWidth);
+
+    m_lfoComponent.setBounds(bounds.getX() + UiHelpers::Layout::defaultSidebarWidth, bounds.getY(), columnWidth, bounds.getHeight());
+    m_oscillatorComponent.setBounds(m_lfoComponent.getRight(), m_lfoComponent.getY(), columnWidth * 4, bounds.getHeight());
+    m_filterComponent.setBounds(m_oscillatorComponent.getRight(), m_oscillatorComponent.getY(), columnWidth * 3, bounds.getHeight());
+    m_adsrComponent.setBounds(m_filterComponent.getRight(), m_filterComponent.getY(), columnWidth * 2, bounds.getHeight());
+    m_gainStageComponent.setBounds(m_adsrComponent.getRight(), m_adsrComponent.getY(), columnWidth, bounds.getHeight());
 }

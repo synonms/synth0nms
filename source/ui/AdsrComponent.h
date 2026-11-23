@@ -16,9 +16,13 @@ public:
 
 private:
     juce::Slider m_attackSlider;
+    juce::Label m_attackLabel {"lblAttack", "A"};
     juce::Slider m_decaySlider;
+    juce::Label m_decayLabel {"lblDecay", "D"};
     juce::Slider m_sustainSlider;
+    juce::Label m_sustainLabel {"lblSustain", "S"};
     juce::Slider m_releaseSlider;
+    juce::Label m_releaseLabel {"lblRelease", "R"};
 
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_attackAttachment;
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_decayAttachment;

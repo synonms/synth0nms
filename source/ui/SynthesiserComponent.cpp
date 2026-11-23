@@ -35,13 +35,14 @@ void SynthesiserComponent::resized()
     --------------------------
     */
     const auto bounds = getLocalBounds();
-    const auto faderWidth = bounds.getWidth() / 3;
-    const auto channelWidth = faderWidth * 2;
-    const auto channelHeight = bounds.getHeight() / 4;
+    const auto columnWidth = bounds.getWidth() / 3;
+    const auto channelWidth = columnWidth * 2;
+    const auto rowHeight = bounds.getHeight() / 7;
+    const auto channelHeight = rowHeight * 2;
 
     m_channel1Component.setBounds(0, 0, channelWidth, channelHeight);
     m_channel2Component.setBounds(0, m_channel1Component.getBottom(), channelWidth, channelHeight);
     m_channel3Component.setBounds(0, m_channel2Component.getBottom(), channelWidth, channelHeight);
 
-    m_keyboardComponent.setBounds(getLocalBounds().removeFromBottom(channelHeight));
+    m_keyboardComponent.setBounds(getLocalBounds().removeFromBottom(rowHeight));
 }

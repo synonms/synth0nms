@@ -7,6 +7,9 @@ GainStageComponent::GainStageComponent(Synth0nmsAudioProcessor& audioProcessor, 
     UiHelpers::configureVerticalSlider(m_gainSlider);
     addAndMakeVisible(m_gainSlider);
 
+    UiHelpers::configureLabel(m_gainLabel);
+    addAndMakeVisible(m_gainLabel);
+
     Synth0nmsState& state = audioProcessor.getState();
 
     m_gainAttachment = state.addSliderAttachment(parameterPrefix + Synth0nmsState::ParameterIds::gain, m_gainSlider);
@@ -14,7 +17,7 @@ GainStageComponent::GainStageComponent(Synth0nmsAudioProcessor& audioProcessor, 
 
 void GainStageComponent::paint(juce::Graphics& graphics)
 {
-    graphics.fillAll(juce::Colours::orange);
+    graphics.fillAll(juce::Colours::ivory);
     graphics.setColour(juce::Colours::black);
     graphics.drawRect(getLocalBounds());
 }
@@ -29,10 +32,11 @@ void GainStageComponent::resized()
     --------
     */
 
-    auto padding = 10;
-    auto bounds = getLocalBounds().reduced(padding);
-    auto headerHeight = bounds.getHeight() / 4;
-    auto bodyHeight = bounds.getHeight() - headerHeight;
+    const auto bounds = getLocalBounds().reduced(UiHelpers::Layout::defaultPadding);
+    const auto gainCenterX = bounds.getX() + (bounds.getWidth() / 2);
+    const auto sliderHeight = bounds.getHeight() - UiHelpers::Layout::defaultHeaderHeight - UiHelpers::Layout::defaultFooterHeight - (UiHelpers::Layout::defaultPadding * 2);
+    const auto labelY = bounds.getHeight() - UiHelpers::Layout::defaultFooterHeight;
 
-    m_gainSlider.setBounds(bounds.getX(), bounds.getY() + headerHeight, bounds.getWidth(), bodyHeight);
+    m_gainSlider.setBounds(gainCenterX - UiHelpers::Controls::defaultLinearSliderOffset, UiHelpers::Layout::defaultBodyControlsY, UiHelpers::Controls::defaultLinearSliderThickness, sliderHeight);
+    m_gainLabel.setBounds(bounds.getX(), labelY, bounds.getWidth(), UiHelpers::Layout::defaultFooterHeight);
 }
