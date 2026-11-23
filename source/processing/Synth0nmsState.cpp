@@ -156,31 +156,31 @@ juce::AudioProcessorValueTreeState::ParameterLayout Synth0nmsState::createParame
     layout.add(std::move(ch3OscDetuneCentsParam));
 
     // Modulation
-    auto oscModDepthRange = juce::NormalisableRange<float>(0.0f, 1.0f, 0.1f);
+    auto lfoModDepthRange = juce::NormalisableRange<float>(0.0f, 1.0f, 0.1f);
 
-    auto ch1OscLfoModDepthParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch1" + ParameterIds::oscLfoModDepth, 1), "LFO Mod Depth", oscModDepthRange, 0);
-    ch1OscLfoModDepth = ch1OscLfoModDepthParam.get();
-    layout.add(std::move(ch1OscLfoModDepthParam));
+    auto ch1LfoFreqModDepthParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch1" + ParameterIds::lfoFreqModDepth, 1), "LFO Freq Mod Depth", lfoModDepthRange, 0);
+    ch1LfoFreqModDepth = ch1LfoFreqModDepthParam.get();
+    layout.add(std::move(ch1LfoFreqModDepthParam));
 
-    auto ch1OscAdsrModDepthParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch1" + ParameterIds::oscAdsrModDepth, 1), "ADSR Mod Depth", oscModDepthRange, 0);
-    ch1OscAdsrModDepth = ch1OscAdsrModDepthParam.get();
-    layout.add(std::move(ch1OscAdsrModDepthParam));
+    auto ch1LfoAmpModDepthParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch1" + ParameterIds::lfoAmpModDepth, 1), "LFO Amp Mod Depth", lfoModDepthRange, 0);
+    ch1LfoAmpModDepth = ch1LfoAmpModDepthParam.get();
+    layout.add(std::move(ch1LfoAmpModDepthParam));
 
-    auto ch2OscLfoModDepthParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch2" + ParameterIds::oscLfoModDepth, 1), "LFO Mod Depth", oscModDepthRange, 0);
-    ch2OscLfoModDepth = ch2OscLfoModDepthParam.get();
-    layout.add(std::move(ch2OscLfoModDepthParam));
+    auto ch2LfoFreqModDepthParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch2" + ParameterIds::lfoFreqModDepth, 1), "LFO Freq Mod Depth", lfoModDepthRange, 0);
+    ch2LfoFreqModDepth = ch2LfoFreqModDepthParam.get();
+    layout.add(std::move(ch2LfoFreqModDepthParam));
 
-    auto ch2OscAdsrModDepthParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch2" + ParameterIds::oscAdsrModDepth, 1), "ADSR Mod Depth", oscModDepthRange, 0);
-    ch2OscAdsrModDepth = ch2OscAdsrModDepthParam.get();
-    layout.add(std::move(ch2OscAdsrModDepthParam));
+    auto ch2LfoAmpModDepthParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch2" + ParameterIds::lfoAmpModDepth, 1), "LFO Amp Mod Depth", lfoModDepthRange, 0);
+    ch2LfoAmpModDepth = ch2LfoAmpModDepthParam.get();
+    layout.add(std::move(ch2LfoAmpModDepthParam));
 
-    auto ch3OscLfoModDepthParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch3" + ParameterIds::oscLfoModDepth, 1), "LFO Mod Depth", oscModDepthRange, 0);
-    ch3OscLfoModDepth = ch3OscLfoModDepthParam.get();
-    layout.add(std::move(ch3OscLfoModDepthParam));
+    auto ch3LfoFreqModDepthParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch3" + ParameterIds::lfoFreqModDepth, 1), "LFO Freq Mod Depth", lfoModDepthRange, 0);
+    ch3LfoFreqModDepth = ch3LfoFreqModDepthParam.get();
+    layout.add(std::move(ch3LfoFreqModDepthParam));
 
-    auto ch3OscAdsrModDepthParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch3" + ParameterIds::oscAdsrModDepth, 1), "ADSR Mod Depth", oscModDepthRange, 0);
-    ch3OscAdsrModDepth = ch3OscAdsrModDepthParam.get();
-    layout.add(std::move(ch3OscAdsrModDepthParam));
+    auto ch3LfoAmpModDepthParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ch3" + ParameterIds::lfoAmpModDepth, 1), "LFO Amp Mod Depth", lfoModDepthRange, 0);
+    ch3LfoAmpModDepth = ch3LfoAmpModDepthParam.get();
+    layout.add(std::move(ch3LfoAmpModDepthParam));
 
 
     // FILTER

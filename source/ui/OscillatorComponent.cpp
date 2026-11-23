@@ -22,11 +22,11 @@ OscillatorComponent::OscillatorComponent(Synth0nmsAudioProcessor& audioProcessor
     UiHelpers::configureVerticalSlider(m_detuneSlider);
     addAndMakeVisible(m_detuneSlider);
 
-    UiHelpers::configureVerticalSlider(m_lfoModDepthSlider);
-    addAndMakeVisible(m_lfoModDepthSlider);
+    UiHelpers::configureVerticalSlider(m_lfoFreqModDepthSlider);
+    addAndMakeVisible(m_lfoFreqModDepthSlider);
 
-    UiHelpers::configureVerticalSlider(m_adsrModDepthSlider);
-    addAndMakeVisible(m_adsrModDepthSlider);
+    UiHelpers::configureVerticalSlider(m_lfoAmpModDepthSlider);
+    addAndMakeVisible(m_lfoAmpModDepthSlider);
 
     Synth0nmsState& state = audioProcessor.getState();
 
@@ -36,8 +36,8 @@ OscillatorComponent::OscillatorComponent(Synth0nmsAudioProcessor& audioProcessor
     m_waveformBlendAttachment = state.addSliderAttachment(parameterPrefix + Synth0nmsState::ParameterIds::oscWaveformBlend, m_waveformBlendSlider);
     m_frequencyAttachment = state.addSliderAttachment(parameterPrefix + Synth0nmsState::ParameterIds::oscFrequency, m_frequencySlider);
     m_detuneAttachment = state.addSliderAttachment(parameterPrefix + Synth0nmsState::ParameterIds::oscDetuneCents, m_detuneSlider);
-    m_lfoModDepthAttachment = state.addSliderAttachment(parameterPrefix + Synth0nmsState::ParameterIds::oscLfoModDepth, m_lfoModDepthSlider);
-    m_adsrModDepthAttachment = state.addSliderAttachment(parameterPrefix + Synth0nmsState::ParameterIds::oscAdsrModDepth, m_adsrModDepthSlider);
+    m_lfoFreqModDepthAttachment = state.addSliderAttachment(parameterPrefix + Synth0nmsState::ParameterIds::lfoFreqModDepth, m_lfoFreqModDepthSlider);
+    m_lfoAmpModDepthAttachment = state.addSliderAttachment(parameterPrefix + Synth0nmsState::ParameterIds::lfoAmpModDepth, m_lfoAmpModDepthSlider);
 }
 
 void OscillatorComponent::paint(juce::Graphics& graphics)
@@ -73,6 +73,6 @@ void OscillatorComponent::resized()
 
     m_frequencySlider.setBounds(bounds.getX() + columnWidth * 4, bounds.getY() + headerHeight, columnWidth, bodyHeight);
     m_detuneSlider.setBounds(bounds.getX() + columnWidth * 5, bounds.getY() + headerHeight, columnWidth, bodyHeight);
-    m_lfoModDepthSlider.setBounds(bounds.getX() + columnWidth * 6, bounds.getY() + headerHeight, columnWidth, bodyHeight);
-    m_adsrModDepthSlider.setBounds(bounds.getX() + columnWidth * 7, bounds.getY() + headerHeight, columnWidth, bodyHeight);
+    m_lfoFreqModDepthSlider.setBounds(bounds.getX() + columnWidth * 6, bounds.getY() + headerHeight, columnWidth, bodyHeight);
+    m_lfoAmpModDepthSlider.setBounds(bounds.getX() + columnWidth * 7, bounds.getY() + headerHeight, columnWidth, bodyHeight);
 }

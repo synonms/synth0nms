@@ -44,8 +44,8 @@ void Synthesiser::processBlock (juce::AudioBuffer<float>& audioBuffer, const juc
     float ch1WaveformBlend = m_state.ch1OscWaveformBlend->get();
     float ch1OscFrequency = m_state.ch1OscFrequency->get();
     float ch1OscDetuneCents = m_state.ch1OscDetuneCents->get();
-    float ch1OscLfoModDepth = m_state.ch1OscLfoModDepth->get();
-    float ch1OscAdsrModDepth = m_state.ch1OscAdsrModDepth->get();
+    float ch1OscLfoModDepth = m_state.ch1LfoFreqModDepth->get();
+    float ch1OscAdsrModDepth = m_state.ch1LfoAmpModDepth->get();
 
     int ch1FilterType = m_state.ch1FilterType->getIndex();
     float ch1FilterCutoff = m_state.ch1FilterCutoff->get();
@@ -68,8 +68,8 @@ void Synthesiser::processBlock (juce::AudioBuffer<float>& audioBuffer, const juc
     float ch2WaveformBlend = m_state.ch2OscWaveformBlend->get();
     float ch2OscFrequency = m_state.ch2OscFrequency->get();
     float ch2OscDetuneCents = m_state.ch2OscDetuneCents->get();
-    float ch2OscLfoModDepth = m_state.ch2OscLfoModDepth->get();
-    float ch2OscAdsrModDepth = m_state.ch2OscAdsrModDepth->get();
+    float ch2OscLfoModDepth = m_state.ch2LfoFreqModDepth->get();
+    float ch2OscAdsrModDepth = m_state.ch2LfoAmpModDepth->get();
 
     int ch2FilterType = m_state.ch2FilterType->getIndex();
     float ch2FilterCutoff = m_state.ch2FilterCutoff->get();
@@ -92,8 +92,8 @@ void Synthesiser::processBlock (juce::AudioBuffer<float>& audioBuffer, const juc
     float ch3WaveformBlend = m_state.ch3OscWaveformBlend->get();
     float ch3OscFrequency = m_state.ch3OscFrequency->get();
     float ch3OscDetuneCents = m_state.ch3OscDetuneCents->get();
-    float ch3OscLfoModDepth = m_state.ch3OscLfoModDepth->get();
-    float ch3OscAdsrModDepth = m_state.ch3OscAdsrModDepth->get();
+    float ch3OscLfoModDepth = m_state.ch3LfoFreqModDepth->get();
+    float ch3OscAdsrModDepth = m_state.ch3LfoAmpModDepth->get();
 
     int ch3FilterType = m_state.ch3FilterType->getIndex();
     float ch3FilterCutoff = m_state.ch3FilterCutoff->get();

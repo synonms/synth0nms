@@ -21,8 +21,8 @@ private:
     juce::Slider m_waveformBlendSlider;
     juce::Slider m_frequencySlider;
     juce::Slider m_detuneSlider;
-    juce::Slider m_lfoModDepthSlider;
-    juce::Slider m_adsrModDepthSlider;
+    juce::Slider m_lfoFreqModDepthSlider;
+    juce::Slider m_lfoAmpModDepthSlider;
 
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> m_hasKeyboardAttachment;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> m_waveformAAttachment;
@@ -30,6 +30,6 @@ private:
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_waveformBlendAttachment;
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_frequencyAttachment;
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_detuneAttachment;
-    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_lfoModDepthAttachment;
-    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_adsrModDepthAttachment;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_lfoFreqModDepthAttachment;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_lfoAmpModDepthAttachment;
 };
