@@ -36,6 +36,8 @@ public:
         static constexpr char release[] = "Release";
 
         static constexpr char gain[] = "Gain";
+
+        static constexpr char masterGain[] = "masterGain";
     };
 
     juce::AudioParameterChoice* ch1LfoWaveform = nullptr;
@@ -116,6 +118,7 @@ public:
 
     juce::AudioParameterFloat* ch3Gain = nullptr;
 
+    juce::AudioParameterFloat* masterGain = nullptr;
 
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> addButtonAttachment(const juce::String& parameterId, juce::Button& button);
     std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> addComboBoxAttachment(const juce::String& parameterId, juce::ComboBox& comboBox);

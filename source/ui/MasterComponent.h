@@ -2,6 +2,7 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
+#include "MeterComponent.h"
 #include "../processing/Synth0nmsAudioProcessor.h"
 
 class MasterComponent : public juce::Component
@@ -13,22 +14,14 @@ public:
     void paint(juce::Graphics& graphics) override;
     void resized() override;
 
-    void setRmsLevelsInDecibels(const float rmsLevelLeftInDecibels, const float rmsLevelRightInDecibels)
-    {
-        m_rmsLevelLeftInDecibels = rmsLevelLeftInDecibels;
-        m_rmsLevelRightInDecibels = rmsLevelRightInDecibels;
-    }
-
 private:
+    MeterComponent m_meterComponent;
+
     juce::Slider m_gainSlider;
+    juce::Label m_titleLabel {"lblTitle", "MASTER"};
     juce::Label m_gainLabel {"GAINLABEL", "Gain"};
 
-    float m_rmsLevelLeftInDecibels { -60.f };
-    float m_rmsLevelRightInDecibels { -60.f };
-
-    void setSliderParams(juce::Slider& slider, juce::Label& label);
-
-    static void paintMeter(juce::Graphics& graphics, juce::Rectangle<float> bounds, float rmsLevelInDecibels);
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_masterGainAttachment;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(MasterComponent)
 };

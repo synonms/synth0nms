@@ -18,7 +18,7 @@ SynthesiserComponent::SynthesiserComponent(Synth0nmsAudioProcessor& audioProcess
 
 void SynthesiserComponent::paint(juce::Graphics& graphics)
 {
-    graphics.fillAll(juce::Colours::black);
+    graphics.fillAll(juce::Colours::darkgrey);
 }
 
 void SynthesiserComponent::resized()
@@ -43,6 +43,8 @@ void SynthesiserComponent::resized()
     m_channel1Component.setBounds(0, 0, channelWidth, channelHeight);
     m_channel2Component.setBounds(0, m_channel1Component.getBottom(), channelWidth, channelHeight);
     m_channel3Component.setBounds(0, m_channel2Component.getBottom(), channelWidth, channelHeight);
+
+    m_masterComponent.setBounds(channelWidth, 0, columnWidth, channelHeight * 3);
 
     m_keyboardComponent.setBounds(getLocalBounds().removeFromBottom(rowHeight));
 }

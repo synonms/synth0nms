@@ -153,5 +153,11 @@ void Synthesiser::processBlock (juce::AudioBuffer<float>& audioBuffer, const juc
     m_previousParameters = parameters;
     m_parametersInitialised = true;
 
+    // Render voices
     renderNextBlock(audioBuffer, midiBuffer, 0, audioBuffer.getNumSamples());
+
+    // Master parameters
+    float masterGain = m_state.masterGain->get();
+
+    // TODO: Apply master processing
 }

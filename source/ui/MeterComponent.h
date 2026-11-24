@@ -13,8 +13,8 @@ public:
     void paint(juce::Graphics& g) override;
 
 private:
-    Synth0nmsAudioProcessor& audioProcessor;
+    Synth0nmsAudioProcessor& m_audioProcessor;
 
-    float currentLevelLeft = 0.0f;
-    float currentLevelRight = 0.0f;
+    float m_currentLevelLeft = 0.0f;
+    float m_currentLevelRight = 0.0f;
 };

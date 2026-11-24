@@ -319,6 +319,11 @@ juce::AudioProcessorValueTreeState::ParameterLayout Synth0nmsState::createParame
     layout.add(std::move(ch3GainParam));
 
 
+    // MASTER
+    auto masterGainParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(ParameterIds::masterGain, 1), "Master Gain", gainRange, 0.5f);
+    masterGain = masterGainParam.get();
+    layout.add(std::move(masterGainParam));
+
 
     // Bypass switch
     layout.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("bypass", 1), "Bypass", false));

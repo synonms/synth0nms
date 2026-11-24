@@ -1,62 +1,52 @@
 #include "MasterComponent.h"
 
-MasterComponent::MasterComponent(Synth0nmsAudioProcessor& audioProcessor)
-{
-    setSliderParams(m_gainSlider, m_gainLabel);
+#include "UiHelpers.h"
 
-    // TODO: Attachments
+MasterComponent::MasterComponent(Synth0nmsAudioProcessor& audioProcessor)
+    : m_meterComponent(audioProcessor)
+{
+    UiHelpers::configureTitleLabel(m_titleLabel);
+    addAndMakeVisible(m_titleLabel);
+
+    UiHelpers::configureVerticalSlider(m_gainSlider);
+    addAndMakeVisible(m_gainSlider);
+
+    UiHelpers::configureLabel(m_gainLabel);
+    addAndMakeVisible(m_gainLabel);
+
+    addAndMakeVisible(m_meterComponent);
+
+    Synth0nmsState& state = audioProcessor.getState();
+
+    m_masterGainAttachment = state.addSliderAttachment(Synth0nmsState::ParameterIds::masterGain, m_gainSlider);
 }
 
 void MasterComponent::paint(juce::Graphics& graphics)
 {
-    const auto localBounds = getLocalBounds();
-    const int padding = 10;
+    auto bounds = getLocalBounds().toFloat();
+    const auto bodyBounds = bounds.removeFromBottom(bounds.getHeight() - UiHelpers::Layout::defaultChromeThickness);
 
-    graphics.fillAll(juce::Colours::ivory);
-    graphics.setColour(juce::Colours::black);
-    graphics.drawRect(localBounds);
+    graphics.setColour(juce::Colours::darkgrey);
+    graphics.fillRoundedRectangle(bounds, UiHelpers::Layout::defaultCornerRadius);
 
-    const int meterWidth = localBounds.getWidth() / 20;
-    const int meterHeight = localBounds.getHeight() - (padding * 2);
-    const int rightMeterX = localBounds.getWidth() - padding - meterWidth;
-    const int leftMeterX = rightMeterX - padding - meterWidth;
+    graphics.setColour(juce::Colours::ivory);
+    graphics.fillRoundedRectangle(bodyBounds, UiHelpers::Layout::defaultCornerRadius);
 
-    const juce::Rectangle<int> leftMeterBounds {leftMeterX, padding, meterWidth, meterHeight};
-    const juce::Rectangle<int> rightMeterBounds {leftMeterX, padding, meterWidth, meterHeight};
-
-    paintMeter(graphics, leftMeterBounds.toFloat(), m_rmsLevelLeftInDecibels);
-    paintMeter(graphics, rightMeterBounds.toFloat(), m_rmsLevelRightInDecibels);
+    graphics.setColour(juce::Colours::darkgrey);
+    graphics.drawRoundedRectangle(bounds, UiHelpers::Layout::defaultCornerRadius, 1.0);
 }
 
 void MasterComponent::resized()
 {
-    const int padding = 10; // TODO: Make dynamic
-    const int blockSize = 200; // TODO: Make dynamic
-    const int labelHeight = blockSize / 5;
-    const int dialSize = blockSize - labelHeight - padding;
+    auto bounds = getLocalBounds();
+    const auto bodyBounds = bounds.removeFromBottom(bounds.getHeight() - UiHelpers::Layout::defaultChromeThickness);
+    const auto gainSliderHeight = bodyBounds.getHeight() / 2;
+    const auto meterX = bodyBounds.getWidth() - UiHelpers::Layout::defaultPadding - UiHelpers::Controls::defaultMeterThickness;
 
-    m_gainLabel.setBounds (padding, padding, blockSize, labelHeight);
-    m_gainSlider.setBounds (m_gainLabel.getX(), m_gainLabel.getBottom() + padding, dialSize, dialSize);
-}
+    m_titleLabel.setBounds(bounds.getX(), bounds.getY(), bounds.getWidth(), UiHelpers::Layout::defaultChromeThickness);
 
-void MasterComponent::setSliderParams(juce::Slider& slider, juce::Label& label)
-{
-    slider.setSliderStyle (juce::Slider::SliderStyle::RotaryHorizontalVerticalDrag);
-    slider.setTextBoxStyle(juce::Slider::TextBoxBelow, true, 100, 25);
-    addAndMakeVisible(slider);
+    m_gainSlider.setBounds(bodyBounds.getX() + UiHelpers::Layout::defaultPadding, bodyBounds.getY() + UiHelpers::Layout::defaultPadding, UiHelpers::Controls::defaultLinearSliderThickness, gainSliderHeight);
+    m_gainLabel.setBounds(m_gainSlider.getX(), m_gainSlider.getBottom() + UiHelpers::Layout::defaultPadding, UiHelpers::Controls::defaultRotarySliderWidth, UiHelpers::Controls::defaultRotarySliderHeight);
 
-    label.setColour (juce::Label::ColourIds::textColourId, juce::Colours::black);
-    label.setJustificationType(juce::Justification::centred);
-    addAndMakeVisible(label);
-}
-
-void MasterComponent::paintMeter(juce::Graphics& graphics, juce::Rectangle<float> bounds, const float rmsLevelInDecibels)
-{
-    graphics.setColour(juce::Colours::white.withBrightness(0.4f));
-    graphics.fillRoundedRectangle(bounds, 5.f);
-
-    graphics.setColour(juce::Colours::white);
-    // Map level from [-60..6f] to [0..height]
-    const auto filledHeight = juce::jmap(rmsLevelInDecibels, -60.f, 6.f, 0.f, bounds.getHeight());
-    graphics.fillRoundedRectangle(bounds.removeFromBottom(filledHeight), 5.f);
+    m_meterComponent.setBounds(meterX, bodyBounds.getY() + UiHelpers::Layout::defaultPadding, UiHelpers::Controls::defaultMeterThickness, bodyBounds.getHeight() - (UiHelpers::Layout::defaultPadding * 2));
 }

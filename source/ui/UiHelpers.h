@@ -38,6 +38,8 @@ public:
         static constexpr int defaultLinearSliderTextBoxWidth = 60;
         static constexpr int defaultLinearSliderTextBoxHeight = 30;
         static constexpr int defaultComboBoxHeight = Layout::defaultHeaderHeight - (Layout::defaultPadding * 2);
+        static constexpr int defaultMeterThickness = 30;
+        static constexpr int defaultMeterSpacing = 2;
     };
 
 

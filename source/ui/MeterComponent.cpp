@@ -1,27 +1,29 @@
 #include "MeterComponent.h"
 
+#include "UiHelpers.h"
+
 MeterComponent::MeterComponent(Synth0nmsAudioProcessor &ap)
-    : audioProcessor(ap)
+    : m_audioProcessor(ap)
 {
     startTimerHz(60);
 }
 
 void MeterComponent::timerCallback()
 {
-    float newLevelLeft = audioProcessor.currentRmsLevelLeft.load();
-    float newLevelRight = audioProcessor.currentRmsLevelRight.load();
+    float newLevelLeft = m_audioProcessor.currentRmsLevelLeft.load();
+    float newLevelRight = m_audioProcessor.currentRmsLevelRight.load();
 
     bool requiresRepaint = false;
 
-    if (std::abs(currentLevelLeft - newLevelLeft) > 0.001f)
+    if (std::abs(m_currentLevelLeft - newLevelLeft) > 0.001f)
     {
-        currentLevelLeft = newLevelLeft;
+        m_currentLevelLeft = newLevelLeft;
         requiresRepaint = true;
     }
 
-    if (std::abs(currentLevelRight - newLevelRight) > 0.001f)
+    if (std::abs(m_currentLevelRight - newLevelRight) > 0.001f)
     {
-        currentLevelRight = newLevelRight;
+        m_currentLevelRight = newLevelRight;
         requiresRepaint = true;
     }
 
@@ -33,17 +35,28 @@ void MeterComponent::timerCallback()
 
 void MeterComponent::paint(juce::Graphics& graphics)
 {
-    graphics.fillAll(juce::Colours::darkred);
+    graphics.fillAll(juce::Colours::black);
 
-    auto bounds = getLocalBounds().toFloat();
+    const auto bounds = getLocalBounds().toFloat();
 
-    auto width = (bounds.getWidth() / 2) - 10;
-    float heightLeft = bounds.getHeight() * currentLevelLeft;
-    float heightRight = bounds.getHeight() * currentLevelRight;
+    const auto width = (bounds.getWidth() / 2) - UiHelpers::Controls::defaultMeterSpacing;
+    const float heightLeft = bounds.getHeight() * m_currentLevelLeft;
+    const float heightRight = bounds.getHeight() * m_currentLevelRight;
+
+    const auto leftBounds = juce::Rectangle<float>()
+        .withX(bounds.getX())
+        .withY(bounds.getBottom() - heightLeft)
+        .withWidth(width)
+        .withHeight(heightLeft);
+    const auto rightBounds = juce::Rectangle<float>()
+        .withX(bounds.getRight() - width)
+        .withY(bounds.getBottom() - heightRight)
+        .withWidth(width)
+        .withHeight(heightRight);
 
     graphics.setColour(juce::Colours::green);
 
-    graphics.fillRect(bounds.removeFromBottom(heightLeft).removeFromLeft(width));
-    graphics.fillRect(bounds.removeFromBottom(heightRight).removeFromRight(width));
+    graphics.fillRect(leftBounds);
+    graphics.fillRect(rightBounds);
 }
 
