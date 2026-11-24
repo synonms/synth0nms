@@ -71,3 +71,12 @@ target_link_libraries(${TARGET} PRIVATE Assets)
 target_include_directories(${TARGET} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/modules/JUCE/modules
 )
+
+option(SYNTH0NMS_BUILD_TESTS "Build DSP regression tests" OFF)
+if(SYNTH0NMS_BUILD_TESTS)
+    enable_testing()
+    add_executable(TptFilterTests tests/TptFilterTests.cpp source/processing/modifiers/TptFilter.cpp)
+    target_include_directories(TptFilterTests PRIVATE source)
+    target_link_libraries(TptFilterTests PRIVATE juce::juce_dsp juce::juce_recommended_config_flags)
+    add_test(NAME TptFilterTests COMMAND TptFilterTests)
+endif()

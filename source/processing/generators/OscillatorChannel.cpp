@@ -51,7 +51,7 @@ float OscillatorChannel::getNextSample()
     }
 
     // Filter (Shapes the tone per note)
-    const float filteredOscSample = m_filter.modifySample(modulatedOscSample);
+    const float filteredOscSample = m_filter.modifySample(modulatedOscSample, lfoSample, m_lfoCutoffModDepth, m_lfoResonanceModDepth);
     // Amplitude Envelope (ADSR) (Shapes the volume per note)
     const float ampSample = m_amplitudeEnvelope.getNextSample();
     const float ampedOscSample = filteredOscSample * ampSample;

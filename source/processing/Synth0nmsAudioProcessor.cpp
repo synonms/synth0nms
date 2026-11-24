@@ -4,9 +4,7 @@
 
 //==============================================================================
 Synth0nmsAudioProcessor::Synth0nmsAudioProcessor()
-    : AudioProcessor (BusesProperties()
-        .withInput("Input", juce::AudioChannelSet::stereo(), true)
-        .withOutput ("Output", juce::AudioChannelSet::stereo(), true))
+    : AudioProcessor (BusesProperties().withOutput ("Output", juce::AudioChannelSet::stereo(), true))
     , m_state(*this)
     , m_synthesiser(m_state)
 {

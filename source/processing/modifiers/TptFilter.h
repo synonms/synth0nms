@@ -19,6 +19,8 @@ public:
     // ISampleModifier
     void initialise(const juce::dsp::ProcessSpec& processSpec) override;
     float modifySample(float inputSample) override;
+    // Bipolar LFO: cutoff +/- 4 octaves and resonance +/- 1 at full depth.
+    float modifySample(float inputSample, float lfoSample, float cutoffModDepth, float resonanceModDepth);
 
     void setSampleRate(double sampleRate);
     void setMode(Mode mode);
@@ -27,6 +29,8 @@ public:
     void reset();
 
 private:
+    [[nodiscard]] double frequencyCoefficient(float cutoffHz) const;
+
     // External parameters
     double m_sampleRate = 44100;
     float m_cutoffHz = 0;

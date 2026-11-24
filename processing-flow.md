@@ -26,7 +26,7 @@ Not all of your DSP utilities belong inside the voice. Dividing them correctly p
 The correct sample-by-sample or block-by-block processing order inside a voice is:
 1. Modulation Envelope (and LFOs):Why first? Calculate your control values first. The modulation envelope output is needed to modulate parameters (like filter cutoff frequency or oscillator pitch) for the current sample block.
 2. Oscillator:Generate the raw audio samples (saw, square, sine, etc.), factoring in any pitch modulation.
-3. Filter:Pass the raw oscillator signal through the filter. Apply your modulation envelope (and keyboard tracking) to the filter's cutoff frequency.
+3. Filter:Pass the raw oscillator signal through the filter. The channel's bipolar LFO modulates cutoff by up to +/- 4 octaves and resonance by up to +/- 1 around their knob values, scaled independently by each modulation depth (0..1). Cutoff is clamped to 20 Hz..49% of the sample rate and resonance to 0..0.99. Zero depth leaves that parameter unchanged; filter type None bypasses filtering regardless of modulation.
 4. Amplitude Envelope (ADSR):Multiply the filtered audio signal by the current value of the ADSR envelope.Note: Once the ADSR reaches its idle state (fully released), your voice should call clearCurrentNote() so JUCE knows the voice is free to be reallocated.
 5. Voice Gain Stage:Apply a small scaling factor (e.g., dividing by $\sqrt{\text{maxVoices}}$ or a fixed safe gain like $0.2$) so that playing chords doesn't instantly clip the master output.
  
