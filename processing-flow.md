@@ -5,6 +5,8 @@
 - Inside processBlock, you clear or prepare your main audio buffer and call Synthesiser::renderNextBlock.
 - Internally, JUCE iterates through all active voices and calls SynthesiserVoice::renderNextBlock for each one, accumulating their audio into the buffer.
 
+`Synthesiser::processBlock` reads parameters once per block and only propagates changed parameter groups to voices. Channel gain, waveform blend, detune, filter cutoff and resonance, and LFO modulation depths ramp over 10 ms while a voice is sounding. A newly started idle voice uses the latest targets immediately. Oscillator frequency uses its existing per-sample smoothing. Discrete waveform, filter-mode, and channel-enable changes are not smoothed.
+
 ## 2. Voice-Level vs. Processor-Level (Where DSP Utilities Belong)
 
 Not all of your DSP utilities belong inside the voice. Dividing them correctly prevents CPU waste and structural bugs:

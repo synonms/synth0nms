@@ -79,4 +79,15 @@ if(SYNTH0NMS_BUILD_TESTS)
     target_include_directories(TptFilterTests PRIVATE source)
     target_link_libraries(TptFilterTests PRIVATE juce::juce_dsp juce::juce_recommended_config_flags)
     add_test(NAME TptFilterTests COMMAND TptFilterTests)
+
+    add_executable(ParameterSmoothingTests
+        tests/ParameterSmoothingTests.cpp
+        source/processing/generators/OscillatorChannel.cpp
+        source/processing/generators/PolyBlepOscillator.cpp
+        source/processing/generators/ModEnvelope.cpp
+        source/processing/modifiers/GainStage.cpp
+        source/processing/modifiers/TptFilter.cpp)
+    target_include_directories(ParameterSmoothingTests PRIVATE source)
+    target_link_libraries(ParameterSmoothingTests PRIVATE juce::juce_dsp juce::juce_recommended_config_flags)
+    add_test(NAME ParameterSmoothingTests COMMAND ParameterSmoothingTests)
 endif()

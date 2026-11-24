@@ -13,10 +13,11 @@ public:
     float modifySample(float inputSample) override;
 
     // IBlockModifier
-    void modifyBlock(juce::AudioBuffer<float>& buffer, int numSamples) const override;
+    void modifyBlock(juce::AudioBuffer<float>& buffer, int numSamples) override;
 
     void setVelocity(float velocity0to1);
     void setMasterGain(float gainDecibels);
+    void snapGainToTarget();
 
 private:
     // External parameters
@@ -25,5 +26,6 @@ private:
 
     // Internal parameters
     float m_currentVelocityGain = 0;
-    float m_masterGain = 1; // Default unity gain (0dB)
+    juce::LinearSmoothedValue<float> m_masterGain { 1.0f };
+    bool m_gainInitialised = false;
 };

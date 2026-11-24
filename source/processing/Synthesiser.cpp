@@ -16,9 +16,8 @@ Synthesiser::Synthesiser(Synth0nmsState& state)
 
 void Synthesiser::initialise (const double sampleRate, const int samplesPerBlock, const int numOutputChannels)
 {
-    m_sampleRate = sampleRate;
-
     setCurrentPlaybackSampleRate(sampleRate);
+    m_parametersInitialised = false;
 
     juce::dsp::ProcessSpec processSpec {};
     processSpec.maximumBlockSize = samplesPerBlock;
@@ -112,29 +111,47 @@ void Synthesiser::processBlock (juce::AudioBuffer<float>& audioBuffer, const juc
 
     float ch3Gain = m_state.ch3Gain->get();
 
+    const std::array<ChannelParameters, 3> parameters {{
+        { ch1IsEnabled, { ch1LfoWaveform, ch1LfoFrequency },
+          { ch1HasKeyboard, ch1OscAWaveForm, ch1OscBWaveForm, ch1WaveformBlend, ch1OscFrequency, ch1OscDetuneCents, ch1LfoFreqModDepth, ch1LfoAmpModDepth },
+          { ch1FilterType, ch1FilterCutoff, ch1FilterResonance, ch1LfoCutoffModDepth, ch1LfoResonanceModDepth },
+          { ch1Attack, ch1Decay, ch1Sustain, ch1Release }, ch1Gain },
+        { ch2IsEnabled, { ch2LfoWaveform, ch2LfoFrequency },
+          { ch2HasKeyboard, ch2OscAWaveForm, ch2OscBWaveForm, ch2WaveformBlend, ch2OscFrequency, ch2OscDetuneCents, ch2LfoFreqModDepth, ch2LfoAmpModDepth },
+          { ch2FilterType, ch2FilterCutoff, ch2FilterResonance, ch2LfoCutoffModDepth, ch2LfoResonanceModDepth },
+          { ch2Attack, ch2Decay, ch2Sustain, ch2Release }, ch2Gain },
+        { ch3IsEnabled, { ch3LfoWaveform, ch3LfoFrequency },
+          { ch3HasKeyboard, ch3OscAWaveForm, ch3OscBWaveForm, ch3WaveformBlend, ch3OscFrequency, ch3OscDetuneCents, ch3LfoFreqModDepth, ch3LfoAmpModDepth },
+          { ch3FilterType, ch3FilterCutoff, ch3FilterResonance, ch3LfoCutoffModDepth, ch3LfoResonanceModDepth },
+          { ch3Attack, ch3Decay, ch3Sustain, ch3Release }, ch3Gain }
+    }};
+
     for (int i = 0; i < getNumVoices(); ++i) {
         if (auto* voice = dynamic_cast<SynthVoice*>(getVoice(i)))
         {
-            voice->channel1.isEnabled = ch1IsEnabled;
-            voice->channel1.updateLfoParameters(ch1LfoWaveform, ch1LfoFrequency);
-            voice->channel1.updateOscillatorParameters(ch1HasKeyboard, ch1OscAWaveForm, ch1OscBWaveForm, ch1WaveformBlend, ch1OscFrequency, ch1OscDetuneCents, ch1LfoFreqModDepth, ch1LfoAmpModDepth);
-            voice->channel1.updateFilterParameters(ch1FilterType, ch1FilterCutoff, ch1FilterResonance, ch1LfoCutoffModDepth, ch1LfoResonanceModDepth);
-            voice->channel1.updateAdsrParameters(ch1Attack, ch1Decay, ch1Sustain, ch1Release);
-            voice->channel1.updateGainParameters(ch1Gain);
-            voice->channel2.isEnabled = ch2IsEnabled;
-            voice->channel2.updateLfoParameters(ch2LfoWaveform, ch2LfoFrequency);
-            voice->channel2.updateOscillatorParameters(ch2HasKeyboard, ch2OscAWaveForm, ch2OscBWaveForm, ch2WaveformBlend, ch2OscFrequency, ch2OscDetuneCents, ch2LfoFreqModDepth, ch2LfoAmpModDepth);
-            voice->channel2.updateFilterParameters(ch2FilterType, ch2FilterCutoff, ch2FilterResonance, ch2LfoCutoffModDepth, ch2LfoResonanceModDepth);
-            voice->channel2.updateAdsrParameters(ch2Attack, ch2Decay, ch2Sustain, ch2Release);
-            voice->channel2.updateGainParameters(ch2Gain);
-            voice->channel3.isEnabled = ch3IsEnabled;
-            voice->channel3.updateLfoParameters(ch3LfoWaveform, ch3LfoFrequency);
-            voice->channel3.updateOscillatorParameters(ch3HasKeyboard, ch3OscAWaveForm, ch3OscBWaveForm, ch3WaveformBlend, ch3OscFrequency, ch3OscDetuneCents, ch3LfoFreqModDepth, ch3LfoAmpModDepth);
-            voice->channel3.updateFilterParameters(ch3FilterType, ch3FilterCutoff, ch3FilterResonance, ch3LfoCutoffModDepth, ch3LfoResonanceModDepth);
-            voice->channel3.updateAdsrParameters(ch3Attack, ch3Decay, ch3Sustain, ch3Release);
-            voice->channel3.updateGainParameters(ch3Gain);
+            const std::array<OscillatorChannel*, 3> channels { &voice->channel1, &voice->channel2, &voice->channel3 };
+            for (size_t channelIndex = 0; channelIndex < channels.size(); ++channelIndex)
+            {
+                auto& channel = *channels[channelIndex];
+                const auto& current = parameters[channelIndex];
+                const auto& previous = m_previousParameters[channelIndex];
+                if (!m_parametersInitialised || current.isEnabled != previous.isEnabled)
+                    channel.isEnabled = current.isEnabled;
+                if (!m_parametersInitialised || current.lfo != previous.lfo)
+                    std::apply([&](auto... args) { channel.updateLfoParameters(args...); }, current.lfo);
+                if (!m_parametersInitialised || current.oscillator != previous.oscillator)
+                    std::apply([&](auto... args) { channel.updateOscillatorParameters(args...); }, current.oscillator);
+                if (!m_parametersInitialised || current.filter != previous.filter)
+                    std::apply([&](auto... args) { channel.updateFilterParameters(args...); }, current.filter);
+                if (!m_parametersInitialised || current.adsr != previous.adsr)
+                    std::apply([&](auto... args) { channel.updateAdsrParameters(args...); }, current.adsr);
+                if (!m_parametersInitialised || current.gain != previous.gain)
+                    channel.updateGainParameters(current.gain);
+            }
         }
     }
+    m_previousParameters = parameters;
+    m_parametersInitialised = true;
 
     renderNextBlock(audioBuffer, midiBuffer, 0, audioBuffer.getNumSamples());
 }

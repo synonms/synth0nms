@@ -35,13 +35,18 @@ private:
 
     double m_sampleRate = 44100;
     bool m_hasKeyboard = true;
-    float m_waveformBlend = 0;
-    float m_detuneCents = 0;
+    double m_fixedFrequency = 440.0;
+    juce::LinearSmoothedValue<float> m_waveformBlend { 0.0f };
+    juce::LinearSmoothedValue<float> m_detuneCents { 0.0f };
     double m_detuneMultiplier = 1.0;
-    float m_lfoFreqModDepth = 0;
-    float m_lfoAmpModDepth = 0;
-    float m_lfoCutoffModDepth = 0;
-    float m_lfoResonanceModDepth = 0;
+    juce::LinearSmoothedValue<float> m_lfoFreqModDepth { 0.0f };
+    juce::LinearSmoothedValue<float> m_lfoAmpModDepth { 0.0f };
+    juce::LinearSmoothedValue<float> m_lfoCutoffModDepth { 0.0f };
+    juce::LinearSmoothedValue<float> m_lfoResonanceModDepth { 0.0f };
+    juce::LinearSmoothedValue<float> m_filterCutoff { 0.0f };
+    juce::LinearSmoothedValue<float> m_filterResonance { 0.0f };
+    bool m_oscillatorParametersInitialised = false;
+    bool m_filterParametersInitialised = false;
 
     // 1 Channel = OSC + LFO MOD + FILTER + ADSR AMP + GAIN
     PolyBlepOscillator m_lfo;

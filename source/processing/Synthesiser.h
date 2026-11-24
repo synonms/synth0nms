@@ -2,6 +2,9 @@
 
 #include <juce_audio_basics/juce_audio_basics.h>
 
+#include <array>
+#include <tuple>
+
 #include "Synth0nmsState.h"
 
 class Synthesiser : public juce::Synthesiser
@@ -13,8 +16,17 @@ public:
     void processBlock (juce::AudioBuffer<float>& audioBuffer, const juce::MidiBuffer& midiBuffer);
 
 private:
+    struct ChannelParameters
+    {
+        bool isEnabled;
+        std::tuple<int, float> lfo;
+        std::tuple<bool, int, int, float, float, float, float, float> oscillator;
+        std::tuple<int, float, float, float, float> filter;
+        std::tuple<float, float, float, float> adsr;
+        float gain;
+    };
+
     Synth0nmsState& m_state;
-
-    double m_sampleRate = 44100;
+    std::array<ChannelParameters, 3> m_previousParameters {};
+    bool m_parametersInitialised = false;
 };
-
