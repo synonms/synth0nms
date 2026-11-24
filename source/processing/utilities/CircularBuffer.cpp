@@ -1,5 +1,7 @@
 #include "CircularBuffer.h"
 
+#include <algorithm>
+
 void CircularBuffer::setSize(const int sizePowerOfTwo)
 {
     // Enforce power of two size for bitwise optimisation

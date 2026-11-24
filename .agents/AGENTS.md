@@ -15,18 +15,29 @@ The output from all channels are summed and written to the audio buffer. Each ch
 
 ## Structure
 
-`processing` folder is for audio/DSP 'backend' code:
+Assets (images etc.) are stored in the `assets` folder. 
+Source code is stored in the `source` folder.
+
+`source/processing` folder is for audio/DSP 'backend' code:
  - `generators`: Components that produce samples (e.g. oscillators/envelopes)
  - `modifiers`: Components that modify existing samples (e.g. filters)
- - `modules`: Generators and modifiers from previous iterations - ignore this folder
- - `unused`: Utility code not currently used - ignore this folder
+ - `modules`: Generators and modifiers from previous iterations - ignore this folder unless issues need to be fixed
+ - `unused`: Utility code not currently used - ignore this folder unless issues need to be fixed
  - `utilities`: General purpose helper classes
-`ui` folder is for visual 'frontend' code.
+`source/ui` folder is for visual 'frontend' code.
 
 `Synth0nmsAudioProcessor` is the root processing class implementing `juce::AudioProcessor`.
 Most audio processing is delegated to the `Synthesiser` class to keep the audio processor class manageable.
 `Synth0nmsEditor` is the root UI class implementing `juce::AudioProcessorEditor`.
 Most UI management is delegated to the `SynthesiserComponent` class to keep the audio processor editor class manageable.
+
+## Submodules
+
+Third party libraries are included as git submodules. The following submodules are used:
+- [cmake-includes](https://github.com/sudara/pamplejuce) - CMake Includes for Pamplejuce
+- [JUCE](https://juce.com/) - C++ framework for audio and GUI
+
+Do not make changes to the contents of the submodules.
 
 ## State Management
 

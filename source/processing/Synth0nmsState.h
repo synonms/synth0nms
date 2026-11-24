@@ -10,32 +10,32 @@ public:
     class ParameterIds
     {
     public:
-        static constexpr std::string isEnabled = "IsEnabled";
-        static constexpr std::string hasKeyboard = "HasKeyboard";
+        static constexpr char isEnabled[] = "IsEnabled";
+        static constexpr char hasKeyboard[] = "HasKeyboard";
 
-        static constexpr std::string lfoWaveform = "LfoWaveform";
-        static constexpr std::string lfoFrequency = "LfoFrequency";
-        static constexpr std::string lfoFreqModDepth = "LfoFreqModDepth";
-        static constexpr std::string lfoAmpModDepth = "LfoAmpModDepth";
-        static constexpr std::string lfoCutoffModDepth = "LfoCutModDepth";
-        static constexpr std::string lfoResModDepth = "LfoResModDepth";
+        static constexpr char lfoWaveform[] = "LfoWaveform";
+        static constexpr char lfoFrequency[] = "LfoFrequency";
+        static constexpr char lfoFreqModDepth[] = "LfoFreqModDepth";
+        static constexpr char lfoAmpModDepth[] = "LfoAmpModDepth";
+        static constexpr char lfoCutoffModDepth[] = "LfoCutModDepth";
+        static constexpr char lfoResModDepth[] = "LfoResModDepth";
 
-        static constexpr std::string oscAWaveform = "OscAWaveform";
-        static constexpr std::string oscBWaveform = "OscBWaveform";
-        static constexpr std::string oscWaveformBlend = "OscBlend";
-        static constexpr std::string oscFrequency = "OscFrequency";
-        static constexpr std::string oscDetuneCents = "OscDetuneCents";
+        static constexpr char oscAWaveform[] = "OscAWaveform";
+        static constexpr char oscBWaveform[] = "OscBWaveform";
+        static constexpr char oscWaveformBlend[] = "OscBlend";
+        static constexpr char oscFrequency[] = "OscFrequency";
+        static constexpr char oscDetuneCents[] = "OscDetuneCents";
 
-        static constexpr std::string filterType = "FilterType";
-        static constexpr std::string filterCutoff = "FilterCutoff";
-        static constexpr std::string filterResonance = "FilterResonance";
+        static constexpr char filterType[] = "FilterType";
+        static constexpr char filterCutoff[] = "FilterCutoff";
+        static constexpr char filterResonance[] = "FilterResonance";
 
-        static constexpr std::string attack = "Attack";
-        static constexpr std::string decay = "Decay";
-        static constexpr std::string sustain = "Sustain";
-        static constexpr std::string release = "Release";
+        static constexpr char attack[] = "Attack";
+        static constexpr char decay[] = "Decay";
+        static constexpr char sustain[] = "Sustain";
+        static constexpr char release[] = "Release";
 
-        static constexpr std::string gain = "Gain";
+        static constexpr char gain[] = "Gain";
     };
 
     juce::AudioParameterChoice* ch1LfoWaveform = nullptr;
