@@ -7,6 +7,7 @@ class TptFilter : public ISampleModifier
 public:
     enum class Mode
     {
+        None,
         LowPass,
         HighPass,
         BandPass,
@@ -30,7 +31,7 @@ private:
     double m_sampleRate = 44100;
     float m_cutoffHz = 0;
     float m_resonance = 0;
-    Mode m_mode = Mode::LowPass;
+    Mode m_mode = Mode::None;
 
     // Internal parameters
     double m_frequencyCoefficient = 0; // Frequency coefficient

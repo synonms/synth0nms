@@ -51,7 +51,7 @@ float OscillatorChannel::getNextSample()
     }
 
     // Filter (Shapes the tone per note)
-    const float filteredOscSample = isFiltered ? m_filter.modifySample(modulatedOscSample) : modulatedOscSample;
+    const float filteredOscSample = m_filter.modifySample(modulatedOscSample);
     // Amplitude Envelope (ADSR) (Shapes the volume per note)
     const float ampSample = m_amplitudeEnvelope.getNextSample();
     const float ampedOscSample = filteredOscSample * ampSample;
@@ -77,8 +77,6 @@ void OscillatorChannel::stopNote(const float velocity, const bool allowTailOff)
     {
         // Enter release phase. The voice stays active until ADSR finishes.
         m_amplitudeEnvelope.noteOff();
-
-        m_gainStage.setVelocity(velocity);
     }
     else
     {
@@ -86,4 +84,53 @@ void OscillatorChannel::stopNote(const float velocity, const bool allowTailOff)
         m_filter.reset();
         m_gainStage.setVelocity(0);
     }
+}
+
+void OscillatorChannel::updateLfoParameters(const int lfoWaveformIndex, const float lfoFrequencyHz)
+{
+    m_lfo.setFrequency(lfoFrequencyHz);
+    m_lfo.setWaveForm(static_cast<PolyBlepOscillator::WaveForm>(lfoWaveformIndex));
+}
+
+void OscillatorChannel::updateOscillatorParameters(const bool hasKeyboard, const int waveformAIndex, const int waveformBIndex, const float waveformBlend, const double frequencyHz,
+                                                   const float detuneCents, const float lfoFreqModDepth, const float lfoAmpModDepth)
+{
+    m_oscillatorA.setWaveForm(static_cast<PolyBlepOscillator::WaveForm>(waveformAIndex));
+    m_oscillatorB.setWaveForm(static_cast<PolyBlepOscillator::WaveForm>(waveformBIndex));
+    m_waveformBlend = waveformBlend;
+    if (std::abs(detuneCents - m_detuneCents) > 1e-6f)
+    {
+        m_detuneCents = detuneCents;
+        m_detuneMultiplier = (std::abs(m_detuneCents) > 1e-6f) ? std::exp2(static_cast<double>(m_detuneCents) / 1200.0) : 1.0;
+    }
+    m_lfoFreqModDepth = lfoFreqModDepth;
+    m_lfoAmpModDepth = lfoAmpModDepth;
+    if (!hasKeyboard)
+    {
+        m_oscillatorA.setFrequency(frequencyHz);
+        m_oscillatorB.setFrequency(frequencyHz);
+        if (m_hasKeyboard)
+        {
+            m_amplitudeEnvelope.noteOn();
+        }
+    }
+    m_hasKeyboard = hasKeyboard;
+}
+
+void OscillatorChannel::updateFilterParameters(const int filterTypeIndex, const float cutoffHz, const float resonance, const float lfoCutoffModDepth, const float lfoResonanceModDepth)
+{
+    m_filter.setMode(static_cast<TptFilter::Mode>(filterTypeIndex));
+    m_filter.setParameters(cutoffHz, resonance);
+    m_lfoCutoffModDepth = lfoCutoffModDepth;
+    m_lfoResonanceModDepth = lfoResonanceModDepth;
+}
+
+void OscillatorChannel::updateAdsrParameters(const float attackSec, const float decaySec, const float sustainLevel, const float releaseSec)
+{
+    m_amplitudeEnvelope.setParameters(attackSec, decaySec, sustainLevel, releaseSec);
+}
+
+void OscillatorChannel::updateGainParameters(const float gain)
+{
+    m_gainStage.setMasterGain(gain);
 }

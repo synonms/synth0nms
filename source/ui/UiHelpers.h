@@ -17,7 +17,7 @@ public:
     public:
         static constexpr int defaultPadding = 10;
         static constexpr int defaultCornerRadius = 5;
-        static constexpr int defaultSidebarWidth = 50;
+        static constexpr int defaultChromeThickness = 50;
 
         static constexpr int defaultHeaderHeight = 50;
         static constexpr int defaultFooterHeight = 50;

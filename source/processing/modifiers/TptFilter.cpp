@@ -10,6 +10,11 @@ void TptFilter::initialise(const juce::dsp::ProcessSpec& processSpec)
 
 float TptFilter::modifySample(const float inputSample)
 {
+    if (m_mode == Mode::None)
+    {
+        return inputSample; // No filtering applied
+    }
+
     // TPT Solver:
     // We first solve for the HighPass output (h) using the implicit equation
     // h = (input - s1 * (2*R + g) - s2) / (1 + 2*r*g + g*g)
@@ -33,7 +38,7 @@ float TptFilter::modifySample(const float inputSample)
         case Mode::HighPass: return hp;
         case Mode::BandPass: return bp;
         case Mode::Notch: return inputSample - bp; // Notch = Input - BandPass
-        default: return lp;
+        default: return inputSample;
     }
 }
 

@@ -50,6 +50,8 @@ void Synthesiser::processBlock (juce::AudioBuffer<float>& audioBuffer, const juc
     int ch1FilterType = m_state.ch1FilterType->getIndex();
     float ch1FilterCutoff = m_state.ch1FilterCutoff->get();
     float ch1FilterResonance = m_state.ch1FilterResonance->get();
+    float ch1LfoCutoffModDepth = m_state.ch1LfoCutoffModDepth->get();
+    float ch1LfoResonanceModDepth = m_state.ch1LfoResModDepth->get();
 
     float ch1Attack = m_state.ch1Attack->get();
     float ch1Decay = m_state.ch1Decay->get();
@@ -74,6 +76,8 @@ void Synthesiser::processBlock (juce::AudioBuffer<float>& audioBuffer, const juc
     int ch2FilterType = m_state.ch2FilterType->getIndex();
     float ch2FilterCutoff = m_state.ch2FilterCutoff->get();
     float ch2FilterResonance = m_state.ch2FilterResonance->get();
+    float ch2LfoCutoffModDepth = m_state.ch2LfoCutoffModDepth->get();
+    float ch2LfoResonanceModDepth = m_state.ch2LfoResModDepth->get();
 
     float ch2Attack = m_state.ch2Attack->get();
     float ch2Decay = m_state.ch2Decay->get();
@@ -98,6 +102,8 @@ void Synthesiser::processBlock (juce::AudioBuffer<float>& audioBuffer, const juc
     int ch3FilterType = m_state.ch3FilterType->getIndex();
     float ch3FilterCutoff = m_state.ch3FilterCutoff->get();
     float ch3FilterResonance = m_state.ch3FilterResonance->get();
+    float ch3LfoCutoffModDepth = m_state.ch3LfoCutoffModDepth->get();
+    float ch3LfoResonanceModDepth = m_state.ch3LfoResModDepth->get();
 
     float ch3Attack = m_state.ch3Attack->get();
     float ch3Decay = m_state.ch3Decay->get();
@@ -112,19 +118,19 @@ void Synthesiser::processBlock (juce::AudioBuffer<float>& audioBuffer, const juc
             voice->channel1.isEnabled = ch1IsEnabled;
             voice->channel1.updateLfoParameters(ch1LfoWaveform, ch1LfoFrequency);
             voice->channel1.updateOscillatorParameters(ch1HasKeyboard, ch1OscAWaveForm, ch1OscBWaveForm, ch1WaveformBlend, ch1OscFrequency, ch1OscDetuneCents, ch1LfoFreqModDepth, ch1LfoAmpModDepth);
-            voice->channel1.updateFilterParameters(ch1FilterType, ch1FilterCutoff, ch1FilterResonance);
+            voice->channel1.updateFilterParameters(ch1FilterType, ch1FilterCutoff, ch1FilterResonance, ch1LfoCutoffModDepth, ch1LfoResonanceModDepth);
             voice->channel1.updateAdsrParameters(ch1Attack, ch1Decay, ch1Sustain, ch1Release);
             voice->channel1.updateGainParameters(ch1Gain);
             voice->channel2.isEnabled = ch2IsEnabled;
             voice->channel2.updateLfoParameters(ch2LfoWaveform, ch2LfoFrequency);
             voice->channel2.updateOscillatorParameters(ch2HasKeyboard, ch2OscAWaveForm, ch2OscBWaveForm, ch2WaveformBlend, ch2OscFrequency, ch2OscDetuneCents, ch2LfoFreqModDepth, ch2LfoAmpModDepth);
-            voice->channel2.updateFilterParameters(ch2FilterType, ch2FilterCutoff, ch2FilterResonance);
+            voice->channel2.updateFilterParameters(ch2FilterType, ch2FilterCutoff, ch2FilterResonance, ch2LfoCutoffModDepth, ch2LfoResonanceModDepth);
             voice->channel2.updateAdsrParameters(ch2Attack, ch2Decay, ch2Sustain, ch2Release);
             voice->channel2.updateGainParameters(ch2Gain);
             voice->channel3.isEnabled = ch3IsEnabled;
             voice->channel3.updateLfoParameters(ch3LfoWaveform, ch3LfoFrequency);
             voice->channel3.updateOscillatorParameters(ch3HasKeyboard, ch3OscAWaveForm, ch3OscBWaveForm, ch3WaveformBlend, ch3OscFrequency, ch3OscDetuneCents, ch3LfoFreqModDepth, ch3LfoAmpModDepth);
-            voice->channel3.updateFilterParameters(ch3FilterType, ch3FilterCutoff, ch3FilterResonance);
+            voice->channel3.updateFilterParameters(ch3FilterType, ch3FilterCutoff, ch3FilterResonance, ch3LfoCutoffModDepth, ch3LfoResonanceModDepth);
             voice->channel3.updateAdsrParameters(ch3Attack, ch3Decay, ch3Sustain, ch3Release);
             voice->channel3.updateGainParameters(ch3Gain);
         }

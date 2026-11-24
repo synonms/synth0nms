@@ -22,9 +22,7 @@ LfoComponent::LfoComponent(Synth0nmsAudioProcessor& audioProcessor, const std::s
 
 void LfoComponent::paint(juce::Graphics& graphics)
 {
-//    graphics.setColour(juce::Colours::ivory);
-//    graphics.fillRoundedRectangle(getLocalBounds().toFloat(), UiHelpers::Layout::defaultCornerRadius);
-    graphics.setColour(juce::Colours::black);
+    graphics.setColour(juce::Colours::darkgrey);
     graphics.drawRoundedRectangle(getLocalBounds().toFloat(), UiHelpers::Layout::defaultCornerRadius, 1.0);
 }
 

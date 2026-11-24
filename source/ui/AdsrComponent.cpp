@@ -38,9 +38,8 @@ AdsrComponent::AdsrComponent(Synth0nmsAudioProcessor& audioProcessor, const juce
 
 void AdsrComponent::paint(juce::Graphics& graphics)
 {
-    graphics.fillAll(juce::Colours::ivory);
     graphics.setColour(juce::Colours::darkgrey);
-    graphics.drawRect(getLocalBounds());
+    graphics.drawRoundedRectangle(getLocalBounds().toFloat(), UiHelpers::Layout::defaultCornerRadius, 1.0);
 }
 
 void AdsrComponent::resized()

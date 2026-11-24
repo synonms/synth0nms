@@ -4,7 +4,7 @@
 
 FilterComponent::FilterComponent(Synth0nmsAudioProcessor& audioProcessor, const std::string& parameterPrefix)
 {
-    juce::StringArray filterTypes { "lowpass", "bandpass", "highpass" };
+    juce::StringArray filterTypes { "None", "LowPass", "HighPass", "BandPass", "Notch" };
     m_filterTypeComboBox.addItemList(filterTypes, 1);
     addAndMakeVisible(m_filterTypeComboBox);
 
@@ -43,9 +43,8 @@ FilterComponent::FilterComponent(Synth0nmsAudioProcessor& audioProcessor, const 
 
 void FilterComponent::paint(juce::Graphics& graphics)
 {
-    graphics.fillAll(juce::Colours::ivory);
     graphics.setColour(juce::Colours::darkgrey);
-    graphics.drawRect(getLocalBounds());
+    graphics.drawRoundedRectangle(getLocalBounds().toFloat(), UiHelpers::Layout::defaultCornerRadius, 1.0);
 }
 
 void FilterComponent::resized()

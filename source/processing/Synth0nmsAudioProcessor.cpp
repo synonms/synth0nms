@@ -107,16 +107,16 @@ int Synth0nmsAudioProcessor::getCurrentProgram()
     return 0;
 }
 
-void Synth0nmsAudioProcessor::setCurrentProgram (int index)
+void Synth0nmsAudioProcessor::setCurrentProgram (int /*index*/)
 {
 }
 
-const juce::String Synth0nmsAudioProcessor::getProgramName (int index)
+const juce::String Synth0nmsAudioProcessor::getProgramName (int /*index*/)
 {
     return {};
 }
 
-void Synth0nmsAudioProcessor::changeProgramName (int index, const juce::String& newName)
+void Synth0nmsAudioProcessor::changeProgramName (int /*index*/, const juce::String& /*newName*/)
 {
 }
 

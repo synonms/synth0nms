@@ -48,9 +48,8 @@ OscillatorComponent::OscillatorComponent(Synth0nmsAudioProcessor& audioProcessor
 
 void OscillatorComponent::paint(juce::Graphics& graphics)
 {
-    graphics.fillAll(juce::Colours::ivory);
     graphics.setColour(juce::Colours::darkgrey);
-    graphics.drawRect(getLocalBounds());
+    graphics.drawRoundedRectangle(getLocalBounds().toFloat(), UiHelpers::Layout::defaultCornerRadius, 1.0);
 }
 
 void OscillatorComponent::resized()

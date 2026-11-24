@@ -17,9 +17,8 @@ GainStageComponent::GainStageComponent(Synth0nmsAudioProcessor& audioProcessor, 
 
 void GainStageComponent::paint(juce::Graphics& graphics)
 {
-    graphics.fillAll(juce::Colours::ivory);
-    graphics.setColour(juce::Colours::black);
-    graphics.drawRect(getLocalBounds());
+    graphics.setColour(juce::Colours::darkgrey);
+    graphics.drawRoundedRectangle(getLocalBounds().toFloat(), UiHelpers::Layout::defaultCornerRadius, 1.0);
 }
 
 void GainStageComponent::resized()

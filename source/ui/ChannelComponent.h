@@ -20,9 +20,16 @@ public:
 
 private:
     juce::TextButton m_isEnabledButton;
-    juce::Label m_titleLabel {"CHANNELLABEL", "Channel"};
+    juce::TextButton m_hasKeyboardButton;
+
+    juce::Label m_lfoLabel {"lblLfo", "LFO"};
+    juce::Label m_oscLabel {"lblOsc", "OSCILLATORS"};
+    juce::Label m_filterLabel {"lblFilter", "FILTER"};
+    juce::Label m_adsrLabel {"lblAdsr", "ENVELOPE"};
+    juce::Label m_gainLabel {"lblGain", "GAIN"};
 
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> m_isEnabledAttachment;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> m_hasKeyboardAttachment;
 
     LfoComponent m_lfoComponent;
     OscillatorComponent m_oscillatorComponent;

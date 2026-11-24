@@ -22,9 +22,8 @@ void UiHelpers::configureRotarySlider(juce::Slider& slider)
 
 void UiHelpers::configureTitleLabel(juce::Label& label)
 {
-    label.setTransform(juce::AffineTransform::rotation(-juce::MathConstants<float>::halfPi));
     label.setColour(juce::Label::ColourIds::textColourId, juce::Colours::ivory);
-    label.setJustificationType(juce::Justification::centredLeft);
+    label.setJustificationType(juce::Justification::centred);
 }
 
 void UiHelpers::configureToggleButton(juce::TextButton& button, const juce::String& label)
