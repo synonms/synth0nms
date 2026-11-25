@@ -1,19 +1,19 @@
 #include "OscillatorComponent.h"
 
 #include "UiHelpers.h"
+#include "utilities/ComponentLayout.h"
+#include "utilities/ControlBlockLayout.h"
 
 OscillatorComponent::OscillatorComponent(Synth0nmsAudioProcessor& audioProcessor, const std::string& parameterPrefix)
 {
-    UiHelpers::configureToggleButton(m_hasKeyboardButton, "Keyboard");
-    addAndMakeVisible(m_hasKeyboardButton);
-
     const juce::StringArray functions { "Sine", "Sawtooth", "Square", "Triangle" };
     m_waveformAComboBox.addItemList(functions, 1);
     m_waveformBComboBox.addItemList(functions, 1);
     addAndMakeVisible(m_waveformAComboBox);
     addAndMakeVisible(m_waveformBComboBox);
 
-    UiHelpers::configureHorizonalSlider(m_waveformBlendSlider);
+    UiHelpers::configureVerticalBarSlider(m_waveformBlendSlider);
+    m_waveformBlendSlider.setTitle("lfo");
     m_waveformBlendSlider.setTextBoxStyle(juce::Slider::TextEntryBoxPosition::NoTextBox, true, 0, 0);
     addAndMakeVisible(m_waveformBlendSlider);
 
@@ -29,7 +29,7 @@ OscillatorComponent::OscillatorComponent(Synth0nmsAudioProcessor& audioProcessor
     UiHelpers::configureLabel(m_detuneLabel);
     addAndMakeVisible(m_detuneLabel);
 
-    UiHelpers::configureRotarySlider(m_lfoFreqModDepthSlider);
+    UiHelpers::configureHorizonalSlider(m_lfoFreqModDepthSlider);
     addAndMakeVisible(m_lfoFreqModDepthSlider);
 
     UiHelpers::configureLabel(m_lfoFreqModLabel);
@@ -37,7 +37,6 @@ OscillatorComponent::OscillatorComponent(Synth0nmsAudioProcessor& audioProcessor
 
     Synth0nmsState& state = audioProcessor.getState();
 
-    m_hasKeyboardAttachment = state.addButtonAttachment(parameterPrefix + Synth0nmsState::ParameterIds::hasKeyboard, m_hasKeyboardButton);
     m_waveformAAttachment = state.addComboBoxAttachment(parameterPrefix + Synth0nmsState::ParameterIds::oscAWaveform, m_waveformAComboBox);
     m_waveformBAttachment = state.addComboBoxAttachment(parameterPrefix + Synth0nmsState::ParameterIds::oscBWaveform, m_waveformBComboBox);
     m_waveformBlendAttachment = state.addSliderAttachment(parameterPrefix + Synth0nmsState::ParameterIds::oscWaveformBlend, m_waveformBlendSlider);
@@ -55,34 +54,33 @@ void OscillatorComponent::paint(juce::Graphics& graphics)
 void OscillatorComponent::resized()
 {
     /*
-    --------------------------------
-    | WAVEFORM A <----> WAVEFORM B |
-    |    []   |    []    |   []    |
-    |    ()   |    ()    |   ()    |
-    |   FREQ  |  DETUNE  |  LFO    |
-    --------------------------------
+    ---------------------------
+    | WAVE B |       |        |
+    |    ^   |  []   |  []    |
+    |    -   |  ()   |  ()    |
+    |    v   | FREQ  | DETUNE |
+    | WAVE A |  LFO  |  <->   |
+    ---------------------------
     */
 
-    const auto bounds = getLocalBounds().reduced(UiHelpers::Layout::defaultPadding);
-    const auto columnWidth = bounds.getWidth() / 3;
-    const auto comboBoxWidth = columnWidth;
-    const auto blendSliderWidth = bounds.getWidth() - (comboBoxWidth * 2) - (UiHelpers::Layout::defaultPadding * 2);
-    const auto labelY = bounds.getHeight() - UiHelpers::Layout::defaultFooterHeight;
-    const auto frequencyCenterX = bounds.getX() + (columnWidth / 2);
-    const auto detuneCenterX = frequencyCenterX + columnWidth;
-    const auto lfoCenterX = detuneCenterX + columnWidth;
+    const auto bounds = getLocalBounds();
+    const auto layout = ComponentLayout(bounds.reduced(
+        juce::jmin(UiHelpers::Layout::defaultPadding, bounds.getWidth() / 2),
+        juce::jmin(UiHelpers::Layout::defaultPadding, bounds.getHeight() / 2)), 3);
+    const auto col1Bounds = layout.getControlBlockBounds(0);
+    const auto col2Bounds = layout.getControlBlockBounds(1);
+    const auto col3Bounds = layout.getControlBlockBounds(2);
 
-    m_waveformAComboBox.setBounds(bounds.getX(), bounds.getY(), comboBoxWidth, UiHelpers::Controls::defaultComboBoxHeight);
-    m_waveformBlendSlider.setBounds(m_waveformAComboBox.getRight() + UiHelpers::Layout::defaultPadding, bounds.getY(), blendSliderWidth, UiHelpers::Controls::defaultLinearSliderThickness);
-    m_waveformBComboBox.setBounds(m_waveformBlendSlider.getRight() + UiHelpers::Layout::defaultPadding, bounds.getY(), comboBoxWidth, UiHelpers::Controls::defaultComboBoxHeight);
+    m_waveformAComboBox.setBounds(col1Bounds.getFooterBounds());
+    m_waveformBlendSlider.setBounds(col1Bounds.getFullBodyBounds());
+    m_waveformBComboBox.setBounds(col1Bounds.getHeaderBounds());
 
-    m_hasKeyboardButton.setBounds(comboBoxWidth * 4, bounds.getY(), columnWidth, UiHelpers::Layout::defaultHeaderHeight);
+    m_frequencySlider.setBounds(col2Bounds.getBodyBounds());
+    m_detuneSlider.setBounds(col3Bounds.getBodyBounds());
 
-    m_frequencySlider.setBounds(frequencyCenterX - UiHelpers::Controls::defaultRotarySliderOffsetX, UiHelpers::Layout::defaultBodyControlsY, UiHelpers::Controls::defaultRotarySliderWidth, UiHelpers::Controls::defaultRotarySliderHeight);
-    m_detuneSlider.setBounds(detuneCenterX - UiHelpers::Controls::defaultRotarySliderOffsetX, UiHelpers::Layout::defaultBodyControlsY, UiHelpers::Controls::defaultRotarySliderWidth, UiHelpers::Controls::defaultRotarySliderHeight);
-    m_lfoFreqModDepthSlider.setBounds(lfoCenterX - UiHelpers::Controls::defaultRotarySliderOffsetX, UiHelpers::Layout::defaultBodyControlsY, UiHelpers::Controls::defaultRotarySliderWidth, UiHelpers::Controls::defaultRotarySliderHeight);
+    m_frequencyLabel.setBounds(col2Bounds.getLabelBounds());
+    m_detuneLabel.setBounds(col3Bounds.getLabelBounds());
 
-    m_frequencyLabel.setBounds(0, labelY, columnWidth, UiHelpers::Layout::defaultFooterHeight);
-    m_detuneLabel.setBounds(columnWidth, labelY, columnWidth, UiHelpers::Layout::defaultFooterHeight);
-    m_lfoFreqModLabel.setBounds(columnWidth * 2, labelY, columnWidth, UiHelpers::Layout::defaultFooterHeight);
+    m_lfoFreqModLabel.setBounds(col2Bounds.getFooterBounds());
+    m_lfoFreqModDepthSlider.setBounds(col3Bounds.getFooterBounds());
 }

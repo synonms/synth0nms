@@ -62,8 +62,10 @@ void ChannelComponent::resized()
        0     1     3      4       4      2
     */
 
-    auto bounds = getLocalBounds();
-    const auto bodyBounds = bounds.removeFromRight(bounds.getWidth() - UiHelpers::Layout::defaultChromeThickness).removeFromBottom(bounds.getHeight() - UiHelpers::Layout::defaultChromeThickness);
+    const auto bounds = getLocalBounds();
+    auto bodyBounds = bounds;
+    bodyBounds.removeFromLeft(UiHelpers::Layout::defaultChromeThickness);
+    bodyBounds.removeFromTop(UiHelpers::Layout::defaultChromeThickness);
 
     const auto columnWidth = bodyBounds.getWidth() / 14;
     const auto buttonSize = UiHelpers::Layout::defaultChromeThickness - (UiHelpers::Layout::defaultPadding * 2);

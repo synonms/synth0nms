@@ -15,8 +15,6 @@ public:
     void resized() override;
 
 private:
-    juce::TextButton m_hasKeyboardButton;
-
     juce::ComboBox m_waveformAComboBox;
     juce::ComboBox m_waveformBComboBox;
     juce::Slider m_waveformBlendSlider;
@@ -28,7 +26,6 @@ private:
     juce::Slider m_lfoFreqModDepthSlider;
     juce::Label m_lfoFreqModLabel { "lblLfoFreqMod", "LFO Mod" };
 
-    std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> m_hasKeyboardAttachment;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> m_waveformAAttachment;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> m_waveformBAttachment;
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_waveformBlendAttachment;

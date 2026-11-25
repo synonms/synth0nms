@@ -46,5 +46,5 @@ void SynthesiserComponent::resized()
 
     m_masterComponent.setBounds(channelWidth, 0, columnWidth, channelHeight * 3);
 
-    m_keyboardComponent.setBounds(getLocalBounds().removeFromBottom(rowHeight));
+    m_keyboardComponent.setBounds(0, rowHeight * 6, channelWidth, rowHeight);
 }

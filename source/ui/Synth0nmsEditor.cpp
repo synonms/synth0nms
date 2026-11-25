@@ -15,6 +15,8 @@ Synth0nmsAudioProcessorEditor::Synth0nmsAudioProcessorEditor (Synth0nmsAudioProc
 //    setLookAndFeel(&m_lookAndFeel);
 
     addAndMakeVisible(m_synthesiserComponent);
+
+    repaint();
 }
 
 Synth0nmsAudioProcessorEditor::~Synth0nmsAudioProcessorEditor()

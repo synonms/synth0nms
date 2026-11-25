@@ -1,6 +1,8 @@
 #include "LfoComponent.h"
 
 #include "UiHelpers.h"
+#include "utilities/ComponentLayout.h"
+#include "utilities/ControlBlockLayout.h"
 
 LfoComponent::LfoComponent(Synth0nmsAudioProcessor& audioProcessor, const std::string& parameterPrefix)
 {
@@ -34,14 +36,17 @@ void LfoComponent::resized()
     |    []    |
     |    ()    |
     |   FREQ   |
+    |xxxxxxxxxx|
     ------------
     */
 
-    const auto bounds = getLocalBounds().reduced(UiHelpers::Layout::defaultPadding);
-    const auto centerX = bounds.getX() + (bounds.getWidth() / 2);
-    const auto labelY = bounds.getHeight() - UiHelpers::Layout::defaultFooterHeight;
+    const auto bounds = getLocalBounds();
+    const auto layout = ComponentLayout(bounds.reduced(
+        juce::jmin(UiHelpers::Layout::defaultPadding, bounds.getWidth() / 2),
+        juce::jmin(UiHelpers::Layout::defaultPadding, bounds.getHeight() / 2)), 1);
+    const auto col1Bounds = layout.getControlBlockBounds(0);
 
-    m_waveformComboBox.setBounds(bounds.getX(), bounds.getY(), bounds.getWidth(), UiHelpers::Controls::defaultComboBoxHeight);
-    m_frequencySlider.setBounds(centerX - UiHelpers::Controls::defaultRotarySliderOffsetX, UiHelpers::Layout::defaultBodyControlsY, UiHelpers::Controls::defaultRotarySliderWidth, UiHelpers::Controls::defaultRotarySliderHeight);
-    m_frequencyLabel.setBounds(bounds.getX(), labelY, bounds.getWidth(), UiHelpers::Layout::defaultFooterHeight);
+    m_waveformComboBox.setBounds(col1Bounds.getHeaderBounds());
+    m_frequencySlider.setBounds(col1Bounds.getBodyBounds());
+    m_frequencyLabel.setBounds(col1Bounds.getLabelBounds());
 }

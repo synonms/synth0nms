@@ -72,7 +72,7 @@ target_include_directories(${TARGET} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/modules/JUCE/modules
 )
 
-option(SYNTH0NMS_BUILD_TESTS "Build DSP regression tests" OFF)
+option(SYNTH0NMS_BUILD_TESTS "Build regression tests" OFF)
 if(SYNTH0NMS_BUILD_TESTS)
     enable_testing()
     add_executable(TptFilterTests tests/TptFilterTests.cpp source/processing/modifiers/TptFilter.cpp)
@@ -90,4 +90,10 @@ if(SYNTH0NMS_BUILD_TESTS)
     target_include_directories(ParameterSmoothingTests PRIVATE source)
     target_link_libraries(ParameterSmoothingTests PRIVATE juce::juce_dsp juce::juce_recommended_config_flags)
     add_test(NAME ParameterSmoothingTests COMMAND ParameterSmoothingTests)
+
+    add_executable(LayoutTests tests/LayoutTests.cpp)
+    target_include_directories(LayoutTests PRIVATE source)
+    target_compile_definitions(LayoutTests PRIVATE JUCE_DISABLE_ASSERTIONS=1)
+    target_link_libraries(LayoutTests PRIVATE juce::juce_gui_basics juce::juce_recommended_config_flags)
+    add_test(NAME LayoutTests COMMAND LayoutTests)
 endif()

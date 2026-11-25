@@ -7,6 +7,13 @@ void UiHelpers::configureHorizonalSlider(juce::Slider& slider)
     slider.setTextBoxStyle(juce::Slider::TextBoxAbove, true, 50, 25);
 }
 
+void UiHelpers::configureHorizonalBarSlider(juce::Slider& slider)
+{
+    slider.setColour(juce::Slider::ColourIds::textBoxTextColourId, juce::Colours::darkgrey);
+    slider.setSliderStyle(juce::Slider::SliderStyle::LinearBar);
+    slider.setTextBoxStyle(juce::Slider::TextBoxAbove, true, 50, 25);
+}
+
 void UiHelpers::configureLabel(juce::Label& label)
 {
     label.setColour(juce::Label::ColourIds::textColourId, juce::Colours::darkgrey);
@@ -38,5 +45,12 @@ void UiHelpers::configureVerticalSlider(juce::Slider& slider)
 {
     slider.setColour(juce::Slider::ColourIds::textBoxTextColourId, juce::Colours::darkgrey);
     slider.setSliderStyle(juce::Slider::SliderStyle::LinearVertical);
+    slider.setTextBoxStyle(juce::Slider::TextBoxAbove, true, Controls::defaultLinearSliderTextBoxWidth, Controls::defaultLinearSliderTextBoxHeight);
+}
+
+void UiHelpers::configureVerticalBarSlider(juce::Slider& slider)
+{
+    slider.setColour(juce::Slider::ColourIds::textBoxTextColourId, juce::Colours::darkgrey);
+    slider.setSliderStyle(juce::Slider::SliderStyle::LinearBarVertical);
     slider.setTextBoxStyle(juce::Slider::TextBoxAbove, true, Controls::defaultLinearSliderTextBoxWidth, Controls::defaultLinearSliderTextBoxHeight);
 }
