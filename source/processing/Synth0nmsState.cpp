@@ -318,6 +318,20 @@ juce::AudioProcessorValueTreeState::ParameterLayout Synth0nmsState::createParame
     ch3Gain = ch3GainParam.get();
     layout.add(std::move(ch3GainParam));
 
+    // PAN
+    auto panRange = juce::NormalisableRange<float>(-1.0f, 1.0f, 0.01f);
+
+    auto ch1PanParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(juce::String("ch1") + ParameterIds::pan, 1), "Pan", panRange, 0.0f);
+    ch1Pan = ch1PanParam.get();
+    layout.add(std::move(ch1PanParam));
+
+    auto ch2PanParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(juce::String("ch2") + ParameterIds::pan, 1), "Pan", panRange, 0.0f);
+    ch2Pan = ch2PanParam.get();
+    layout.add(std::move(ch2PanParam));
+
+    auto ch3PanParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(juce::String("ch3") + ParameterIds::pan, 1), "Pan", panRange, 0.0f);
+    ch3Pan = ch3PanParam.get();
+    layout.add(std::move(ch3PanParam));
 
     // MASTER
     auto masterGainParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(ParameterIds::masterGain, 1), "Master Gain", gainRange, 0.5f);

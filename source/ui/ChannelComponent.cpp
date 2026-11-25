@@ -59,13 +59,13 @@ void ChannelComponent::resized()
     -----------------------------------------
     | [x] | LFO | OSC | FILTER | ADSR | AMP |
     -----------------------------------------
-       0     4      3       2      1     1
+       0     1     3      4       4      2
     */
 
     auto bounds = getLocalBounds();
     const auto bodyBounds = bounds.removeFromRight(bounds.getWidth() - UiHelpers::Layout::defaultChromeThickness).removeFromBottom(bounds.getHeight() - UiHelpers::Layout::defaultChromeThickness);
 
-    const auto columnWidth = bodyBounds.getWidth() / 11;
+    const auto columnWidth = bodyBounds.getWidth() / 14;
     const auto buttonSize = UiHelpers::Layout::defaultChromeThickness - (UiHelpers::Layout::defaultPadding * 2);
 
     m_isEnabledButton.setBounds(UiHelpers::Layout::defaultPadding, UiHelpers::Layout::defaultPadding, buttonSize, buttonSize);
@@ -75,15 +75,15 @@ void ChannelComponent::resized()
     m_lfoComponent.setBounds(bodyBounds.getX(), bodyBounds.getY(), columnWidth, bodyBounds.getHeight());
     m_lfoLabel.setBounds(m_lfoComponent.getX(), bounds.getY(), m_lfoComponent.getWidth(), UiHelpers::Layout::defaultChromeThickness);
 
-    m_oscillatorComponent.setBounds(m_lfoComponent.getRight(), m_lfoComponent.getY(), columnWidth * 4, bodyBounds.getHeight());
+    m_oscillatorComponent.setBounds(m_lfoComponent.getRight(), m_lfoComponent.getY(), columnWidth * 3, bodyBounds.getHeight());
     m_oscLabel.setBounds(m_oscillatorComponent.getX(), bounds.getY(), m_oscillatorComponent.getWidth(), UiHelpers::Layout::defaultChromeThickness);
 
-    m_filterComponent.setBounds(m_oscillatorComponent.getRight(), m_oscillatorComponent.getY(), columnWidth * 3, bodyBounds.getHeight());
+    m_filterComponent.setBounds(m_oscillatorComponent.getRight(), m_oscillatorComponent.getY(), columnWidth * 4, bodyBounds.getHeight());
     m_filterLabel.setBounds(m_filterComponent.getX(), bounds.getY(), m_filterComponent.getWidth(), UiHelpers::Layout::defaultChromeThickness);
 
-    m_adsrComponent.setBounds(m_filterComponent.getRight(), m_filterComponent.getY(), columnWidth * 2, bodyBounds.getHeight());
+    m_adsrComponent.setBounds(m_filterComponent.getRight(), m_filterComponent.getY(), columnWidth * 4, bodyBounds.getHeight());
     m_adsrLabel.setBounds(m_adsrComponent.getX(), bounds.getY(), m_adsrComponent.getWidth(), UiHelpers::Layout::defaultChromeThickness);
 
-    m_gainStageComponent.setBounds(m_adsrComponent.getRight(), m_adsrComponent.getY(), columnWidth, bodyBounds.getHeight());
+    m_gainStageComponent.setBounds(m_adsrComponent.getRight(), m_adsrComponent.getY(), columnWidth * 2, bodyBounds.getHeight());
     m_gainLabel.setBounds(m_gainStageComponent.getX(), bounds.getY(), m_gainStageComponent.getWidth(), UiHelpers::Layout::defaultChromeThickness);
 }

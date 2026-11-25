@@ -24,6 +24,7 @@ private:
         std::tuple<int, float, float, float, float> filter;
         std::tuple<float, float, float, float> adsr;
         float gain;
+        float pan;
     };
 
     Synth0nmsState& m_state;

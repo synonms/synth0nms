@@ -36,6 +36,7 @@ public:
         static constexpr char release[] = "Release";
 
         static constexpr char gain[] = "Gain";
+        static constexpr char pan[] = "Pan";
 
         static constexpr char masterGain[] = "masterGain";
     };
@@ -65,6 +66,7 @@ public:
     juce::AudioParameterFloat* ch1Release = nullptr;
 
     juce::AudioParameterFloat* ch1Gain = nullptr;
+    juce::AudioParameterFloat* ch1Pan = nullptr;
 
     juce::AudioParameterChoice* ch2LfoWaveform = nullptr;
     juce::AudioParameterFloat* ch2LfoFrequency = nullptr;
@@ -91,6 +93,7 @@ public:
     juce::AudioParameterFloat* ch2Release = nullptr;
 
     juce::AudioParameterFloat* ch2Gain = nullptr;
+    juce::AudioParameterFloat* ch2Pan = nullptr;
 
     juce::AudioParameterChoice* ch3LfoWaveform = nullptr;
     juce::AudioParameterFloat* ch3LfoFrequency = nullptr;
@@ -117,6 +120,7 @@ public:
     juce::AudioParameterFloat* ch3Release = nullptr;
 
     juce::AudioParameterFloat* ch3Gain = nullptr;
+    juce::AudioParameterFloat* ch3Pan = nullptr;
 
     juce::AudioParameterFloat* masterGain = nullptr;
 

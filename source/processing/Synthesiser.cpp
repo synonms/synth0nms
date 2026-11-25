@@ -58,6 +58,7 @@ void Synthesiser::processBlock (juce::AudioBuffer<float>& audioBuffer, const juc
     float ch1Release = m_state.ch1Release->get();
 
     float ch1Gain = m_state.ch1Gain->get();
+    float ch1Pan = m_state.ch1Pan->get();
 
     auto ch2LfoWaveform = m_state.ch2LfoWaveform->getIndex();
     auto ch2LfoFrequency = m_state.ch2LfoFrequency->get();
@@ -84,6 +85,7 @@ void Synthesiser::processBlock (juce::AudioBuffer<float>& audioBuffer, const juc
     float ch2Release = m_state.ch2Release->get();
 
     float ch2Gain = m_state.ch2Gain->get();
+    float ch2Pan = m_state.ch2Pan->get();
 
     auto ch3LfoWaveform = m_state.ch3LfoWaveform->getIndex();
     auto ch3LfoFrequency = m_state.ch3LfoFrequency->get();
@@ -110,20 +112,21 @@ void Synthesiser::processBlock (juce::AudioBuffer<float>& audioBuffer, const juc
     float ch3Release = m_state.ch3Release->get();
 
     float ch3Gain = m_state.ch3Gain->get();
+    float ch3Pan = m_state.ch3Pan->get();
 
     const std::array<ChannelParameters, 3> parameters {{
         { ch1IsEnabled, { ch1LfoWaveform, ch1LfoFrequency },
           { ch1HasKeyboard, ch1OscAWaveForm, ch1OscBWaveForm, ch1WaveformBlend, ch1OscFrequency, ch1OscDetuneCents, ch1LfoFreqModDepth, ch1LfoAmpModDepth },
           { ch1FilterType, ch1FilterCutoff, ch1FilterResonance, ch1LfoCutoffModDepth, ch1LfoResonanceModDepth },
-          { ch1Attack, ch1Decay, ch1Sustain, ch1Release }, ch1Gain },
+          { ch1Attack, ch1Decay, ch1Sustain, ch1Release }, ch1Gain, ch1Pan },
         { ch2IsEnabled, { ch2LfoWaveform, ch2LfoFrequency },
           { ch2HasKeyboard, ch2OscAWaveForm, ch2OscBWaveForm, ch2WaveformBlend, ch2OscFrequency, ch2OscDetuneCents, ch2LfoFreqModDepth, ch2LfoAmpModDepth },
           { ch2FilterType, ch2FilterCutoff, ch2FilterResonance, ch2LfoCutoffModDepth, ch2LfoResonanceModDepth },
-          { ch2Attack, ch2Decay, ch2Sustain, ch2Release }, ch2Gain },
+          { ch2Attack, ch2Decay, ch2Sustain, ch2Release }, ch2Gain, ch2Pan },
         { ch3IsEnabled, { ch3LfoWaveform, ch3LfoFrequency },
           { ch3HasKeyboard, ch3OscAWaveForm, ch3OscBWaveForm, ch3WaveformBlend, ch3OscFrequency, ch3OscDetuneCents, ch3LfoFreqModDepth, ch3LfoAmpModDepth },
           { ch3FilterType, ch3FilterCutoff, ch3FilterResonance, ch3LfoCutoffModDepth, ch3LfoResonanceModDepth },
-          { ch3Attack, ch3Decay, ch3Sustain, ch3Release }, ch3Gain }
+          { ch3Attack, ch3Decay, ch3Sustain, ch3Release }, ch3Gain, ch3Pan }
     }};
 
     for (int i = 0; i < getNumVoices(); ++i) {
@@ -147,6 +150,8 @@ void Synthesiser::processBlock (juce::AudioBuffer<float>& audioBuffer, const juc
                     std::apply([&](auto... args) { channel.updateAdsrParameters(args...); }, current.adsr);
                 if (!m_parametersInitialised || current.gain != previous.gain)
                     channel.updateGainParameters(current.gain);
+                if (!m_parametersInitialised || current.pan != previous.pan)
+                    voice->updatePanParameters(channelIndex, current.pan);
             }
         }
     }

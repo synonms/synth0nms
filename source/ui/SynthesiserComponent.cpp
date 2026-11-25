@@ -35,8 +35,8 @@ void SynthesiserComponent::resized()
     --------------------------
     */
     const auto bounds = getLocalBounds();
-    const auto columnWidth = bounds.getWidth() / 3;
-    const auto channelWidth = columnWidth * 2;
+    const auto columnWidth = bounds.getWidth() / 4;
+    const auto channelWidth = columnWidth * 3;
     const auto rowHeight = bounds.getHeight() / 7;
     const auto channelHeight = rowHeight * 2;
 
