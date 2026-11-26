@@ -1,6 +1,7 @@
 #include "GainStageComponent.h"
 
 #include "UiHelpers.h"
+#include "utilities/ComponentLayout.h"
 
 GainStageComponent::GainStageComponent(Synth0nmsAudioProcessor& audioProcessor, const std::string& parameterPrefix)
 {
@@ -39,15 +40,16 @@ void GainStageComponent::resized()
     ---------------
     */
 
-    const auto bounds = getLocalBounds().reduced(UiHelpers::Layout::defaultPadding);
-    const auto columnWidth = bounds.getWidth() / 2;
-    const auto labelY = bounds.getHeight() - UiHelpers::Layout::defaultFooterHeight;
-    const auto panCenterX = bounds.getX() + (columnWidth / 2);
-    const auto gainCenterX = panCenterX + columnWidth;
+    const auto bounds = getLocalBounds();
+    const auto layout = ComponentLayout(bounds.reduced(
+        juce::jmin(UiHelpers::Layout::defaultPadding, bounds.getWidth() / 2),
+        juce::jmin(UiHelpers::Layout::defaultPadding, bounds.getHeight() / 2)), 2);
+    const auto col1Bounds = layout.getControlBlockBounds(0);
+    const auto col2Bounds = layout.getControlBlockBounds(1);
 
-    m_panSlider.setBounds(panCenterX - UiHelpers::Controls::defaultRotarySliderOffsetX, UiHelpers::Layout::defaultBodyControlsY, UiHelpers::Controls::defaultRotarySliderWidth, UiHelpers::Controls::defaultRotarySliderHeight);
-    m_gainSlider.setBounds(gainCenterX - UiHelpers::Controls::defaultLinearSliderOffset, UiHelpers::Layout::defaultBodyControlsY, UiHelpers::Controls::defaultRotarySliderWidth, UiHelpers::Controls::defaultRotarySliderHeight);
+    m_panSlider.setBounds(col1Bounds.getBodyBounds());
+    m_gainSlider.setBounds(col2Bounds.getBodyBounds());
 
-    m_panLabel.setBounds(bounds.getX(), labelY, columnWidth, UiHelpers::Layout::defaultFooterHeight);
-    m_gainLabel.setBounds(columnWidth, labelY, columnWidth, UiHelpers::Layout::defaultFooterHeight);
+    m_panLabel.setBounds(col1Bounds.getLabelBounds());
+    m_gainLabel.setBounds(col2Bounds.getLabelBounds());
 }

@@ -1,17 +1,17 @@
 #include "UiHelpers.h"
 
-void UiHelpers::configureHorizonalSlider(juce::Slider& slider)
+void UiHelpers::configureHorizontalSlider(juce::Slider& slider, const bool hasTextBox)
 {
     slider.setColour(juce::Slider::ColourIds::textBoxTextColourId, juce::Colours::darkgrey);
     slider.setSliderStyle(juce::Slider::SliderStyle::LinearHorizontal);
-    slider.setTextBoxStyle(juce::Slider::TextBoxAbove, true, 50, 25);
+    slider.setTextBoxStyle(hasTextBox ? juce::Slider::TextBoxAbove : juce::Slider::NoTextBox, true, 50, 25);
 }
 
-void UiHelpers::configureHorizonalBarSlider(juce::Slider& slider)
+void UiHelpers::configureHorizontalBarSlider(juce::Slider& slider, const bool hasTextBox)
 {
     slider.setColour(juce::Slider::ColourIds::textBoxTextColourId, juce::Colours::darkgrey);
     slider.setSliderStyle(juce::Slider::SliderStyle::LinearBar);
-    slider.setTextBoxStyle(juce::Slider::TextBoxAbove, true, 50, 25);
+    slider.setTextBoxStyle(hasTextBox ? juce::Slider::TextBoxAbove : juce::Slider::NoTextBox, true, 50, 25);
 }
 
 void UiHelpers::configureLabel(juce::Label& label)
@@ -41,16 +41,16 @@ void UiHelpers::configureToggleButton(juce::TextButton& button, const juce::Stri
     button.setColour(juce::TextButton::ColourIds::buttonOnColourId, juce::Colours::green);
 }
 
-void UiHelpers::configureVerticalSlider(juce::Slider& slider)
+void UiHelpers::configureVerticalSlider(juce::Slider& slider, const bool hasTextBox)
 {
     slider.setColour(juce::Slider::ColourIds::textBoxTextColourId, juce::Colours::darkgrey);
     slider.setSliderStyle(juce::Slider::SliderStyle::LinearVertical);
-    slider.setTextBoxStyle(juce::Slider::TextBoxAbove, true, Controls::defaultLinearSliderTextBoxWidth, Controls::defaultLinearSliderTextBoxHeight);
+    slider.setTextBoxStyle(hasTextBox ? juce::Slider::TextBoxAbove : juce::Slider::NoTextBox, true, Controls::defaultLinearSliderTextBoxWidth, Controls::defaultLinearSliderTextBoxHeight);
 }
 
-void UiHelpers::configureVerticalBarSlider(juce::Slider& slider)
+void UiHelpers::configureVerticalBarSlider(juce::Slider& slider, const bool hasTextBox)
 {
     slider.setColour(juce::Slider::ColourIds::textBoxTextColourId, juce::Colours::darkgrey);
     slider.setSliderStyle(juce::Slider::SliderStyle::LinearBarVertical);
-    slider.setTextBoxStyle(juce::Slider::TextBoxAbove, true, Controls::defaultLinearSliderTextBoxWidth, Controls::defaultLinearSliderTextBoxHeight);
+    slider.setTextBoxStyle(hasTextBox ? juce::Slider::TextBoxAbove : juce::Slider::NoTextBox, true, Controls::defaultLinearSliderTextBoxWidth, Controls::defaultLinearSliderTextBoxHeight);
 }

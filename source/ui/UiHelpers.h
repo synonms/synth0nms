@@ -37,21 +37,21 @@ public:
         static constexpr int defaultRotarySliderTextBoxHeight = 20;
         static constexpr int defaultLinearSliderThickness = 20;
         static constexpr int defaultLinearSliderOffset = defaultLinearSliderThickness / 2;
-        static constexpr int defaultLinearSliderTextBoxWidth = 60;
-        static constexpr int defaultLinearSliderTextBoxHeight = 30;
+        static constexpr int defaultLinearSliderTextBoxWidth = defaultRotarySliderTextBoxWidth;
+        static constexpr int defaultLinearSliderTextBoxHeight = defaultRotarySliderTextBoxHeight;
         static constexpr int defaultComboBoxHeight = Layout::defaultHeaderHeight - (Layout::defaultPadding * 2);
         static constexpr int defaultMeterThickness = 30;
         static constexpr int defaultMeterSpacing = 2;
     };
 
 
-    static void configureHorizonalSlider(juce::Slider& slider);
-    static void configureHorizonalBarSlider(juce::Slider& slider);
+    static void configureHorizontalSlider(juce::Slider& slider, bool hasTextBox = true);
+    static void configureHorizontalBarSlider(juce::Slider& slider, bool hasTextBox = true);
     static void configureLabel(juce::Label& label);
     static void configureRotarySlider(juce::Slider& slider);
     static void configureTitleLabel(juce::Label& label);
     static void configureToggleButton(juce::TextButton& button, const juce::String& label);
-    static void configureVerticalSlider(juce::Slider& slider);
-    static void configureVerticalBarSlider(juce::Slider& slider);
+    static void configureVerticalSlider(juce::Slider& slider, bool hasTextBox = true);
+    static void configureVerticalBarSlider(juce::Slider& slider, bool hasTextBox = true);
 };
 

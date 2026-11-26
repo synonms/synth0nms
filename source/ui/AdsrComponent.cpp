@@ -1,6 +1,7 @@
 #include "AdsrComponent.h"
 
 #include "UiHelpers.h"
+#include "utilities/ComponentLayout.h"
 
 AdsrComponent::AdsrComponent(Synth0nmsAudioProcessor& audioProcessor, const juce::String& parameterPrefix)
 {
@@ -44,22 +45,22 @@ void AdsrComponent::paint(juce::Graphics& graphics)
 
 void AdsrComponent::resized()
 {
-    const juce::Rectangle<int> bounds = getLocalBounds().reduced(UiHelpers::Layout::defaultPadding);
-    const auto columnWidth = bounds.getWidth() / 4;
-    const auto sliderHeight = bounds.getHeight() - UiHelpers::Layout::defaultHeaderHeight - UiHelpers::Layout::defaultFooterHeight - (UiHelpers::Layout::defaultPadding * 2);
-    const auto labelY = bounds.getHeight() - UiHelpers::Layout::defaultFooterHeight;
-    const auto attackCenterX = columnWidth / 2;
-    const auto decayCenterX = attackCenterX + columnWidth;
-    const auto sustainCenterX = decayCenterX + columnWidth;
-    const auto releaseCenterX = sustainCenterX + columnWidth;
+    const auto bounds = getLocalBounds();
+    const auto layout = ComponentLayout(bounds.reduced(
+        juce::jmin(UiHelpers::Layout::defaultPadding, bounds.getWidth() / 2),
+        juce::jmin(UiHelpers::Layout::defaultPadding, bounds.getHeight() / 2)), 4);
+    const auto col1Bounds = layout.getControlBlockBounds(0);
+    const auto col2Bounds = layout.getControlBlockBounds(1);
+    const auto col3Bounds = layout.getControlBlockBounds(2);
+    const auto col4Bounds = layout.getControlBlockBounds(3);
 
-    m_attackSlider.setBounds (attackCenterX - UiHelpers::Controls::defaultLinearSliderOffset, UiHelpers::Layout::defaultBodyControlsY, UiHelpers::Controls::defaultLinearSliderThickness, sliderHeight);
-    m_decaySlider.setBounds (decayCenterX - UiHelpers::Controls::defaultLinearSliderOffset, UiHelpers::Layout::defaultBodyControlsY, UiHelpers::Controls::defaultLinearSliderThickness, sliderHeight);
-    m_sustainSlider.setBounds (sustainCenterX - UiHelpers::Controls::defaultLinearSliderOffset, UiHelpers::Layout::defaultBodyControlsY, UiHelpers::Controls::defaultLinearSliderThickness, sliderHeight);
-    m_releaseSlider.setBounds (releaseCenterX - UiHelpers::Controls::defaultLinearSliderOffset, UiHelpers::Layout::defaultBodyControlsY, UiHelpers::Controls::defaultLinearSliderThickness, sliderHeight);
+    m_attackSlider.setBounds (col1Bounds.getBodyBounds());
+    m_decaySlider.setBounds (col2Bounds.getBodyBounds());
+    m_sustainSlider.setBounds (col3Bounds.getBodyBounds());
+    m_releaseSlider.setBounds (col4Bounds.getBodyBounds());
 
-    m_attackLabel.setBounds(0, labelY, columnWidth, UiHelpers::Layout::defaultFooterHeight);
-    m_decayLabel.setBounds(columnWidth, labelY, columnWidth, UiHelpers::Layout::defaultFooterHeight);
-    m_sustainLabel.setBounds(columnWidth * 2, labelY, columnWidth, UiHelpers::Layout::defaultFooterHeight);
-    m_releaseLabel.setBounds(columnWidth * 3, labelY, columnWidth, UiHelpers::Layout::defaultFooterHeight);
+    m_attackLabel.setBounds(col1Bounds.getLabelBounds());
+    m_decayLabel.setBounds(col2Bounds.getLabelBounds());
+    m_sustainLabel.setBounds(col3Bounds.getLabelBounds());
+    m_releaseLabel.setBounds(col4Bounds.getLabelBounds());
 }

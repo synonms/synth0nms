@@ -12,9 +12,8 @@ OscillatorComponent::OscillatorComponent(Synth0nmsAudioProcessor& audioProcessor
     addAndMakeVisible(m_waveformAComboBox);
     addAndMakeVisible(m_waveformBComboBox);
 
-    UiHelpers::configureVerticalBarSlider(m_waveformBlendSlider);
+    UiHelpers::configureVerticalBarSlider(m_waveformBlendSlider, false);
     m_waveformBlendSlider.setTitle("lfo");
-    m_waveformBlendSlider.setTextBoxStyle(juce::Slider::TextEntryBoxPosition::NoTextBox, true, 0, 0);
     addAndMakeVisible(m_waveformBlendSlider);
 
     UiHelpers::configureRotarySlider(m_frequencySlider);
@@ -29,11 +28,8 @@ OscillatorComponent::OscillatorComponent(Synth0nmsAudioProcessor& audioProcessor
     UiHelpers::configureLabel(m_detuneLabel);
     addAndMakeVisible(m_detuneLabel);
 
-    UiHelpers::configureHorizonalSlider(m_lfoFreqModDepthSlider);
+    UiHelpers::configureHorizontalSlider(m_lfoFreqModDepthSlider, false);
     addAndMakeVisible(m_lfoFreqModDepthSlider);
-
-    UiHelpers::configureLabel(m_lfoFreqModLabel);
-    addAndMakeVisible(m_lfoFreqModLabel);
 
     Synth0nmsState& state = audioProcessor.getState();
 
@@ -71,8 +67,8 @@ void OscillatorComponent::resized()
     const auto col2Bounds = layout.getControlBlockBounds(1);
     const auto col3Bounds = layout.getControlBlockBounds(2);
 
-    m_waveformAComboBox.setBounds(col1Bounds.getFooterBounds());
-    m_waveformBlendSlider.setBounds(col1Bounds.getFullBodyBounds());
+    m_waveformAComboBox.setBounds(col1Bounds.getLabelBounds());
+    m_waveformBlendSlider.setBounds(col1Bounds.getBodyBounds());
     m_waveformBComboBox.setBounds(col1Bounds.getHeaderBounds());
 
     m_frequencySlider.setBounds(col2Bounds.getBodyBounds());
@@ -81,6 +77,5 @@ void OscillatorComponent::resized()
     m_frequencyLabel.setBounds(col2Bounds.getLabelBounds());
     m_detuneLabel.setBounds(col3Bounds.getLabelBounds());
 
-    m_lfoFreqModLabel.setBounds(col2Bounds.getFooterBounds());
-    m_lfoFreqModDepthSlider.setBounds(col3Bounds.getFooterBounds());
+    m_lfoFreqModDepthSlider.setBounds(col3Bounds.getLfoModFooterBounds());
 }

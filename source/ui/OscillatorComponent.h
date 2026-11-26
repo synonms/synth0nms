@@ -24,7 +24,6 @@ private:
     juce::Slider m_detuneSlider;
     juce::Label m_detuneLabel { "lblFreq", "Detune" };
     juce::Slider m_lfoFreqModDepthSlider;
-    juce::Label m_lfoFreqModLabel { "lblLfoFreqMod", "LFO Mod" };
 
     std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> m_waveformAAttachment;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> m_waveformBAttachment;

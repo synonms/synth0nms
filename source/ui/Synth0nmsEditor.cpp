@@ -10,13 +10,12 @@ Synth0nmsAudioProcessorEditor::Synth0nmsAudioProcessorEditor (Synth0nmsAudioProc
 {
     setResizable(false, true);
     setResizeLimits(1024, 512, 4096, 2048);
-    centreWithSize(UiHelpers::Window::defaultWidth, UiHelpers::Window::defaultHeight);
     getConstrainer()->setFixedAspectRatio(2.0f);
 //    setLookAndFeel(&m_lookAndFeel);
 
     addAndMakeVisible(m_synthesiserComponent);
 
-    repaint();
+    setSize(UiHelpers::Window::defaultWidth, UiHelpers::Window::defaultHeight);
 }
 
 Synth0nmsAudioProcessorEditor::~Synth0nmsAudioProcessorEditor()
@@ -33,6 +32,6 @@ void Synth0nmsAudioProcessorEditor::paint (juce::Graphics& graphics)
 
 void Synth0nmsAudioProcessorEditor::resized()
 {
-    m_synthesiserComponent.setBounds(getBounds());
+    m_synthesiserComponent.setBounds(getLocalBounds());
 }
 

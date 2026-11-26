@@ -17,6 +17,7 @@ private:
     juce::ComboBox m_waveformComboBox;
     juce::Slider m_frequencySlider;
     juce::Label m_frequencyLabel { "lblFreq", "Freq"};
+    juce::Label m_lfoModLabel { "lblLfoMOd", "LFO MOD"};
 
     std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> m_waveformAttachment;
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_frequencyAttachment;

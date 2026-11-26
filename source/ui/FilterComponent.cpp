@@ -1,6 +1,7 @@
 #include "FilterComponent.h"
 
 #include "UiHelpers.h"
+#include "utilities/ComponentLayout.h"
 
 FilterComponent::FilterComponent(Synth0nmsAudioProcessor& audioProcessor, const std::string& parameterPrefix)
 {
@@ -14,11 +15,8 @@ FilterComponent::FilterComponent(Synth0nmsAudioProcessor& audioProcessor, const 
     UiHelpers::configureLabel(m_cutoffLabel);
     addAndMakeVisible(m_cutoffLabel);
 
-    UiHelpers::configureRotarySlider(m_lfoCutoffModSlider);
+    UiHelpers::configureHorizontalSlider(m_lfoCutoffModSlider, false);
     addAndMakeVisible(m_lfoCutoffModSlider);
-
-    UiHelpers::configureLabel(m_lfoCutoffModLabel);
-    addAndMakeVisible(m_lfoCutoffModLabel);
 
     UiHelpers::configureRotarySlider(m_resonanceSlider);
     addAndMakeVisible(m_resonanceSlider);
@@ -26,11 +24,8 @@ FilterComponent::FilterComponent(Synth0nmsAudioProcessor& audioProcessor, const 
     UiHelpers::configureLabel(m_resonanceLabel);
     addAndMakeVisible(m_resonanceLabel);
 
-    UiHelpers::configureRotarySlider(m_lfoResModSlider);
+    UiHelpers::configureHorizontalSlider(m_lfoResModSlider, false);
     addAndMakeVisible(m_lfoResModSlider);
-
-    UiHelpers::configureLabel(m_lfoResModLabel);
-    addAndMakeVisible(m_lfoResModLabel);
 
     Synth0nmsState& state = audioProcessor.getState();
 
@@ -50,32 +45,30 @@ void FilterComponent::paint(juce::Graphics& graphics)
 void FilterComponent::resized()
 {
     /*
-    -----------------------------
-    |   TYPE                    |
-    |    []   | []  | []  | []  |
-    |    ()   | ()  | ()  | ()  |
-    |  CUTOFF | LFO | RES | LFO |
-    -----------------------------
+    ---------------------
+    |   TYPE            |
+    |    []   | []      |
+    |    ()   | ()      |
+    |  CUTOFF | RES     |
+    | LFO <-> | LFO <-> |
+    ---------------------
     */
 
-    const auto bounds = getLocalBounds().reduced(UiHelpers::Layout::defaultPadding);
-    const auto columnWidth = bounds.getWidth() / 4;
-    const auto comboBoxWidth = (columnWidth * 2) - (UiHelpers::Layout::defaultPadding * 2);
-    const auto labelY = bounds.getHeight() - UiHelpers::Layout::defaultFooterHeight;
-    const auto cutoffCenterX = bounds.getX() + (columnWidth / 2);
-    const auto lfoCutoffCenterX = cutoffCenterX + columnWidth;
-    const auto resonanceCenterX = lfoCutoffCenterX + columnWidth;
-    const auto lfoResonanceCenterX = resonanceCenterX + columnWidth;
+    const auto bounds = getLocalBounds();
+    const auto layout = ComponentLayout(bounds.reduced(
+        juce::jmin(UiHelpers::Layout::defaultPadding, bounds.getWidth() / 2),
+        juce::jmin(UiHelpers::Layout::defaultPadding, bounds.getHeight() / 2)), 2);
+    const auto col1Bounds = layout.getControlBlockBounds(0);
+    const auto col2Bounds = layout.getControlBlockBounds(1);
 
-    m_filterTypeComboBox.setBounds(UiHelpers::Layout::defaultPadding, UiHelpers::Layout::defaultPadding, comboBoxWidth, UiHelpers::Controls::defaultComboBoxHeight);
+    m_filterTypeComboBox.setBounds(col1Bounds.getHeaderBounds());
 
-    m_cutoffSlider.setBounds(cutoffCenterX - UiHelpers::Controls::defaultRotarySliderOffsetX, UiHelpers::Layout::defaultBodyControlsY, UiHelpers::Controls::defaultRotarySliderWidth, UiHelpers::Controls::defaultRotarySliderHeight);
-    m_lfoCutoffModSlider.setBounds(lfoCutoffCenterX - UiHelpers::Controls::defaultRotarySliderOffsetX, UiHelpers::Layout::defaultBodyControlsY, UiHelpers::Controls::defaultRotarySliderWidth, UiHelpers::Controls::defaultRotarySliderHeight);
-    m_resonanceSlider.setBounds(resonanceCenterX - UiHelpers::Controls::defaultRotarySliderOffsetX, UiHelpers::Layout::defaultBodyControlsY, UiHelpers::Controls::defaultRotarySliderWidth, UiHelpers::Controls::defaultRotarySliderHeight);
-    m_lfoResModSlider.setBounds(lfoResonanceCenterX - UiHelpers::Controls::defaultRotarySliderOffsetX, UiHelpers::Layout::defaultBodyControlsY, UiHelpers::Controls::defaultRotarySliderWidth, UiHelpers::Controls::defaultRotarySliderHeight);
+    m_cutoffSlider.setBounds(col1Bounds.getBodyBounds());
+    m_resonanceSlider.setBounds(col2Bounds.getBodyBounds());
 
-    m_cutoffLabel.setBounds(bounds.getX(), labelY, columnWidth, UiHelpers::Layout::defaultFooterHeight);
-    m_lfoCutoffModLabel.setBounds(columnWidth, labelY, columnWidth, UiHelpers::Layout::defaultFooterHeight);
-    m_resonanceLabel.setBounds(columnWidth * 2, labelY, columnWidth, UiHelpers::Layout::defaultFooterHeight);
-    m_lfoResModLabel.setBounds(columnWidth * 3, labelY, columnWidth, UiHelpers::Layout::defaultFooterHeight);
+    m_cutoffLabel.setBounds(col1Bounds.getLabelBounds());
+    m_resonanceLabel.setBounds(col2Bounds.getLabelBounds());
+
+    m_lfoCutoffModSlider.setBounds(col1Bounds.getLfoModFooterBounds());
+    m_lfoResModSlider.setBounds(col2Bounds.getLfoModFooterBounds());
 }

@@ -43,14 +43,19 @@ ChannelComponent::ChannelComponent(Synth0nmsAudioProcessor& audioProcessor, cons
 
 void ChannelComponent::paint(juce::Graphics& graphics)
 {
-    auto bounds = getLocalBounds().toFloat();
-    const auto bodyBounds = bounds.removeFromRight(bounds.getWidth() - UiHelpers::Layout::defaultChromeThickness).removeFromBottom(bounds.getHeight() - UiHelpers::Layout::defaultChromeThickness);
+    graphics.fillAll(juce::Colours::darkgrey);
 
-    graphics.setColour(juce::Colours::darkgrey);
-    graphics.fillRoundedRectangle(bounds, UiHelpers::Layout::defaultCornerRadius);
+    auto boundsWithoutChrome = getLocalBounds().toFloat();
+    boundsWithoutChrome.removeFromLeft(UiHelpers::Layout::defaultChromeThickness);
+    boundsWithoutChrome.removeFromTop(UiHelpers::Layout::defaultChromeThickness);
+
+    graphics.setColour(juce::Colours::ivory.darker());
+    graphics.fillRoundedRectangle(boundsWithoutChrome, UiHelpers::Layout::defaultCornerRadius);
+
+    boundsWithoutChrome.removeFromBottom(UiHelpers::Layout::defaultFooterHeight);
 
     graphics.setColour(juce::Colours::ivory);
-    graphics.fillRoundedRectangle(bodyBounds, UiHelpers::Layout::defaultCornerRadius);
+    graphics.fillRoundedRectangle(boundsWithoutChrome, UiHelpers::Layout::defaultCornerRadius);
 }
 
 void ChannelComponent::resized()
@@ -59,7 +64,7 @@ void ChannelComponent::resized()
     -----------------------------------------
     | [x] | LFO | OSC | FILTER | ADSR | AMP |
     -----------------------------------------
-       0     1     3      4       4      2
+       0     1     3      2       4      2
     */
 
     const auto bounds = getLocalBounds();
@@ -67,7 +72,7 @@ void ChannelComponent::resized()
     bodyBounds.removeFromLeft(UiHelpers::Layout::defaultChromeThickness);
     bodyBounds.removeFromTop(UiHelpers::Layout::defaultChromeThickness);
 
-    const auto columnWidth = bodyBounds.getWidth() / 14;
+    const auto columnWidth = bodyBounds.getWidth() / 12;
     const auto buttonSize = UiHelpers::Layout::defaultChromeThickness - (UiHelpers::Layout::defaultPadding * 2);
 
     m_isEnabledButton.setBounds(UiHelpers::Layout::defaultPadding, UiHelpers::Layout::defaultPadding, buttonSize, buttonSize);
@@ -80,7 +85,7 @@ void ChannelComponent::resized()
     m_oscillatorComponent.setBounds(m_lfoComponent.getRight(), m_lfoComponent.getY(), columnWidth * 3, bodyBounds.getHeight());
     m_oscLabel.setBounds(m_oscillatorComponent.getX(), bounds.getY(), m_oscillatorComponent.getWidth(), UiHelpers::Layout::defaultChromeThickness);
 
-    m_filterComponent.setBounds(m_oscillatorComponent.getRight(), m_oscillatorComponent.getY(), columnWidth * 4, bodyBounds.getHeight());
+    m_filterComponent.setBounds(m_oscillatorComponent.getRight(), m_oscillatorComponent.getY(), columnWidth * 2, bodyBounds.getHeight());
     m_filterLabel.setBounds(m_filterComponent.getX(), bounds.getY(), m_filterComponent.getWidth(), UiHelpers::Layout::defaultChromeThickness);
 
     m_adsrComponent.setBounds(m_filterComponent.getRight(), m_filterComponent.getY(), columnWidth * 4, bodyBounds.getHeight());

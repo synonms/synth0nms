@@ -26,6 +26,7 @@ public:
         auto bounds = getBoundsBetweenHeaderAndFooter();
         const auto availablePadding = juce::jmax(0, bounds.getHeight() - UiHelpers::Layout::defaultLabelHeight);
         bounds.removeFromTop(juce::jmin(UiHelpers::Layout::defaultPadding, availablePadding));
+        bounds.removeFromBottom(juce::jmin(UiHelpers::Layout::defaultPadding, availablePadding));
         return bounds;
     }
 
@@ -49,6 +50,13 @@ public:
         auto bounds = getUsableBounds();
         bounds.removeFromTop(UiHelpers::Layout::defaultHeaderHeight);
         return bounds.removeFromBottom(UiHelpers::Layout::defaultFooterHeight);
+    }
+
+    [[nodiscard]] juce::Rectangle<int> getLfoModFooterBounds() const
+    {
+        auto bounds = getFooterBounds();
+        bounds.translate(0, UiHelpers::Layout::defaultPadding);
+        return bounds;
     }
 
 private:

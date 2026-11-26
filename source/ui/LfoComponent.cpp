@@ -16,6 +16,9 @@ LfoComponent::LfoComponent(Synth0nmsAudioProcessor& audioProcessor, const std::s
     UiHelpers::configureLabel(m_frequencyLabel);
     addAndMakeVisible(m_frequencyLabel);
 
+    UiHelpers::configureLabel(m_lfoModLabel);
+    addAndMakeVisible(m_lfoModLabel);
+
     Synth0nmsState& state = audioProcessor.getState();
 
     m_waveformAttachment = state.addComboBoxAttachment(parameterPrefix + Synth0nmsState::ParameterIds::lfoWaveform, m_waveformComboBox);
@@ -49,4 +52,6 @@ void LfoComponent::resized()
     m_waveformComboBox.setBounds(col1Bounds.getHeaderBounds());
     m_frequencySlider.setBounds(col1Bounds.getBodyBounds());
     m_frequencyLabel.setBounds(col1Bounds.getLabelBounds());
+
+    m_lfoModLabel.setBounds(col1Bounds.getLfoModFooterBounds());
 }

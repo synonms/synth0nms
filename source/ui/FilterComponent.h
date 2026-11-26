@@ -20,14 +20,11 @@ private:
     juce::Slider m_cutoffSlider;
     juce::Label m_cutoffLabel {"lblCutoff", "Cutoff"};
 
-    juce::Slider m_lfoCutoffModSlider;
-    juce::Label m_lfoCutoffModLabel {"lblLfoCutoffMod", "LFO"};
-
     juce::Slider m_resonanceSlider;
     juce::Label m_resonanceLabel {"lblRes", "Resonance"};
 
+    juce::Slider m_lfoCutoffModSlider;
     juce::Slider m_lfoResModSlider;
-    juce::Label m_lfoResModLabel {"lblLfoResMod", "LFO"};
 
     std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> m_filterTypeAttachment;
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_cutoffAttachment;
