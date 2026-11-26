@@ -34,11 +34,11 @@ void GainStage::setVelocity(const float velocity0to1)
 
 void GainStage::setMasterGain(const float gainDecibels)
 {
-    m_gainDecibels = gainDecibels;
+    setGainLinear(std::pow(10.0f, gainDecibels / 20.0f));
+}
 
-    // Convert dB to linear scalar
-    // -6dB ~= 0.5
-    const float gain = std::pow(10.0f, gainDecibels / 20.0f);
+void GainStage::setGainLinear(const float gain)
+{
     if (!m_gainInitialised)
     {
         m_masterGain.setCurrentAndTargetValue(gain);

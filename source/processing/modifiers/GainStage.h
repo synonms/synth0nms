@@ -17,13 +17,12 @@ public:
 
     void setVelocity(float velocity0to1);
     void setMasterGain(float gainDecibels);
+    void setGainLinear(float gain);
     void snapGainToTarget();
 
 private:
     // External parameters
     float m_velocity0to1 = 0;
-    float m_gainDecibels = 0;
-
     // Internal parameters
     float m_currentVelocityGain = 0;
     juce::LinearSmoothedValue<float> m_masterGain { 1.0f };

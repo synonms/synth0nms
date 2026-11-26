@@ -61,7 +61,7 @@ void configureChannel(OscillatorChannel& channel, const bool keyboard, const flo
     channel.updateOscillatorParameters(keyboard, 0, 2, blend, 440.0, 0.0f, 0.0f, 0.0f);
     channel.updateFilterParameters(0, 1000.0f, 0.0f, 0.0f, 0.0f);
     channel.updateAdsrParameters(0.0f, 0.0f, 1.0f, 0.1f);
-    channel.updateGainParameters(0.0f);
+    channel.updateGainParameters(0.5f);
 }
 
 void checkFixedFrequencyAndIdleTargets()
@@ -80,8 +80,8 @@ void checkFixedFrequencyAndIdleTargets()
     configureChannel(changed, true, 0.0f);
     configureChannel(initial, true, 1.0f);
     changed.updateOscillatorParameters(true, 0, 2, 1.0f, 440.0, 0.0f, 0.0f, 0.0f);
-    changed.updateGainParameters(20.0f);
-    initial.updateGainParameters(20.0f);
+    changed.updateGainParameters(1.0f);
+    initial.updateGainParameters(1.0f);
     changed.startNote(69, 1.0f, nullptr, 0);
     initial.startNote(69, 1.0f, nullptr, 0);
     for (int i = 0; i < 512; ++i)

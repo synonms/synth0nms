@@ -125,21 +125,8 @@ bool Synth0nmsAudioProcessor::isBusesLayoutSupported (const BusesLayout& layouts
     juce::ignoreUnused (layouts);
     return true;
 #else
-    // This is the place where you check if the layout is supported.
-    // In this template code we only support mono or stereo.
-    // Some plugin hosts do not support stereo layouts, so when a plugin has to support stereo,
-    // it might be necessary to change this implementation to handle that.
-
-    if (layouts.getMainOutputChannelSet() != juce::AudioChannelSet::mono()
-     && layouts.getMainOutputChannelSet() != juce::AudioChannelSet::stereo())
-        return false;
-
-    // This means that we support the channel layout with 1 input and 2 outputs (stereo)
-    if (layouts.getMainInputChannelSet() != juce::AudioChannelSet::mono()
-     && layouts.getMainInputChannelSet() != juce::AudioChannelSet::stereo())
-        return false;
-
-    return true;
+    return layouts.getMainOutputChannelSet() == juce::AudioChannelSet::stereo()
+        && layouts.getMainInputChannelSet().isDisabled();
 #endif
 }
 #endif
@@ -158,7 +145,7 @@ void Synth0nmsAudioProcessor::prepareToPlay (const double sampleRate, const int 
 {
     m_currentSampleRate = sampleRate;
 
-    m_synthesiser.initialise(sampleRate, samplesPerBlock, 2); // TODO: Do we need to provide output channels?
+    m_synthesiser.initialise(sampleRate, samplesPerBlock, getTotalNumOutputChannels());
 }
 
 void Synth0nmsAudioProcessor::processBlock (juce::AudioBuffer<float>& audioBuffer, juce::MidiBuffer& midiBuffer)
@@ -210,5 +197,4 @@ void Synth0nmsAudioProcessor::releaseResources()
 {
     // When playback stops, you can use this as an opportunity to free up any spare memory, etc.
 }
-
 

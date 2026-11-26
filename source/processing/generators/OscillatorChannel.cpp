@@ -172,5 +172,5 @@ void OscillatorChannel::updateAdsrParameters(const float attackSec, const float 
 
 void OscillatorChannel::updateGainParameters(const float gain)
 {
-    m_gainStage.setMasterGain(gain);
+    m_gainStage.setGainLinear(2.0f * gain);
 }

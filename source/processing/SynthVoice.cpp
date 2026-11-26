@@ -57,17 +57,7 @@ void SynthVoice::renderNextBlock (juce::AudioBuffer<float>& outputBuffer, const 
             rightSample += channelSamples[channelIndex] * m_channelPanGains[channelIndex].right;
         }
 
-        // Bounds check output (sanity clamp)
-        // Prevents a filter explosion from blowing speakers
-        if (std::abs(leftSample) > 10.0f || std::abs(rightSample) > 10.0f)
-        {
-            leftSample = 0.0f;
-            rightSample = 0.0f;
-        }
-
-        // Accumulate to output
-        // CRITICAL: Use += (add) not = (assign)
-        // Multiple voices write to the same buffer - assigning overwrites others
+        // Fixed per-voice headroom; the final output stage protects the summed mix.
         leftOut[sample] += leftSample * 0.1f;
         rightOut[sample] += rightSample * 0.1f;
 

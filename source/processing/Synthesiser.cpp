@@ -9,9 +9,8 @@ Synthesiser::Synthesiser(Synth0nmsState& state)
     : m_state(state)
 {
     addSound(new SynthSound());
-    addVoice(new SynthVoice());
-    addVoice(new SynthVoice());
-    addVoice(new SynthVoice());
+    for (int i = 0; i < 16; ++i)
+        addVoice(new SynthVoice());
 }
 
 void Synthesiser::initialise (const double sampleRate, const int samplesPerBlock, const int numOutputChannels)
@@ -23,6 +22,8 @@ void Synthesiser::initialise (const double sampleRate, const int samplesPerBlock
     processSpec.maximumBlockSize = samplesPerBlock;
     processSpec.sampleRate = sampleRate;
     processSpec.numChannels = numOutputChannels;
+
+    m_outputStage.initialise(processSpec);
 
     for (int i = 0; i < getNumVoices(); ++i) {
         if (auto* voice = dynamic_cast<SynthVoice*>(getVoice(i))) {
@@ -161,8 +162,5 @@ void Synthesiser::processBlock (juce::AudioBuffer<float>& audioBuffer, const juc
     // Render voices
     renderNextBlock(audioBuffer, midiBuffer, 0, audioBuffer.getNumSamples());
 
-    // Master parameters
-    float masterGain = m_state.masterGain->get();
-
-    // TODO: Apply master processing
+    m_outputStage.process(audioBuffer, m_state.masterGain->get());
 }

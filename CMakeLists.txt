@@ -91,6 +91,11 @@ if(SYNTH0NMS_BUILD_TESTS)
     target_link_libraries(ParameterSmoothingTests PRIVATE juce::juce_dsp juce::juce_recommended_config_flags)
     add_test(NAME ParameterSmoothingTests COMMAND ParameterSmoothingTests)
 
+    add_executable(GainStagingTests tests/GainStagingTests.cpp)
+    target_include_directories(GainStagingTests PRIVATE source)
+    target_link_libraries(GainStagingTests PRIVATE ${TARGET} juce::juce_audio_utils juce::juce_dsp juce::juce_recommended_config_flags)
+    add_test(NAME GainStagingTests COMMAND GainStagingTests)
+
     add_executable(LayoutTests tests/LayoutTests.cpp)
     target_include_directories(LayoutTests PRIVATE source)
     target_compile_definitions(LayoutTests PRIVATE JUCE_DISABLE_ASSERTIONS=1)

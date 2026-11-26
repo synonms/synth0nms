@@ -306,15 +306,15 @@ juce::AudioProcessorValueTreeState::ParameterLayout Synth0nmsState::createParame
     // GAIN
     auto gainRange = juce::NormalisableRange<float>(0.0f, 1.0f, 0.1f);
 
-    auto ch1GainParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(juce::String("ch1") + ParameterIds::gain, 1), "Gain", gainRange, 1.0f);
+    auto ch1GainParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(juce::String("ch1") + ParameterIds::gain, 1), "Gain", gainRange, 0.5f);
     ch1Gain = ch1GainParam.get();
     layout.add(std::move(ch1GainParam));
 
-    auto ch2GainParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(juce::String("ch2") + ParameterIds::gain, 1), "Gain", gainRange, 1.0f);
+    auto ch2GainParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(juce::String("ch2") + ParameterIds::gain, 1), "Gain", gainRange, 0.5f);
     ch2Gain = ch2GainParam.get();
     layout.add(std::move(ch2GainParam));
 
-    auto ch3GainParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(juce::String("ch3") + ParameterIds::gain, 1), "Gain", gainRange, 1.0f);
+    auto ch3GainParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(juce::String("ch3") + ParameterIds::gain, 1), "Gain", gainRange, 0.5f);
     ch3Gain = ch3GainParam.get();
     layout.add(std::move(ch3GainParam));
 

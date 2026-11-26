@@ -6,6 +6,7 @@
 #include <tuple>
 
 #include "Synth0nmsState.h"
+#include "modifiers/OutputStage.h"
 
 class Synthesiser : public juce::Synthesiser
 {
@@ -28,6 +29,7 @@ private:
     };
 
     Synth0nmsState& m_state;
+    OutputStage m_outputStage;
     std::array<ChannelParameters, 3> m_previousParameters {};
     bool m_parametersInitialised = false;
 };
