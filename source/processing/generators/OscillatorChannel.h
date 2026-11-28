@@ -22,7 +22,7 @@ public:
     void stopNote (float velocity, bool allowTailOff);
 
     void updateLfoParameters(int lfoWaveformIndex, float lfoFrequencyHz);
-    void updateOscillatorParameters(bool hasKeyboard, int waveformAIndex, int waveformBIndex, float waveformBlend, double frequencyHz, float detuneCents, float lfoFreqModDepth, float lfoAmpModDepth);
+    void updateOscillatorParameters(int waveformAIndex, int waveformBIndex, float waveformBlend, float detuneCents, float lfoFreqModDepth);
     void updateFilterParameters(int filterTypeIndex, float cutoffHz, float resonance, float lfoCutoffModDepth, float lfoResonanceModDepth);
     void updateAdsrParameters(float attackSec, float decaySec, float sustainLevel, float releaseSec);
     void updateGainParameters(float gain);
@@ -34,13 +34,11 @@ private:
     static constexpr double kMaxPitchModSemitones = 2.0; // +/- 2 semitones at full depth
 
     double m_sampleRate = 44100;
-    bool m_hasKeyboard = true;
-    double m_fixedFrequency = 440.0;
+//    double m_fixedFrequency = 440.0;
     juce::LinearSmoothedValue<float> m_waveformBlend { 0.0f };
     juce::LinearSmoothedValue<float> m_detuneCents { 0.0f };
     double m_detuneMultiplier = 1.0;
     juce::LinearSmoothedValue<float> m_lfoFreqModDepth { 0.0f };
-    juce::LinearSmoothedValue<float> m_lfoAmpModDepth { 0.0f };
     juce::LinearSmoothedValue<float> m_lfoCutoffModDepth { 0.0f };
     juce::LinearSmoothedValue<float> m_lfoResonanceModDepth { 0.0f };
     juce::LinearSmoothedValue<float> m_filterCutoff { 0.0f };

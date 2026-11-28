@@ -18,7 +18,7 @@ void OscillatorChannel::initialise(const juce::dsp::ProcessSpec& processSpec)
 {
     m_sampleRate = processSpec.sampleRate;
 
-    for (auto* smoother : { &m_waveformBlend, &m_detuneCents, &m_lfoFreqModDepth, &m_lfoAmpModDepth,
+    for (auto* smoother : { &m_waveformBlend, &m_detuneCents, &m_lfoFreqModDepth,
                             &m_lfoCutoffModDepth, &m_lfoResonanceModDepth, &m_filterCutoff, &m_filterResonance })
         smoother->reset(processSpec.sampleRate, 0.01);
     m_oscillatorParametersInitialised = false;
@@ -40,7 +40,6 @@ float OscillatorChannel::getNextSample()
     const float lfoSample = m_lfo.getNextSample();
     const float waveformBlend = m_waveformBlend.getNextValue();
     const float lfoFreqModDepth = m_lfoFreqModDepth.getNextValue();
-    const float lfoAmpModDepth = m_lfoAmpModDepth.getNextValue();
     const float lfoCutoffModDepth = m_lfoCutoffModDepth.getNextValue();
     const float lfoResonanceModDepth = m_lfoResonanceModDepth.getNextValue();
     if (m_detuneCents.isSmoothing())
@@ -66,18 +65,8 @@ float OscillatorChannel::getNextSample()
         oscillatorSample = (oscillatorSample * (1.0f - waveformBlend)) + (oscillatorBSample * waveformBlend);
     }
 
-    // Amplitude modulation (Tremolo - unipolar, scales between [1 - depth .. 1])
-    float modulatedOscSample = oscillatorSample;
-    if (lfoAmpModDepth > 0.0f)
-    {
-        const float depth = std::clamp(lfoAmpModDepth, 0.0f, 1.0f);
-        const float lfoUnipolar = std::clamp((lfoSample + 1.0f) * 0.5f, 0.0f, 1.0f);
-        const float ampMod = (1.0f - depth) + (depth * lfoUnipolar);
-        modulatedOscSample *= ampMod;
-    }
-
     // Filter (Shapes the tone per note)
-    const float filteredOscSample = m_filter.modifySample(modulatedOscSample, lfoSample, lfoCutoffModDepth, lfoResonanceModDepth);
+    const float filteredOscSample = m_filter.modifySample(oscillatorSample, lfoSample, lfoCutoffModDepth, lfoResonanceModDepth);
     // Amplitude Envelope (ADSR) (Shapes the volume per note)
     const float ampSample = m_amplitudeEnvelope.getNextSample();
     const float ampedOscSample = filteredOscSample * ampSample;
@@ -90,7 +79,7 @@ void OscillatorChannel::startNote(int midiNoteNumber, float velocity, juce::Synt
 {
     if (!m_amplitudeEnvelope.isActive())
     {
-        for (auto* smoother : { &m_waveformBlend, &m_detuneCents, &m_lfoFreqModDepth, &m_lfoAmpModDepth,
+        for (auto* smoother : { &m_waveformBlend, &m_detuneCents, &m_lfoFreqModDepth,
                                 &m_lfoCutoffModDepth, &m_lfoResonanceModDepth, &m_filterCutoff, &m_filterResonance })
             smoother->setCurrentAndTargetValue(smoother->getTargetValue());
         m_detuneMultiplier = std::exp2(static_cast<double>(m_detuneCents.getCurrentValue()) / 1200.0);
@@ -98,7 +87,7 @@ void OscillatorChannel::startNote(int midiNoteNumber, float velocity, juce::Synt
         m_gainStage.snapGainToTarget();
     }
 
-    const double frequencyHz = m_hasKeyboard ? juce::MidiMessage::getMidiNoteInHertz(midiNoteNumber) : m_fixedFrequency;
+    const double frequencyHz = juce::MidiMessage::getMidiNoteInHertz(midiNoteNumber);
     m_oscillatorA.setFrequency(frequencyHz);
     m_oscillatorB.setFrequency(frequencyHz);
 
@@ -128,29 +117,17 @@ void OscillatorChannel::updateLfoParameters(const int lfoWaveformIndex, const fl
     m_lfo.setWaveForm(static_cast<PolyBlepOscillator::WaveForm>(lfoWaveformIndex));
 }
 
-void OscillatorChannel::updateOscillatorParameters(const bool hasKeyboard, const int waveformAIndex, const int waveformBIndex, const float waveformBlend, const double frequencyHz,
-                                                   const float detuneCents, const float lfoFreqModDepth, const float lfoAmpModDepth)
+void OscillatorChannel::updateOscillatorParameters(const int waveformAIndex, const int waveformBIndex, const float waveformBlend,
+                                                   const float detuneCents, const float lfoFreqModDepth)
 {
     m_oscillatorA.setWaveForm(static_cast<PolyBlepOscillator::WaveForm>(waveformAIndex));
     m_oscillatorB.setWaveForm(static_cast<PolyBlepOscillator::WaveForm>(waveformBIndex));
     setSmootherTarget(m_waveformBlend, waveformBlend, m_oscillatorParametersInitialised);
     setSmootherTarget(m_detuneCents, detuneCents, m_oscillatorParametersInitialised);
     setSmootherTarget(m_lfoFreqModDepth, lfoFreqModDepth, m_oscillatorParametersInitialised);
-    setSmootherTarget(m_lfoAmpModDepth, lfoAmpModDepth, m_oscillatorParametersInitialised);
     if (!m_oscillatorParametersInitialised)
         m_detuneMultiplier = std::exp2(static_cast<double>(detuneCents) / 1200.0);
     m_oscillatorParametersInitialised = true;
-    m_fixedFrequency = frequencyHz;
-    if (!hasKeyboard)
-    {
-        m_oscillatorA.setFrequency(frequencyHz);
-        m_oscillatorB.setFrequency(frequencyHz);
-        if (m_hasKeyboard)
-        {
-            m_amplitudeEnvelope.noteOn();
-        }
-    }
-    m_hasKeyboard = hasKeyboard;
 }
 
 void OscillatorChannel::updateFilterParameters(const int filterTypeIndex, const float cutoffHz, const float resonance, const float lfoCutoffModDepth, const float lfoResonanceModDepth)

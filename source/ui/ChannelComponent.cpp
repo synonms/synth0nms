@@ -14,10 +14,6 @@ ChannelComponent::ChannelComponent(Synth0nmsAudioProcessor& audioProcessor, cons
     m_isEnabledButton.setState(isEnabledByDefault ? juce::Button::ButtonState::buttonDown : juce::Button::ButtonState::buttonNormal);
     addAndMakeVisible(m_isEnabledButton);
 
-    UiHelpers::configureToggleButton(m_hasKeyboardButton, "K");
-    m_hasKeyboardButton.setState(juce::Button::ButtonState::buttonDown);
-    addAndMakeVisible(m_hasKeyboardButton);
-
     UiHelpers::configureTitleLabel(m_lfoLabel);
     addAndMakeVisible(m_lfoLabel);
     UiHelpers::configureTitleLabel(m_oscLabel);
@@ -38,7 +34,6 @@ ChannelComponent::ChannelComponent(Synth0nmsAudioProcessor& audioProcessor, cons
     Synth0nmsState& state = audioProcessor.getState();
 
     m_isEnabledAttachment = state.addButtonAttachment(parameterPrefix + Synth0nmsState::ParameterIds::isEnabled, m_isEnabledButton);
-    m_hasKeyboardAttachment = state.addButtonAttachment(parameterPrefix + Synth0nmsState::ParameterIds::hasKeyboard, m_hasKeyboardButton);
 }
 
 void ChannelComponent::paint(juce::Graphics& graphics)
@@ -64,7 +59,7 @@ void ChannelComponent::resized()
     -----------------------------------------
     | [x] | LFO | OSC | FILTER | ADSR | AMP |
     -----------------------------------------
-       0     1     3      2       4      2
+       0     1     2      2       4      2
     */
 
     const auto bounds = getLocalBounds();
@@ -72,17 +67,15 @@ void ChannelComponent::resized()
     bodyBounds.removeFromLeft(UiHelpers::Layout::defaultChromeThickness);
     bodyBounds.removeFromTop(UiHelpers::Layout::defaultChromeThickness);
 
-    const auto columnWidth = bodyBounds.getWidth() / 12;
+    const auto columnWidth = bodyBounds.getWidth() / 11;
     const auto buttonSize = UiHelpers::Layout::defaultChromeThickness - (UiHelpers::Layout::defaultPadding * 2);
 
     m_isEnabledButton.setBounds(UiHelpers::Layout::defaultPadding, UiHelpers::Layout::defaultPadding, buttonSize, buttonSize);
-    m_hasKeyboardButton.setBounds(UiHelpers::Layout::defaultPadding, m_isEnabledButton.getBottom() + UiHelpers::Layout::defaultPadding, buttonSize, buttonSize);
-
 
     m_lfoComponent.setBounds(bodyBounds.getX(), bodyBounds.getY(), columnWidth, bodyBounds.getHeight());
     m_lfoLabel.setBounds(m_lfoComponent.getX(), bounds.getY(), m_lfoComponent.getWidth(), UiHelpers::Layout::defaultChromeThickness);
 
-    m_oscillatorComponent.setBounds(m_lfoComponent.getRight(), m_lfoComponent.getY(), columnWidth * 3, bodyBounds.getHeight());
+    m_oscillatorComponent.setBounds(m_lfoComponent.getRight(), m_lfoComponent.getY(), columnWidth * 2, bodyBounds.getHeight());
     m_oscLabel.setBounds(m_oscillatorComponent.getX(), bounds.getY(), m_oscillatorComponent.getWidth(), UiHelpers::Layout::defaultChromeThickness);
 
     m_filterComponent.setBounds(m_oscillatorComponent.getRight(), m_oscillatorComponent.getY(), columnWidth * 2, bodyBounds.getHeight());

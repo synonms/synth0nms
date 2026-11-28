@@ -54,32 +54,23 @@ void checkGainSmoothing()
     require(close(gain.modifySample(1.0f), 10.0f), "Reinitialisation must apply the current gain immediately");
 }
 
-void configureChannel(OscillatorChannel& channel, const bool keyboard, const float blend)
+void configureChannel(OscillatorChannel& channel, const float blend)
 {
     channel.initialise({ 48000.0, 512, 1 });
     channel.updateLfoParameters(0, 1.0f);
-    channel.updateOscillatorParameters(keyboard, 0, 2, blend, 440.0, 0.0f, 0.0f, 0.0f);
+    channel.updateOscillatorParameters(0, 2, blend, 0.0f, 0.0f);
     channel.updateFilterParameters(0, 1000.0f, 0.0f, 0.0f, 0.0f);
     channel.updateAdsrParameters(0.0f, 0.0f, 1.0f, 0.1f);
     channel.updateGainParameters(0.5f);
 }
 
-void checkFixedFrequencyAndIdleTargets()
+void checkIdleTargets()
 {
-    OscillatorChannel first;
-    OscillatorChannel second;
-    configureChannel(first, false, 0.0f);
-    configureChannel(second, false, 0.0f);
-    first.startNote(48, 1.0f, nullptr, 0);
-    second.startNote(72, 1.0f, nullptr, 0);
-    for (int i = 0; i < 2048; ++i)
-        require(first.getNextSample() == second.getNextSample(), "Fixed frequency must not depend on MIDI note");
-
     OscillatorChannel changed;
     OscillatorChannel initial;
-    configureChannel(changed, true, 0.0f);
-    configureChannel(initial, true, 1.0f);
-    changed.updateOscillatorParameters(true, 0, 2, 1.0f, 440.0, 0.0f, 0.0f, 0.0f);
+    configureChannel(changed, 0.0f);
+    configureChannel(initial, 1.0f);
+    changed.updateOscillatorParameters(0, 2, 1.0f, 0.0f, 0.0f);
     changed.updateGainParameters(1.0f);
     initial.updateGainParameters(1.0f);
     changed.startNote(69, 1.0f, nullptr, 0);
@@ -93,9 +84,9 @@ void checkBlendSmoothing()
     OscillatorChannel ramp;
     OscillatorChannel low;
     OscillatorChannel high;
-    configureChannel(ramp, true, 0.0001f);
-    configureChannel(low, true, 0.0001f);
-    configureChannel(high, true, 1.0f);
+    configureChannel(ramp, 0.0001f);
+    configureChannel(low, 0.0001f);
+    configureChannel(high, 1.0f);
     for (auto* channel : { &ramp, &low, &high })
         channel->startNote(69, 1.0f, nullptr, 0);
 
@@ -109,7 +100,7 @@ void checkBlendSmoothing()
     for (int i = 1; i <= 480; ++i)
     {
         if (i == 1 || i % 64 == 0)
-            ramp.updateOscillatorParameters(true, 0, 2, 1.0f, 440.0, 0.0f, 0.0f, 0.0f);
+            ramp.updateOscillatorParameters(0, 2, 1.0f, 0.0f, 0.0f);
         const float actual = ramp.getNextSample();
         const float lower = low.getNextSample();
         const float upper = high.getNextSample();
@@ -122,8 +113,8 @@ void checkFilterSmoothing()
 {
     OscillatorChannel filtered;
     OscillatorChannel unfiltered;
-    configureChannel(filtered, true, 0.0f);
-    configureChannel(unfiltered, true, 0.0f);
+    configureChannel(filtered, 0.0f);
+    configureChannel(unfiltered, 0.0f);
     filtered.updateFilterParameters(1, 1000.0f, 0.0f, 0.0f, 0.0f);
     filtered.startNote(69, 1.0f, nullptr, 0);
     unfiltered.startNote(69, 1.0f, nullptr, 0);
@@ -149,7 +140,7 @@ void checkFilterSmoothing()
 int main()
 {
     checkGainSmoothing();
-    checkFixedFrequencyAndIdleTargets();
+    checkIdleTargets();
     checkBlendSmoothing();
     checkFilterSmoothing();
 }

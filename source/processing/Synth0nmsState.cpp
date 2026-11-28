@@ -37,19 +37,6 @@ juce::AudioProcessorValueTreeState::ParameterLayout Synth0nmsState::createParame
     ch3IsEnabled = ch3IsEnabledParam.get();
     layout.add(std::move(ch3IsEnabledParam));
 
-    // Is frequency driven by input (keyboard) - NOTE: This should disable FREQ slider
-    auto ch1HasKeyboardParam = std::make_unique<juce::AudioParameterBool>(juce::ParameterID(juce::String("ch1") + ParameterIds::hasKeyboard, 1), "Has Keyboard", true);
-    ch1HasKeyboard = ch1HasKeyboardParam.get();
-    layout.add(std::move(ch1HasKeyboardParam));
-
-    auto ch2HasKeyboardParam = std::make_unique<juce::AudioParameterBool>(juce::ParameterID(juce::String("ch2") + ParameterIds::hasKeyboard, 1), "Has Keyboard", true);
-    ch2HasKeyboard = ch2HasKeyboardParam.get();
-    layout.add(std::move(ch2HasKeyboardParam));
-
-    auto ch3HasKeyboardParam = std::make_unique<juce::AudioParameterBool>(juce::ParameterID(juce::String("ch3") + ParameterIds::hasKeyboard, 1), "Has Keyboard", true);
-    ch3HasKeyboard = ch3HasKeyboardParam.get();
-    layout.add(std::move(ch3HasKeyboardParam));
-
     // LFO
     // Maps 0, 1, 2 to Sine, Saw, Square
     juce::StringArray lfoWaves {"Sine", "Sawtooth", "Square", "Triangle"};
@@ -121,21 +108,6 @@ juce::AudioProcessorValueTreeState::ParameterLayout Synth0nmsState::createParame
     ch3OscWaveformBlend = ch3OscWaveformBlendParam.get();
     layout.add(std::move(ch3OscWaveformBlendParam));
 
-    // Frequency Hz
-    auto oscFrequencyRange = juce::NormalisableRange<float>(20.0f, 20000.0f, 1.0f, 0.3f);
-
-    auto ch1OscFrequencyParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(juce::String("ch1") + ParameterIds::oscFrequency, 1), "Frequency", oscFrequencyRange, 440.0f);
-    ch1OscFrequency = ch1OscFrequencyParam.get();
-    layout.add(std::move(ch1OscFrequencyParam));
-
-    auto ch2OscFrequencyParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(juce::String("ch2") + ParameterIds::oscFrequency, 1), "Frequency", oscFrequencyRange, 440.0f);
-    ch2OscFrequency = ch2OscFrequencyParam.get();
-    layout.add(std::move(ch2OscFrequencyParam));
-
-    auto ch3OscFrequencyParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(juce::String("ch3") + ParameterIds::oscFrequency, 1), "Frequency", oscFrequencyRange, 440.0f);
-    ch3OscFrequency = ch3OscFrequencyParam.get();
-    layout.add(std::move(ch3OscFrequencyParam));
-
     // Detune Cents
     // 1 cent: 1/100th of a semitone (a tiny pitch shift)
     // 100 cents: 1 semitone (e.g., C to C♯)
@@ -170,10 +142,6 @@ juce::AudioProcessorValueTreeState::ParameterLayout Synth0nmsState::createParame
     ch1LfoResModDepth = ch1LfoResModDepthParam.get();
     layout.add(std::move(ch1LfoResModDepthParam));
 
-    auto ch1LfoAmpModDepthParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(juce::String("ch1") + ParameterIds::lfoAmpModDepth, 1), "LFO Amp Mod Depth", lfoModDepthRange, 0);
-    ch1LfoAmpModDepth = ch1LfoAmpModDepthParam.get();
-    layout.add(std::move(ch1LfoAmpModDepthParam));
-
     auto ch2LfoFreqModDepthParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(juce::String("ch2") + ParameterIds::lfoFreqModDepth, 1), "LFO Freq Mod Depth", lfoModDepthRange, 0);
     ch2LfoFreqModDepth = ch2LfoFreqModDepthParam.get();
     layout.add(std::move(ch2LfoFreqModDepthParam));
@@ -185,10 +153,6 @@ juce::AudioProcessorValueTreeState::ParameterLayout Synth0nmsState::createParame
     auto ch2LfoResModDepthParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(juce::String("ch2") + ParameterIds::lfoResModDepth, 1), "LFO Res Mod Depth", lfoModDepthRange, 0);
     ch2LfoResModDepth = ch2LfoResModDepthParam.get();
     layout.add(std::move(ch2LfoResModDepthParam));
-
-    auto ch2LfoAmpModDepthParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(juce::String("ch2") + ParameterIds::lfoAmpModDepth, 1), "LFO Amp Mod Depth", lfoModDepthRange, 0);
-    ch2LfoAmpModDepth = ch2LfoAmpModDepthParam.get();
-    layout.add(std::move(ch2LfoAmpModDepthParam));
 
     auto ch3LfoFreqModDepthParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(juce::String("ch3") + ParameterIds::lfoFreqModDepth, 1), "LFO Freq Mod Depth", lfoModDepthRange, 0);
     ch3LfoFreqModDepth = ch3LfoFreqModDepthParam.get();
@@ -202,14 +166,10 @@ juce::AudioProcessorValueTreeState::ParameterLayout Synth0nmsState::createParame
     ch3LfoResModDepth = ch3LfoResModDepthParam.get();
     layout.add(std::move(ch3LfoResModDepthParam));
 
-    auto ch3LfoAmpModDepthParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(juce::String("ch3") + ParameterIds::lfoAmpModDepth, 1), "LFO Amp Mod Depth", lfoModDepthRange, 0);
-    ch3LfoAmpModDepth = ch3LfoAmpModDepthParam.get();
-    layout.add(std::move(ch3LfoAmpModDepthParam));
-
 
     // FILTER
     // Range: 20Hz to 20kHz. Skew factor 0.3 provides logarithmic feel
-    juce::StringArray filterTypes {"LowPass", "HighPass", "BandPass", "Notch"};
+    juce::StringArray filterTypes {"None", "LowPass", "HighPass", "BandPass", "Notch"};
     auto cutoffRange = juce::NormalisableRange<float>(20.0f, 20000.0f, 1.0f, 0.3f);
     auto resonanceRange = juce::NormalisableRange<float>(0.0f, 1.0f, 0.1f);
 
@@ -221,7 +181,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout Synth0nmsState::createParame
     ch1FilterCutoff = ch1FilterCutoffParam.get();
     layout.add(std::move(ch1FilterCutoffParam));
 
-    auto ch1FilterResonanceParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(juce::String("ch1") + ParameterIds::filterResonance, 1), "Resonance", resonanceRange, 1000.0f);
+    auto ch1FilterResonanceParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(juce::String("ch1") + ParameterIds::filterResonance, 1), "Resonance", resonanceRange, 0.0f);
     ch1FilterResonance = ch1FilterResonanceParam.get();
     layout.add(std::move(ch1FilterResonanceParam));
 
@@ -233,7 +193,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout Synth0nmsState::createParame
     ch2FilterCutoff = ch2FilterCutoffParam.get();
     layout.add(std::move(ch2FilterCutoffParam));
 
-    auto ch2FilterResonanceParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(juce::String("ch2") + ParameterIds::filterResonance, 1), "Resonance", resonanceRange, 1000.0f);
+    auto ch2FilterResonanceParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(juce::String("ch2") + ParameterIds::filterResonance, 1), "Resonance", resonanceRange, 0.0f);
     ch2FilterResonance = ch2FilterResonanceParam.get();
     layout.add(std::move(ch2FilterResonanceParam));
 
@@ -245,7 +205,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout Synth0nmsState::createParame
     ch3FilterCutoff = ch3FilterCutoffParam.get();
     layout.add(std::move(ch3FilterCutoffParam));
 
-    auto ch3FilterResonanceParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(juce::String("ch3") + ParameterIds::filterResonance, 1), "Resonance", resonanceRange, 1000.0f);
+    auto ch3FilterResonanceParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(juce::String("ch3") + ParameterIds::filterResonance, 1), "Resonance", resonanceRange, 0.0f);
     ch3FilterResonance = ch3FilterResonanceParam.get();
     layout.add(std::move(ch3FilterResonanceParam));
 

@@ -19,10 +19,8 @@ private:
     juce::ComboBox m_waveformBComboBox;
     juce::Slider m_waveformBlendSlider;
 
-    juce::Slider m_frequencySlider;
-    juce::Label m_frequencyLabel { "lblFreq", "Freq" };
     juce::Slider m_detuneSlider;
-    juce::Label m_detuneLabel { "lblFreq", "Detune" };
+    juce::Label m_detuneLabel { "lblDetune", "Detune" };
     juce::Slider m_lfoFreqModDepthSlider;
 
     std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> m_waveformAAttachment;

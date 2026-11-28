@@ -16,7 +16,6 @@ public:
         static constexpr char lfoWaveform[] = "LfoWaveform";
         static constexpr char lfoFrequency[] = "LfoFrequency";
         static constexpr char lfoFreqModDepth[] = "LfoFreqModDepth";
-        static constexpr char lfoAmpModDepth[] = "LfoAmpModDepth";
         static constexpr char lfoCutoffModDepth[] = "LfoCutModDepth";
         static constexpr char lfoResModDepth[] = "LfoResModDepth";
 
@@ -45,14 +44,11 @@ public:
     juce::AudioParameterFloat* ch1LfoFrequency = nullptr;
 
     juce::AudioParameterBool* ch1IsEnabled = nullptr;
-    juce::AudioParameterBool* ch1HasKeyboard = nullptr;
     juce::AudioParameterChoice* ch1OscAWaveform = nullptr;
     juce::AudioParameterChoice* ch1OscBWaveform = nullptr;
     juce::AudioParameterFloat* ch1OscWaveformBlend = nullptr;
-    juce::AudioParameterFloat* ch1OscFrequency = nullptr;
     juce::AudioParameterFloat* ch1OscDetuneCents = nullptr;
     juce::AudioParameterFloat* ch1LfoFreqModDepth = nullptr;
-    juce::AudioParameterFloat* ch1LfoAmpModDepth = nullptr;
 
     juce::AudioParameterChoice* ch1FilterType = nullptr;
     juce::AudioParameterFloat* ch1FilterCutoff = nullptr;
@@ -72,14 +68,11 @@ public:
     juce::AudioParameterFloat* ch2LfoFrequency = nullptr;
 
     juce::AudioParameterBool* ch2IsEnabled = nullptr;
-    juce::AudioParameterBool* ch2HasKeyboard = nullptr;
     juce::AudioParameterChoice* ch2OscAWaveform = nullptr;
     juce::AudioParameterChoice* ch2OscBWaveform = nullptr;
     juce::AudioParameterFloat* ch2OscWaveformBlend = nullptr;
-    juce::AudioParameterFloat* ch2OscFrequency = nullptr;
     juce::AudioParameterFloat* ch2OscDetuneCents = nullptr;
     juce::AudioParameterFloat* ch2LfoFreqModDepth = nullptr;
-    juce::AudioParameterFloat* ch2LfoAmpModDepth = nullptr;
 
     juce::AudioParameterChoice* ch2FilterType = nullptr;
     juce::AudioParameterFloat* ch2FilterCutoff = nullptr;
@@ -99,14 +92,11 @@ public:
     juce::AudioParameterFloat* ch3LfoFrequency = nullptr;
 
     juce::AudioParameterBool* ch3IsEnabled = nullptr;
-    juce::AudioParameterBool* ch3HasKeyboard = nullptr;
     juce::AudioParameterChoice* ch3OscAWaveform = nullptr;
     juce::AudioParameterChoice* ch3OscBWaveform = nullptr;
     juce::AudioParameterFloat* ch3OscWaveformBlend = nullptr;
-    juce::AudioParameterFloat* ch3OscFrequency = nullptr;
     juce::AudioParameterFloat* ch3OscDetuneCents = nullptr;
     juce::AudioParameterFloat* ch3LfoFreqModDepth = nullptr;
-    juce::AudioParameterFloat* ch3LfoAmpModDepth = nullptr;
 
     juce::AudioParameterChoice* ch3FilterType = nullptr;
     juce::AudioParameterFloat* ch3FilterCutoff = nullptr;

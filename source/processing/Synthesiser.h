@@ -21,7 +21,7 @@ private:
     {
         bool isEnabled;
         std::tuple<int, float> lfo;
-        std::tuple<bool, int, int, float, float, float, float, float> oscillator;
+        std::tuple<int, int, float, float, float> oscillator;
         std::tuple<int, float, float, float, float> filter;
         std::tuple<float, float, float, float> adsr;
         float gain;

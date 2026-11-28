@@ -16,12 +16,6 @@ OscillatorComponent::OscillatorComponent(Synth0nmsAudioProcessor& audioProcessor
     m_waveformBlendSlider.setTitle("lfo");
     addAndMakeVisible(m_waveformBlendSlider);
 
-    UiHelpers::configureRotarySlider(m_frequencySlider);
-    addAndMakeVisible(m_frequencySlider);
-
-    UiHelpers::configureLabel(m_frequencyLabel);
-    addAndMakeVisible(m_frequencyLabel);
-
     UiHelpers::configureRotarySlider(m_detuneSlider);
     addAndMakeVisible(m_detuneSlider);
 
@@ -36,7 +30,6 @@ OscillatorComponent::OscillatorComponent(Synth0nmsAudioProcessor& audioProcessor
     m_waveformAAttachment = state.addComboBoxAttachment(parameterPrefix + Synth0nmsState::ParameterIds::oscAWaveform, m_waveformAComboBox);
     m_waveformBAttachment = state.addComboBoxAttachment(parameterPrefix + Synth0nmsState::ParameterIds::oscBWaveform, m_waveformBComboBox);
     m_waveformBlendAttachment = state.addSliderAttachment(parameterPrefix + Synth0nmsState::ParameterIds::oscWaveformBlend, m_waveformBlendSlider);
-    m_frequencyAttachment = state.addSliderAttachment(parameterPrefix + Synth0nmsState::ParameterIds::oscFrequency, m_frequencySlider);
     m_detuneAttachment = state.addSliderAttachment(parameterPrefix + Synth0nmsState::ParameterIds::oscDetuneCents, m_detuneSlider);
     m_lfoFreqModDepthAttachment = state.addSliderAttachment(parameterPrefix + Synth0nmsState::ParameterIds::lfoFreqModDepth, m_lfoFreqModDepthSlider);
 }
@@ -50,32 +43,28 @@ void OscillatorComponent::paint(juce::Graphics& graphics)
 void OscillatorComponent::resized()
 {
     /*
-    ---------------------------
-    | WAVE B |       |        |
-    |    ^   |  []   |  []    |
-    |    -   |  ()   |  ()    |
-    |    v   | FREQ  | DETUNE |
-    | WAVE A |  LFO  |  <->   |
-    ---------------------------
+    -------------------
+    | WAVE B |        |
+    |    ^   |   []   |
+    |    -   |   ()   |
+    |    v   | DETUNE |
+    | WAVE A |  <-->  |
+    -------------------
     */
 
     const auto bounds = getLocalBounds();
     const auto layout = ComponentLayout(bounds.reduced(
         juce::jmin(UiHelpers::Layout::defaultPadding, bounds.getWidth() / 2),
-        juce::jmin(UiHelpers::Layout::defaultPadding, bounds.getHeight() / 2)), 3);
+        juce::jmin(UiHelpers::Layout::defaultPadding, bounds.getHeight() / 2)), 2);
     const auto col1Bounds = layout.getControlBlockBounds(0);
     const auto col2Bounds = layout.getControlBlockBounds(1);
-    const auto col3Bounds = layout.getControlBlockBounds(2);
 
     m_waveformAComboBox.setBounds(col1Bounds.getLabelBounds());
     m_waveformBlendSlider.setBounds(col1Bounds.getBodyBounds());
     m_waveformBComboBox.setBounds(col1Bounds.getHeaderBounds());
 
-    m_frequencySlider.setBounds(col2Bounds.getBodyBounds());
-    m_detuneSlider.setBounds(col3Bounds.getBodyBounds());
+    m_detuneSlider.setBounds(col2Bounds.getBodyBounds());
+    m_detuneLabel.setBounds(col2Bounds.getLabelBounds());
 
-    m_frequencyLabel.setBounds(col2Bounds.getLabelBounds());
-    m_detuneLabel.setBounds(col3Bounds.getLabelBounds());
-
-    m_lfoFreqModDepthSlider.setBounds(col3Bounds.getLfoModFooterBounds());
+    m_lfoFreqModDepthSlider.setBounds(col2Bounds.getLfoModFooterBounds());
 }

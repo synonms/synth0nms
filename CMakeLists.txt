@@ -96,6 +96,11 @@ if(SYNTH0NMS_BUILD_TESTS)
     target_link_libraries(GainStagingTests PRIVATE ${TARGET} juce::juce_audio_utils juce::juce_dsp juce::juce_recommended_config_flags)
     add_test(NAME GainStagingTests COMMAND GainStagingTests)
 
+    add_executable(LfoModulationTests tests/LfoModulationTests.cpp)
+    target_include_directories(LfoModulationTests PRIVATE source)
+    target_link_libraries(LfoModulationTests PRIVATE ${TARGET} juce::juce_audio_utils juce::juce_dsp juce::juce_recommended_config_flags)
+    add_test(NAME LfoModulationTests COMMAND LfoModulationTests)
+
     add_executable(LayoutTests tests/LayoutTests.cpp)
     target_include_directories(LayoutTests PRIVATE source)
     target_compile_definitions(LayoutTests PRIVATE JUCE_DISABLE_ASSERTIONS=1)

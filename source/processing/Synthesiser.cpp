@@ -38,14 +38,11 @@ void Synthesiser::processBlock (juce::AudioBuffer<float>& audioBuffer, const juc
     auto ch1LfoFrequency = m_state.ch1LfoFrequency->get();
 
     bool ch1IsEnabled = m_state.ch1IsEnabled->get();
-    bool ch1HasKeyboard = m_state.ch1HasKeyboard->get();
     int ch1OscAWaveForm = m_state.ch1OscAWaveform->getIndex();
     int ch1OscBWaveForm = m_state.ch1OscBWaveform->getIndex();
     float ch1WaveformBlend = m_state.ch1OscWaveformBlend->get();
-    float ch1OscFrequency = m_state.ch1OscFrequency->get();
     float ch1OscDetuneCents = m_state.ch1OscDetuneCents->get();
     float ch1LfoFreqModDepth = m_state.ch1LfoFreqModDepth->get();
-    float ch1LfoAmpModDepth = m_state.ch1LfoAmpModDepth->get();
 
     int ch1FilterType = m_state.ch1FilterType->getIndex();
     float ch1FilterCutoff = m_state.ch1FilterCutoff->get();
@@ -65,14 +62,11 @@ void Synthesiser::processBlock (juce::AudioBuffer<float>& audioBuffer, const juc
     auto ch2LfoFrequency = m_state.ch2LfoFrequency->get();
 
     bool ch2IsEnabled = m_state.ch2IsEnabled->get();
-    bool ch2HasKeyboard = m_state.ch2HasKeyboard->get();
     int ch2OscAWaveForm = m_state.ch2OscAWaveform->getIndex();
     int ch2OscBWaveForm = m_state.ch2OscBWaveform->getIndex();
     float ch2WaveformBlend = m_state.ch2OscWaveformBlend->get();
-    float ch2OscFrequency = m_state.ch2OscFrequency->get();
     float ch2OscDetuneCents = m_state.ch2OscDetuneCents->get();
     float ch2LfoFreqModDepth = m_state.ch2LfoFreqModDepth->get();
-    float ch2LfoAmpModDepth = m_state.ch2LfoAmpModDepth->get();
 
     int ch2FilterType = m_state.ch2FilterType->getIndex();
     float ch2FilterCutoff = m_state.ch2FilterCutoff->get();
@@ -92,14 +86,11 @@ void Synthesiser::processBlock (juce::AudioBuffer<float>& audioBuffer, const juc
     auto ch3LfoFrequency = m_state.ch3LfoFrequency->get();
 
     bool ch3IsEnabled = m_state.ch3IsEnabled->get();
-    bool ch3HasKeyboard = m_state.ch3HasKeyboard->get();
     int ch3OscAWaveForm = m_state.ch3OscAWaveform->getIndex();
     int ch3OscBWaveForm = m_state.ch3OscBWaveform->getIndex();
     float ch3WaveformBlend = m_state.ch3OscWaveformBlend->get();
-    float ch3OscFrequency = m_state.ch3OscFrequency->get();
     float ch3OscDetuneCents = m_state.ch3OscDetuneCents->get();
     float ch3LfoFreqModDepth = m_state.ch3LfoFreqModDepth->get();
-    float ch3LfoAmpModDepth = m_state.ch3LfoAmpModDepth->get();
 
     int ch3FilterType = m_state.ch3FilterType->getIndex();
     float ch3FilterCutoff = m_state.ch3FilterCutoff->get();
@@ -117,15 +108,15 @@ void Synthesiser::processBlock (juce::AudioBuffer<float>& audioBuffer, const juc
 
     const std::array<ChannelParameters, 3> parameters {{
         { ch1IsEnabled, { ch1LfoWaveform, ch1LfoFrequency },
-          { ch1HasKeyboard, ch1OscAWaveForm, ch1OscBWaveForm, ch1WaveformBlend, ch1OscFrequency, ch1OscDetuneCents, ch1LfoFreqModDepth, ch1LfoAmpModDepth },
+          { ch1OscAWaveForm, ch1OscBWaveForm, ch1WaveformBlend, ch1OscDetuneCents, ch1LfoFreqModDepth },
           { ch1FilterType, ch1FilterCutoff, ch1FilterResonance, ch1LfoCutoffModDepth, ch1LfoResonanceModDepth },
           { ch1Attack, ch1Decay, ch1Sustain, ch1Release }, ch1Gain, ch1Pan },
         { ch2IsEnabled, { ch2LfoWaveform, ch2LfoFrequency },
-          { ch2HasKeyboard, ch2OscAWaveForm, ch2OscBWaveForm, ch2WaveformBlend, ch2OscFrequency, ch2OscDetuneCents, ch2LfoFreqModDepth, ch2LfoAmpModDepth },
+          { ch2OscAWaveForm, ch2OscBWaveForm, ch2WaveformBlend, ch2OscDetuneCents, ch2LfoFreqModDepth },
           { ch2FilterType, ch2FilterCutoff, ch2FilterResonance, ch2LfoCutoffModDepth, ch2LfoResonanceModDepth },
           { ch2Attack, ch2Decay, ch2Sustain, ch2Release }, ch2Gain, ch2Pan },
         { ch3IsEnabled, { ch3LfoWaveform, ch3LfoFrequency },
-          { ch3HasKeyboard, ch3OscAWaveForm, ch3OscBWaveForm, ch3WaveformBlend, ch3OscFrequency, ch3OscDetuneCents, ch3LfoFreqModDepth, ch3LfoAmpModDepth },
+          { ch3OscAWaveForm, ch3OscBWaveForm, ch3WaveformBlend, ch3OscDetuneCents, ch3LfoFreqModDepth },
           { ch3FilterType, ch3FilterCutoff, ch3FilterResonance, ch3LfoCutoffModDepth, ch3LfoResonanceModDepth },
           { ch3Attack, ch3Decay, ch3Sustain, ch3Release }, ch3Gain, ch3Pan }
     }};

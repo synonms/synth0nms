@@ -20,7 +20,6 @@ public:
 
 private:
     juce::TextButton m_isEnabledButton;
-    juce::TextButton m_hasKeyboardButton;
 
     juce::Label m_lfoLabel {"lblLfo", "LFO"};
     juce::Label m_oscLabel {"lblOsc", "OSCILLATORS"};
@@ -29,7 +28,6 @@ private:
     juce::Label m_gainLabel {"lblGain", "GAIN"};
 
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> m_isEnabledAttachment;
-    std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> m_hasKeyboardAttachment;
 
     LfoComponent m_lfoComponent;
     OscillatorComponent m_oscillatorComponent;
