@@ -38,6 +38,12 @@ public:
         static constexpr char pan[] = "Pan";
 
         static constexpr char masterGain[] = "masterGain";
+
+        static constexpr char reverbEnabled[] = "reverbEnabled";
+        static constexpr char reverbDryWet[] = "reverbDryWet";
+        static constexpr char reverbSize[] = "reverbSize";
+        static constexpr char reverbDensity[] = "reverbDensity";
+        static constexpr char reverbColour[] = "reverbColour";
     };
 
     juce::AudioParameterChoice* ch1LfoWaveform = nullptr;
@@ -113,6 +119,12 @@ public:
     juce::AudioParameterFloat* ch3Pan = nullptr;
 
     juce::AudioParameterFloat* masterGain = nullptr;
+
+    juce::AudioParameterBool* reverbEnabled = nullptr;
+    juce::AudioParameterFloat* reverbDryWet = nullptr;
+    juce::AudioParameterFloat* reverbSize = nullptr;
+    juce::AudioParameterFloat* reverbDensity = nullptr;
+    juce::AudioParameterFloat* reverbColour = nullptr;
 
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> addButtonAttachment(const juce::String& parameterId, juce::Button& button);
     std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> addComboBoxAttachment(const juce::String& parameterId, juce::ComboBox& comboBox);

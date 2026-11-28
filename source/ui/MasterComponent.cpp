@@ -1,12 +1,16 @@
 #include "MasterComponent.h"
 
+#include "BinaryData.h"
 #include "UiHelpers.h"
 
 MasterComponent::MasterComponent(Synth0nmsAudioProcessor& audioProcessor)
-    : m_meterComponent(audioProcessor)
+    : m_reverbComponent(audioProcessor)
+    , m_meterComponent(audioProcessor)
 {
     UiHelpers::configureTitleLabel(m_titleLabel);
     addAndMakeVisible(m_titleLabel);
+
+    addAndMakeVisible(m_reverbComponent);
 
     UiHelpers::configureVerticalSlider(m_gainSlider);
     addAndMakeVisible(m_gainSlider);
@@ -34,19 +38,40 @@ void MasterComponent::paint(juce::Graphics& graphics)
 
     graphics.setColour(juce::Colours::darkgrey);
     graphics.drawRoundedRectangle(bounds, UiHelpers::Layout::defaultCornerRadius, 1.0);
+
+    const auto rosetteImage = juce::ImageCache::getFromMemory(BinaryData::candidaterosette_charcoal_png, BinaryData::candidaterosette_charcoal_pngSize);
+    graphics.drawImage(rosetteImage, juce::Rectangle<float>(0, 0));
 }
 
 void MasterComponent::resized()
 {
     auto bounds = getLocalBounds();
-    const auto bodyBounds = bounds.removeFromBottom(bounds.getHeight() - UiHelpers::Layout::defaultChromeThickness);
-    const auto gainSliderHeight = bodyBounds.getHeight() / 2;
-    const auto meterX = bodyBounds.getWidth() - UiHelpers::Layout::defaultPadding - UiHelpers::Controls::defaultMeterThickness;
+    const int chromeHeight = juce::jmin(UiHelpers::Layout::defaultChromeThickness, bounds.getHeight());
+    const auto bodyBounds = bounds.removeFromBottom(bounds.getHeight() - chromeHeight);
 
-    m_titleLabel.setBounds(bounds.getX(), bounds.getY(), bounds.getWidth(), UiHelpers::Layout::defaultChromeThickness);
+    m_titleLabel.setBounds(bounds.getX(), bounds.getY(), bounds.getWidth(), chromeHeight);
 
-    m_gainSlider.setBounds(bodyBounds.getX() + UiHelpers::Layout::defaultPadding, bodyBounds.getY() + UiHelpers::Layout::defaultPadding, UiHelpers::Controls::defaultLinearSliderThickness, gainSliderHeight);
-    m_gainLabel.setBounds(m_gainSlider.getX(), m_gainSlider.getBottom() + UiHelpers::Layout::defaultPadding, UiHelpers::Controls::defaultRotarySliderWidth, UiHelpers::Controls::defaultRotarySliderHeight);
+    const int padding = UiHelpers::Layout::defaultPadding;
+    auto contentBounds = bodyBounds.reduced(
+        juce::jmin(padding, bodyBounds.getWidth() / 2),
+        juce::jmin(padding, bodyBounds.getHeight() / 2));
 
-    m_meterComponent.setBounds(meterX, bodyBounds.getY() + UiHelpers::Layout::defaultPadding, UiHelpers::Controls::defaultMeterThickness, bodyBounds.getHeight() - (UiHelpers::Layout::defaultPadding * 2));
+    const int reverbHeight = juce::roundToInt(static_cast<float>(contentBounds.getHeight()) * 0.45f);
+    m_reverbComponent.setBounds(contentBounds.removeFromTop(reverbHeight));
+
+    contentBounds.removeFromTop(juce::jmin(padding, contentBounds.getHeight()));
+
+    const int meterWidth = juce::jmin(UiHelpers::Controls::defaultMeterThickness, contentBounds.getWidth());
+    m_meterComponent.setBounds(contentBounds.removeFromRight(meterWidth));
+
+    contentBounds.removeFromRight(juce::jmin(padding, contentBounds.getWidth()));
+
+    const int gainColumnWidth = juce::jmin(UiHelpers::Controls::defaultLinearSliderTextBoxWidth, contentBounds.getWidth());
+    auto gainColumn = contentBounds.removeFromLeft(gainColumnWidth);
+    const int labelHeight = juce::jmin(UiHelpers::Layout::defaultLabelHeight, gainColumn.getHeight());
+    const auto gainLabelBounds = gainColumn.removeFromBottom(labelHeight);
+    gainColumn.removeFromBottom(juce::jmin(padding, gainColumn.getHeight()));
+
+    m_gainSlider.setBounds(gainColumn);
+    m_gainLabel.setBounds(gainLabelBounds);
 }

@@ -23,6 +23,7 @@ void Synthesiser::initialise (const double sampleRate, const int samplesPerBlock
     processSpec.sampleRate = sampleRate;
     processSpec.numChannels = numOutputChannels;
 
+    m_reverb.initialise(processSpec);
     m_outputStage.initialise(processSpec);
 
     for (int i = 0; i < getNumVoices(); ++i) {
@@ -147,11 +148,31 @@ void Synthesiser::processBlock (juce::AudioBuffer<float>& audioBuffer, const juc
             }
         }
     }
+    const ReverbParameters reverbParameters {
+        m_state.reverbEnabled->get(),
+        m_state.reverbDryWet->get(),
+        m_state.reverbSize->get(),
+        m_state.reverbDensity->get(),
+        m_state.reverbColour->get()
+    };
+
+    if (!m_parametersInitialised || reverbParameters != m_previousReverbParameters)
+    {
+        m_reverb.updateParameters(
+            reverbParameters.isEnabled,
+            reverbParameters.dryWet,
+            reverbParameters.size,
+            reverbParameters.density,
+            reverbParameters.colour);
+        m_previousReverbParameters = reverbParameters;
+    }
+
     m_previousParameters = parameters;
     m_parametersInitialised = true;
 
     // Render voices
     renderNextBlock(audioBuffer, midiBuffer, 0, audioBuffer.getNumSamples());
 
+    m_reverb.modifyBlock(audioBuffer, audioBuffer.getNumSamples());
     m_outputStage.process(audioBuffer, m_state.masterGain->get());
 }

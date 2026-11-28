@@ -298,6 +298,29 @@ juce::AudioProcessorValueTreeState::ParameterLayout Synth0nmsState::createParame
     masterGain = masterGainParam.get();
     layout.add(std::move(masterGainParam));
 
+    // REVERB
+    auto reverbRange = juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f);
+
+    auto reverbEnabledParam = std::make_unique<juce::AudioParameterBool>(juce::ParameterID(ParameterIds::reverbEnabled, 1), "Reverb Enabled", false);
+    reverbEnabled = reverbEnabledParam.get();
+    layout.add(std::move(reverbEnabledParam));
+
+    auto reverbDryWetParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(ParameterIds::reverbDryWet, 1), "Reverb Dry/Wet", reverbRange, 0.35f);
+    reverbDryWet = reverbDryWetParam.get();
+    layout.add(std::move(reverbDryWetParam));
+
+    auto reverbSizeParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(ParameterIds::reverbSize, 1), "Reverb Size", reverbRange, 0.5f);
+    reverbSize = reverbSizeParam.get();
+    layout.add(std::move(reverbSizeParam));
+
+    auto reverbDensityParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(ParameterIds::reverbDensity, 1), "Reverb Density", reverbRange, 0.5f);
+    reverbDensity = reverbDensityParam.get();
+    layout.add(std::move(reverbDensityParam));
+
+    auto reverbColourParam = std::make_unique<juce::AudioParameterFloat>(juce::ParameterID(ParameterIds::reverbColour, 1), "Reverb Colour", reverbRange, 0.5f);
+    reverbColour = reverbColourParam.get();
+    layout.add(std::move(reverbColourParam));
+
 
     // Bypass switch
     layout.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("bypass", 1), "Bypass", false));

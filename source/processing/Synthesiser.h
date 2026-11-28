@@ -7,6 +7,7 @@
 
 #include "Synth0nmsState.h"
 #include "modifiers/OutputStage.h"
+#include "modifiers/Reverb.h"
 
 class Synthesiser : public juce::Synthesiser
 {
@@ -28,8 +29,21 @@ private:
         float pan;
     };
 
+    struct ReverbParameters
+    {
+        bool isEnabled = false;
+        float dryWet = 0.35f;
+        float size = 0.5f;
+        float density = 0.5f;
+        float colour = 0.5f;
+
+        bool operator==(const ReverbParameters&) const = default;
+    };
+
     Synth0nmsState& m_state;
+    Reverb m_reverb;
     OutputStage m_outputStage;
     std::array<ChannelParameters, 3> m_previousParameters {};
+    ReverbParameters m_previousReverbParameters {};
     bool m_parametersInitialised = false;
 };
