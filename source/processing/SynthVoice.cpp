@@ -58,8 +58,8 @@ void SynthVoice::renderNextBlock (juce::AudioBuffer<float>& outputBuffer, const 
         }
 
         // Fixed per-voice headroom; the final output stage protects the summed mix.
-        leftOut[sample] += leftSample * 0.1f;
-        rightOut[sample] += rightSample * 0.1f;
+        leftOut[sample] += leftSample;
+        rightOut[sample] += rightSample;
 
         // Check for end of lifecycle
         if (!channel1.isActive() && !channel2.isActive() && !channel3.isActive())
