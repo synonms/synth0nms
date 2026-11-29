@@ -24,6 +24,7 @@ private:
     ChannelComponent m_channel2Component;
     ChannelComponent m_channel3Component;
     MasterComponent m_masterComponent;
+    ReverbComponent m_reverbComponent;
 
     juce::MidiKeyboardComponent m_keyboardComponent;
 

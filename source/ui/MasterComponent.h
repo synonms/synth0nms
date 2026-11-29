@@ -16,12 +16,12 @@ public:
     void resized() override;
 
 private:
-    ReverbComponent m_reverbComponent;
     MeterComponent m_meterComponent;
 
-    juce::Slider m_gainSlider;
     juce::Label m_titleLabel {"lblTitle", "MASTER"};
-    juce::Label m_gainLabel {"GAINLABEL", "Gain"};
+
+    juce::Slider m_gainSlider;
+    juce::Label m_gainLabel {"lblGain", "Gain"};
 
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_masterGainAttachment;
 

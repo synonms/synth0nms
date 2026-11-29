@@ -1,11 +1,7 @@
 #include "ReverbComponent.h"
 
 #include "UiHelpers.h"
-
-namespace
-{
-constexpr int kHeaderHeight = 36;
-}
+#include "utilities/ComponentLayout.h"
 
 ReverbComponent::ReverbComponent(Synth0nmsAudioProcessor& audioProcessor)
 {
@@ -48,74 +44,53 @@ ReverbComponent::ReverbComponent(Synth0nmsAudioProcessor& audioProcessor)
 
 void ReverbComponent::paint(juce::Graphics& graphics)
 {
-    auto bounds = getLocalBounds().toFloat();
-    if (bounds.isEmpty())
-        return;
-
-    const float headerHeight = std::min(static_cast<float>(kHeaderHeight), bounds.getHeight());
+    const auto bounds = getLocalBounds().toFloat();
     auto bodyBounds = bounds;
-    bodyBounds.removeFromTop(headerHeight);
+    bodyBounds.removeFromTop(UiHelpers::Layout::defaultChromeThickness);
 
-    graphics.setColour(juce::Colours::darkgrey);
-    graphics.fillRoundedRectangle(bounds, UiHelpers::Layout::defaultCornerRadius);
+    graphics.fillAll(juce::Colours::darkgrey);
 
     graphics.setColour(juce::Colours::ivory);
     graphics.fillRoundedRectangle(bodyBounds, UiHelpers::Layout::defaultCornerRadius);
 
-    graphics.setColour(juce::Colours::darkgrey);
-    graphics.drawRoundedRectangle(bounds, UiHelpers::Layout::defaultCornerRadius, 1.0f);
+    graphics.setColour(juce::Colours::darkgrey.darker());
+    graphics.drawRoundedRectangle(bounds, UiHelpers::Layout::defaultCornerRadius, 4.0f);
 }
 
 void ReverbComponent::resized()
 {
-    auto bounds = getLocalBounds();
-    const int headerHeight = juce::jmin(kHeaderHeight, bounds.getHeight());
-    auto headerBounds = bounds.removeFromTop(headerHeight);
+    const auto bounds = getLocalBounds();
+    auto titleBounds = bounds;
+    titleBounds.removeFromBottom(bounds.getHeight() - UiHelpers::Layout::defaultChromeThickness);
+    auto bodyBounds = bounds;
+    bodyBounds.removeFromTop(UiHelpers::Layout::defaultChromeThickness);
 
-    const int buttonPadding = juce::jmin(5, headerHeight / 4);
-    const int buttonSize = juce::jmax(0, headerHeight - (buttonPadding * 2));
+    const auto layout = ComponentLayout(bodyBounds.reduced(
+    juce::jmin(UiHelpers::Layout::defaultPadding, bodyBounds.getWidth() / 2),
+    juce::jmin(UiHelpers::Layout::defaultPadding, bodyBounds.getHeight() / 2)), 4);
+    const auto col1Bounds = layout.getControlBlockBounds(0);
+    const auto col2Bounds = layout.getControlBlockBounds(1);
+    const auto col3Bounds = layout.getControlBlockBounds(2);
+    const auto col4Bounds = layout.getControlBlockBounds(3);
+    const auto buttonSize = UiHelpers::Layout::defaultChromeThickness - (UiHelpers::Layout::defaultPadding * 2);
+
     m_isEnabledButton.setBounds(
-        headerBounds.getX() + buttonPadding,
-        headerBounds.getY() + buttonPadding,
-        juce::jmin(buttonSize, headerBounds.getWidth()),
+        titleBounds.getX() + UiHelpers::Layout::defaultPadding,
+        titleBounds.getY() + UiHelpers::Layout::defaultPadding,
+        buttonSize,
         buttonSize);
 
-    const int titleInset = juce::jmin(buttonSize + (buttonPadding * 2), headerBounds.getWidth() / 2);
-    m_titleLabel.setBounds(headerBounds.reduced(titleInset, 0));
+    m_titleLabel.setBounds(titleBounds);
 
-    const int padding = juce::jmin(UiHelpers::Layout::defaultPadding,
-                                   juce::jmin(bounds.getWidth() / 4, bounds.getHeight() / 4));
-    auto gridBounds = bounds.reduced(padding);
+    m_dryWetSlider.setBounds(col1Bounds.getBodyBounds());
+    m_dryWetLabel.setBounds(col1Bounds.getLabelBounds());
 
-    const int rowGap = juce::jmin(padding, gridBounds.getHeight());
-    const int rowHeight = juce::jmax(0, (gridBounds.getHeight() - rowGap) / 2);
-    auto topRow = gridBounds.removeFromTop(rowHeight);
-    gridBounds.removeFromTop(rowGap);
-    auto bottomRow = gridBounds.removeFromTop(rowHeight);
+    m_sizeSlider.setBounds(col2Bounds.getBodyBounds());
+    m_sizeLabel.setBounds(col2Bounds.getLabelBounds());
 
-    const auto layoutRow = [padding](juce::Rectangle<int> rowBounds,
-                                     juce::Slider& leftSlider, juce::Label& leftLabel,
-                                     juce::Slider& rightSlider, juce::Label& rightLabel)
-    {
-        const int colGap = juce::jmin(padding, rowBounds.getWidth());
-        const int colWidth = juce::jmax(0, (rowBounds.getWidth() - colGap) / 2);
+    m_densitySlider.setBounds(col3Bounds.getBodyBounds());
+    m_densityLabel.setBounds(col3Bounds.getLabelBounds());
 
-        auto leftCell = rowBounds.removeFromLeft(colWidth);
-        rowBounds.removeFromLeft(colGap);
-        auto rightCell = rowBounds.removeFromLeft(colWidth);
-
-        const auto layoutCell = [](juce::Rectangle<int> cell, juce::Slider& slider, juce::Label& label)
-        {
-            const int labelHeight = juce::jmin(24, cell.getHeight() / 3);
-            const auto labelBounds = cell.removeFromBottom(labelHeight);
-            label.setBounds(labelBounds);
-            slider.setBounds(cell);
-        };
-
-        layoutCell(leftCell, leftSlider, leftLabel);
-        layoutCell(rightCell, rightSlider, rightLabel);
-    };
-
-    layoutRow(topRow, m_dryWetSlider, m_dryWetLabel, m_sizeSlider, m_sizeLabel);
-    layoutRow(bottomRow, m_densitySlider, m_densityLabel, m_colourSlider, m_colourLabel);
+    m_colourSlider.setBounds(col4Bounds.getBodyBounds());
+    m_colourLabel.setBounds(col4Bounds.getLabelBounds());
 }

@@ -12,6 +12,11 @@ public:
     {
     }
 
+    [[nodiscard]] juce::Rectangle<int> getBounds() const
+    {
+        return m_bounds;
+    }
+
     [[nodiscard]] juce::Rectangle<int> getHeaderBounds() const
     {
         auto bounds = getUsableBounds();

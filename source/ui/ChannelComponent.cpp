@@ -38,11 +38,12 @@ ChannelComponent::ChannelComponent(Synth0nmsAudioProcessor& audioProcessor, cons
 
 void ChannelComponent::paint(juce::Graphics& graphics)
 {
-    graphics.fillAll(juce::Colours::darkgrey);
-
+    const auto bounds = getLocalBounds().toFloat();
     auto boundsWithoutChrome = getLocalBounds().toFloat();
     boundsWithoutChrome.removeFromLeft(UiHelpers::Layout::defaultChromeThickness);
     boundsWithoutChrome.removeFromTop(UiHelpers::Layout::defaultChromeThickness);
+
+    graphics.fillAll(juce::Colours::darkgrey);
 
     graphics.setColour(juce::Colours::ivory.darker());
     graphics.fillRoundedRectangle(boundsWithoutChrome, UiHelpers::Layout::defaultCornerRadius);
@@ -51,6 +52,9 @@ void ChannelComponent::paint(juce::Graphics& graphics)
 
     graphics.setColour(juce::Colours::ivory);
     graphics.fillRoundedRectangle(boundsWithoutChrome, UiHelpers::Layout::defaultCornerRadius);
+
+    graphics.setColour(juce::Colours::darkgrey.darker());
+    graphics.drawRoundedRectangle(bounds, UiHelpers::Layout::defaultCornerRadius, 4.0f);
 }
 
 void ChannelComponent::resized()
