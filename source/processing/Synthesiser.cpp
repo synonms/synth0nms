@@ -23,6 +23,7 @@ void Synthesiser::initialise (const double sampleRate, const int samplesPerBlock
     processSpec.sampleRate = sampleRate;
     processSpec.numChannels = numOutputChannels;
 
+    m_distortion.initialise(processSpec);
     m_delay.initialise(processSpec);
     m_reverb.initialise(processSpec);
     m_outputStage.initialise(processSpec);
@@ -149,6 +150,23 @@ void Synthesiser::processBlock (juce::AudioBuffer<float>& audioBuffer, const juc
             }
         }
     }
+    const DistortionParameters distortionParameters {
+        m_state.distortionEnabled->get(),
+        m_state.distortionDrive->get(),
+        m_state.distortionInertia->get(),
+        m_state.distortionDryWet->get()
+    };
+
+    if (!m_parametersInitialised || distortionParameters != m_previousDistortionParameters)
+    {
+        m_distortion.updateParameters(
+            distortionParameters.isEnabled,
+            distortionParameters.drive,
+            distortionParameters.inertia,
+            distortionParameters.dryWet);
+        m_previousDistortionParameters = distortionParameters;
+    }
+
     const DelayParameters delayParameters {
         m_state.delayEnabled->get(),
         m_state.delayDryWet->get(),
@@ -193,6 +211,7 @@ void Synthesiser::processBlock (juce::AudioBuffer<float>& audioBuffer, const juc
     // Render voices
     renderNextBlock(audioBuffer, midiBuffer, 0, audioBuffer.getNumSamples());
 
+    m_distortion.modifyBlock(audioBuffer, audioBuffer.getNumSamples());
     m_delay.modifyBlock(audioBuffer, audioBuffer.getNumSamples());
     m_reverb.modifyBlock(audioBuffer, audioBuffer.getNumSamples());
     m_outputStage.process(audioBuffer, m_state.masterGain->get());

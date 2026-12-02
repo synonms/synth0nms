@@ -7,6 +7,7 @@
 
 #include "Synth0nmsState.h"
 #include "modifiers/Delay.h"
+#include "modifiers/Distortion.h"
 #include "modifiers/OutputStage.h"
 #include "modifiers/Reverb.h"
 
@@ -41,6 +42,16 @@ private:
         bool operator==(const ReverbParameters&) const = default;
     };
 
+    struct DistortionParameters
+    {
+        bool isEnabled = false;
+        float drive = 3.0f;
+        float inertia = 0.5f;
+        float dryWet = 0.5f;
+
+        bool operator==(const DistortionParameters&) const = default;
+    };
+
     struct DelayParameters
     {
         bool isEnabled = false;
@@ -53,10 +64,12 @@ private:
     };
 
     Synth0nmsState& m_state;
+    Distortion m_distortion;
     Delay m_delay;
     Reverb m_reverb;
     OutputStage m_outputStage;
     std::array<ChannelParameters, 3> m_previousParameters {};
+    DistortionParameters m_previousDistortionParameters {};
     DelayParameters m_previousDelayParameters {};
     ReverbParameters m_previousReverbParameters {};
     bool m_parametersInitialised = false;

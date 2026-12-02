@@ -39,6 +39,11 @@ public:
 
         static constexpr char masterGain[] = "masterGain";
 
+        static constexpr char distortionEnabled[] = "distortionEnabled";
+        static constexpr char distortionDrive[] = "distortionDrive";
+        static constexpr char distortionInertia[] = "distortionInertia";
+        static constexpr char distortionDryWet[] = "distortionDryWet";
+
         static constexpr char delayEnabled[] = "delayEnabled";
         static constexpr char delayDryWet[] = "delayDryWet";
         static constexpr char delayTime[] = "delayTime";
@@ -125,6 +130,11 @@ public:
     juce::AudioParameterFloat* ch3Pan = nullptr;
 
     juce::AudioParameterFloat* masterGain = nullptr;
+
+    juce::AudioParameterBool* distortionEnabled = nullptr;
+    juce::AudioParameterFloat* distortionDrive = nullptr;
+    juce::AudioParameterFloat* distortionInertia = nullptr;
+    juce::AudioParameterFloat* distortionDryWet = nullptr;
 
     juce::AudioParameterBool* delayEnabled = nullptr;
     juce::AudioParameterFloat* delayDryWet = nullptr;

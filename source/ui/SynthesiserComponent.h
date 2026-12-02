@@ -4,6 +4,7 @@
 
 #include "ChannelComponent.h"
 #include "DelayComponent.h"
+#include "DistortionComponent.h"
 #include "MasterComponent.h"
 #include "ReverbComponent.h"
 
@@ -26,6 +27,7 @@ private:
     ChannelComponent m_channel2Component;
     ChannelComponent m_channel3Component;
     MasterComponent m_masterComponent;
+    DistortionComponent m_distortionComponent;
     DelayComponent m_delayComponent;
     ReverbComponent m_reverbComponent;
 

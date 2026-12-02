@@ -298,6 +298,33 @@ juce::AudioProcessorValueTreeState::ParameterLayout Synth0nmsState::createParame
     masterGain = masterGainParam.get();
     layout.add(std::move(masterGainParam));
 
+    // DISTORTION
+    auto distortionDriveRange = juce::NormalisableRange<float>(1.0f, 20.0f, 0.01f, 0.35f);
+    auto distortionRange = juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f);
+
+    auto distortionEnabledParam = std::make_unique<juce::AudioParameterBool>(
+        juce::ParameterID(ParameterIds::distortionEnabled, 1), "Distortion Enabled", false);
+    distortionEnabled = distortionEnabledParam.get();
+    layout.add(std::move(distortionEnabledParam));
+
+    auto distortionDriveParam = std::make_unique<juce::AudioParameterFloat>(
+        juce::ParameterID(ParameterIds::distortionDrive, 1), "Distortion Drive",
+        distortionDriveRange, 3.0f);
+    distortionDrive = distortionDriveParam.get();
+    layout.add(std::move(distortionDriveParam));
+
+    auto distortionInertiaParam = std::make_unique<juce::AudioParameterFloat>(
+        juce::ParameterID(ParameterIds::distortionInertia, 1), "Distortion Inertia",
+        distortionRange, 0.5f);
+    distortionInertia = distortionInertiaParam.get();
+    layout.add(std::move(distortionInertiaParam));
+
+    auto distortionDryWetParam = std::make_unique<juce::AudioParameterFloat>(
+        juce::ParameterID(ParameterIds::distortionDryWet, 1), "Distortion Mix",
+        distortionRange, 0.5f);
+    distortionDryWet = distortionDryWetParam.get();
+    layout.add(std::move(distortionDryWetParam));
+
     // DELAY
     auto delayMixRange = juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f);
     auto delayTimeRange = juce::NormalisableRange<float>(10.0f, 2000.0f, 1.0f, 0.4f);
