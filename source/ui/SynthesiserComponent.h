@@ -3,7 +3,9 @@
 #include <juce_audio_utils/juce_audio_utils.h>
 
 #include "ChannelComponent.h"
+#include "DelayComponent.h"
 #include "MasterComponent.h"
+#include "ReverbComponent.h"
 
 class SynthesiserComponent : public juce::Component
 {
@@ -24,6 +26,7 @@ private:
     ChannelComponent m_channel2Component;
     ChannelComponent m_channel3Component;
     MasterComponent m_masterComponent;
+    DelayComponent m_delayComponent;
     ReverbComponent m_reverbComponent;
 
     juce::MidiKeyboardComponent m_keyboardComponent;

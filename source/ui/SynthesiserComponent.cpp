@@ -5,6 +5,7 @@ SynthesiserComponent::SynthesiserComponent(Synth0nmsAudioProcessor& audioProcess
     , m_channel2Component (audioProcessor, "ch2", false)
     , m_channel3Component (audioProcessor, "ch3", false)
     , m_masterComponent (audioProcessor)
+    , m_delayComponent (audioProcessor)
     , m_reverbComponent (audioProcessor)
     , m_keyboardComponent (audioProcessor.getKeyboardState(), juce::MidiKeyboardComponent::horizontalKeyboard)
 {
@@ -13,6 +14,7 @@ SynthesiserComponent::SynthesiserComponent(Synth0nmsAudioProcessor& audioProcess
     addAndMakeVisible(m_channel3Component);
 
     addAndMakeVisible(m_masterComponent);
+    addAndMakeVisible(m_delayComponent);
     addAndMakeVisible(m_reverbComponent);
 
     addAndMakeVisible(m_keyboardComponent);
@@ -29,9 +31,9 @@ void SynthesiserComponent::resized()
     --------------------------
     CHANNEL 1     | MASTER
     --------------|-----------
-    CHANNEL 2     | REVERB
+    CHANNEL 2     | DELAY
     --------------|-----------
-    CHANNEL 3     |
+    CHANNEL 3     | REVERB
     ---------------
     KEYBOARD      |
     --------------------------
@@ -47,7 +49,8 @@ void SynthesiserComponent::resized()
     m_channel3Component.setBounds(0, m_channel2Component.getBottom(), channelWidth, channelHeight);
 
     m_masterComponent.setBounds(channelWidth, 0, columnWidth, channelHeight);
-    m_reverbComponent.setBounds(channelWidth, m_masterComponent.getBottom(), columnWidth, channelHeight);
+    m_delayComponent.setBounds(channelWidth, m_masterComponent.getBottom(), columnWidth, channelHeight);
+    m_reverbComponent.setBounds(channelWidth, m_delayComponent.getBottom(), columnWidth, channelHeight);
 
     m_keyboardComponent.setBounds(0, rowHeight * 6, channelWidth, rowHeight);
 }

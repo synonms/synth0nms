@@ -298,6 +298,37 @@ juce::AudioProcessorValueTreeState::ParameterLayout Synth0nmsState::createParame
     masterGain = masterGainParam.get();
     layout.add(std::move(masterGainParam));
 
+    // DELAY
+    auto delayMixRange = juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f);
+    auto delayTimeRange = juce::NormalisableRange<float>(10.0f, 2000.0f, 1.0f, 0.4f);
+    auto delayFeedbackRange = juce::NormalisableRange<float>(0.0f, 0.9f, 0.01f);
+    auto delayRateRange = juce::NormalisableRange<float>(0.05f, 5.0f, 0.01f, 0.5f);
+
+    auto delayEnabledParam = std::make_unique<juce::AudioParameterBool>(
+        juce::ParameterID(ParameterIds::delayEnabled, 1), "Delay Enabled", false);
+    delayEnabled = delayEnabledParam.get();
+    layout.add(std::move(delayEnabledParam));
+
+    auto delayDryWetParam = std::make_unique<juce::AudioParameterFloat>(
+        juce::ParameterID(ParameterIds::delayDryWet, 1), "Delay Dry/Wet", delayMixRange, 0.35f);
+    delayDryWet = delayDryWetParam.get();
+    layout.add(std::move(delayDryWetParam));
+
+    auto delayTimeParam = std::make_unique<juce::AudioParameterFloat>(
+        juce::ParameterID(ParameterIds::delayTime, 1), "Delay Time (ms)", delayTimeRange, 375.0f);
+    delayTime = delayTimeParam.get();
+    layout.add(std::move(delayTimeParam));
+
+    auto delayFeedbackParam = std::make_unique<juce::AudioParameterFloat>(
+        juce::ParameterID(ParameterIds::delayFeedback, 1), "Delay Feedback", delayFeedbackRange, 0.35f);
+    delayFeedback = delayFeedbackParam.get();
+    layout.add(std::move(delayFeedbackParam));
+
+    auto delayRateParam = std::make_unique<juce::AudioParameterFloat>(
+        juce::ParameterID(ParameterIds::delayRate, 1), "Delay Modulation Rate (Hz)", delayRateRange, 0.5f);
+    delayRate = delayRateParam.get();
+    layout.add(std::move(delayRateParam));
+
     // REVERB
     auto reverbRange = juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f);
 

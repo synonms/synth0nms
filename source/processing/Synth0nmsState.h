@@ -39,6 +39,12 @@ public:
 
         static constexpr char masterGain[] = "masterGain";
 
+        static constexpr char delayEnabled[] = "delayEnabled";
+        static constexpr char delayDryWet[] = "delayDryWet";
+        static constexpr char delayTime[] = "delayTime";
+        static constexpr char delayFeedback[] = "delayFeedback";
+        static constexpr char delayRate[] = "delayRate";
+
         static constexpr char reverbEnabled[] = "reverbEnabled";
         static constexpr char reverbDryWet[] = "reverbDryWet";
         static constexpr char reverbSize[] = "reverbSize";
@@ -119,6 +125,12 @@ public:
     juce::AudioParameterFloat* ch3Pan = nullptr;
 
     juce::AudioParameterFloat* masterGain = nullptr;
+
+    juce::AudioParameterBool* delayEnabled = nullptr;
+    juce::AudioParameterFloat* delayDryWet = nullptr;
+    juce::AudioParameterFloat* delayTime = nullptr;
+    juce::AudioParameterFloat* delayFeedback = nullptr;
+    juce::AudioParameterFloat* delayRate = nullptr;
 
     juce::AudioParameterBool* reverbEnabled = nullptr;
     juce::AudioParameterFloat* reverbDryWet = nullptr;

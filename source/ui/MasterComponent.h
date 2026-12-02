@@ -3,7 +3,6 @@
 #include <juce_gui_basics/juce_gui_basics.h>
 
 #include "MeterComponent.h"
-#include "ReverbComponent.h"
 #include "../processing/Synth0nmsAudioProcessor.h"
 
 class MasterComponent : public juce::Component

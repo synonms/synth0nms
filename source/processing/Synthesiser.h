@@ -6,6 +6,7 @@
 #include <tuple>
 
 #include "Synth0nmsState.h"
+#include "modifiers/Delay.h"
 #include "modifiers/OutputStage.h"
 #include "modifiers/Reverb.h"
 
@@ -40,10 +41,23 @@ private:
         bool operator==(const ReverbParameters&) const = default;
     };
 
+    struct DelayParameters
+    {
+        bool isEnabled = false;
+        float dryWet = 0.35f;
+        float delayTimeMs = 375.0f;
+        float feedback = 0.35f;
+        float rate = 0.5f;
+
+        bool operator==(const DelayParameters&) const = default;
+    };
+
     Synth0nmsState& m_state;
+    Delay m_delay;
     Reverb m_reverb;
     OutputStage m_outputStage;
     std::array<ChannelParameters, 3> m_previousParameters {};
+    DelayParameters m_previousDelayParameters {};
     ReverbParameters m_previousReverbParameters {};
     bool m_parametersInitialised = false;
 };

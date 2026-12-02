@@ -23,6 +23,7 @@ void Synthesiser::initialise (const double sampleRate, const int samplesPerBlock
     processSpec.sampleRate = sampleRate;
     processSpec.numChannels = numOutputChannels;
 
+    m_delay.initialise(processSpec);
     m_reverb.initialise(processSpec);
     m_outputStage.initialise(processSpec);
 
@@ -148,6 +149,25 @@ void Synthesiser::processBlock (juce::AudioBuffer<float>& audioBuffer, const juc
             }
         }
     }
+    const DelayParameters delayParameters {
+        m_state.delayEnabled->get(),
+        m_state.delayDryWet->get(),
+        m_state.delayTime->get(),
+        m_state.delayFeedback->get(),
+        m_state.delayRate->get()
+    };
+
+    if (!m_parametersInitialised || delayParameters != m_previousDelayParameters)
+    {
+        m_delay.updateParameters(
+            delayParameters.isEnabled,
+            delayParameters.dryWet,
+            delayParameters.delayTimeMs,
+            delayParameters.feedback,
+            delayParameters.rate);
+        m_previousDelayParameters = delayParameters;
+    }
+
     const ReverbParameters reverbParameters {
         m_state.reverbEnabled->get(),
         m_state.reverbDryWet->get(),
@@ -173,6 +193,7 @@ void Synthesiser::processBlock (juce::AudioBuffer<float>& audioBuffer, const juc
     // Render voices
     renderNextBlock(audioBuffer, midiBuffer, 0, audioBuffer.getNumSamples());
 
+    m_delay.modifyBlock(audioBuffer, audioBuffer.getNumSamples());
     m_reverb.modifyBlock(audioBuffer, audioBuffer.getNumSamples());
     m_outputStage.process(audioBuffer, m_state.masterGain->get());
 }
