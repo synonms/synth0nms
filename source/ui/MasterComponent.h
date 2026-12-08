@@ -21,6 +21,8 @@ private:
 
     juce::Slider m_gainSlider;
     juce::Label m_gainLabel {"lblGain", "Gain"};
+    juce::Label m_leftMeterLabel {"lblLeftMeter", "L"};
+    juce::Label m_rightMeterLabel {"lblRightMeter", "R"};
 
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> m_masterGainAttachment;
 

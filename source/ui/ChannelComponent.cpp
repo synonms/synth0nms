@@ -40,21 +40,21 @@ void ChannelComponent::paint(juce::Graphics& graphics)
 {
     const auto bounds = getLocalBounds().toFloat();
     auto boundsWithoutChrome = getLocalBounds().toFloat();
-    boundsWithoutChrome.removeFromLeft(UiHelpers::Layout::defaultChromeThickness);
-    boundsWithoutChrome.removeFromTop(UiHelpers::Layout::defaultChromeThickness);
+    boundsWithoutChrome.removeFromLeft(static_cast<float>(UiHelpers::Layout::chromeThickness()));
+    boundsWithoutChrome.removeFromTop(static_cast<float>(UiHelpers::Layout::chromeThickness()));
 
     graphics.fillAll(juce::Colours::darkgrey);
 
     graphics.setColour(juce::Colours::ivory.darker());
-    graphics.fillRoundedRectangle(boundsWithoutChrome, UiHelpers::Layout::defaultCornerRadius);
+    graphics.fillRoundedRectangle(boundsWithoutChrome, UiHelpers::Layout::cornerRadius());
 
-    boundsWithoutChrome.removeFromBottom(UiHelpers::Layout::defaultFooterHeight);
+    boundsWithoutChrome.removeFromBottom(static_cast<float>(UiHelpers::Layout::footerHeight()));
 
     graphics.setColour(juce::Colours::ivory);
-    graphics.fillRoundedRectangle(boundsWithoutChrome, UiHelpers::Layout::defaultCornerRadius);
+    graphics.fillRoundedRectangle(boundsWithoutChrome, UiHelpers::Layout::cornerRadius());
 
     graphics.setColour(juce::Colours::darkgrey.darker());
-    graphics.drawRoundedRectangle(bounds, UiHelpers::Layout::defaultCornerRadius, 4.0f);
+    graphics.drawRoundedRectangle(bounds, UiHelpers::Layout::cornerRadius(), 4.0f);
 }
 
 void ChannelComponent::resized()
@@ -68,26 +68,26 @@ void ChannelComponent::resized()
 
     const auto bounds = getLocalBounds();
     auto bodyBounds = bounds;
-    bodyBounds.removeFromLeft(UiHelpers::Layout::defaultChromeThickness);
-    bodyBounds.removeFromTop(UiHelpers::Layout::defaultChromeThickness);
+    bodyBounds.removeFromLeft(UiHelpers::Layout::chromeThickness());
+    bodyBounds.removeFromTop(UiHelpers::Layout::chromeThickness());
 
     const auto columnWidth = bodyBounds.getWidth() / 11;
-    const auto buttonSize = UiHelpers::Layout::defaultChromeThickness - (UiHelpers::Layout::defaultPadding * 2);
+    const auto buttonSize = UiHelpers::Layout::chromeThickness() - (UiHelpers::Layout::padding() * 2);
 
-    m_isEnabledButton.setBounds(UiHelpers::Layout::defaultPadding, UiHelpers::Layout::defaultPadding, buttonSize, buttonSize);
+    m_isEnabledButton.setBounds(UiHelpers::Layout::padding(), UiHelpers::Layout::padding(), buttonSize, buttonSize);
 
     m_lfoComponent.setBounds(bodyBounds.getX(), bodyBounds.getY(), columnWidth, bodyBounds.getHeight());
-    m_lfoLabel.setBounds(m_lfoComponent.getX(), bounds.getY(), m_lfoComponent.getWidth(), UiHelpers::Layout::defaultChromeThickness);
+    m_lfoLabel.setBounds(m_lfoComponent.getX(), bounds.getY(), m_lfoComponent.getWidth(), UiHelpers::Layout::chromeThickness());
 
     m_oscillatorComponent.setBounds(m_lfoComponent.getRight(), m_lfoComponent.getY(), columnWidth * 2, bodyBounds.getHeight());
-    m_oscLabel.setBounds(m_oscillatorComponent.getX(), bounds.getY(), m_oscillatorComponent.getWidth(), UiHelpers::Layout::defaultChromeThickness);
+    m_oscLabel.setBounds(m_oscillatorComponent.getX(), bounds.getY(), m_oscillatorComponent.getWidth(), UiHelpers::Layout::chromeThickness());
 
     m_filterComponent.setBounds(m_oscillatorComponent.getRight(), m_oscillatorComponent.getY(), columnWidth * 2, bodyBounds.getHeight());
-    m_filterLabel.setBounds(m_filterComponent.getX(), bounds.getY(), m_filterComponent.getWidth(), UiHelpers::Layout::defaultChromeThickness);
+    m_filterLabel.setBounds(m_filterComponent.getX(), bounds.getY(), m_filterComponent.getWidth(), UiHelpers::Layout::chromeThickness());
 
     m_adsrComponent.setBounds(m_filterComponent.getRight(), m_filterComponent.getY(), columnWidth * 4, bodyBounds.getHeight());
-    m_adsrLabel.setBounds(m_adsrComponent.getX(), bounds.getY(), m_adsrComponent.getWidth(), UiHelpers::Layout::defaultChromeThickness);
+    m_adsrLabel.setBounds(m_adsrComponent.getX(), bounds.getY(), m_adsrComponent.getWidth(), UiHelpers::Layout::chromeThickness());
 
     m_gainStageComponent.setBounds(m_adsrComponent.getRight(), m_adsrComponent.getY(), columnWidth * 2, bodyBounds.getHeight());
-    m_gainLabel.setBounds(m_gainStageComponent.getX(), bounds.getY(), m_gainStageComponent.getWidth(), UiHelpers::Layout::defaultChromeThickness);
+    m_gainLabel.setBounds(m_gainStageComponent.getX(), bounds.getY(), m_gainStageComponent.getWidth(), UiHelpers::Layout::chromeThickness());
 }

@@ -40,15 +40,20 @@ AdsrComponent::AdsrComponent(Synth0nmsAudioProcessor& audioProcessor, const juce
 void AdsrComponent::paint(juce::Graphics& graphics)
 {
     graphics.setColour(juce::Colours::darkgrey);
-    graphics.drawRoundedRectangle(getLocalBounds().toFloat(), UiHelpers::Layout::defaultCornerRadius, 1.0);
+    graphics.drawRoundedRectangle(getLocalBounds().toFloat(), UiHelpers::Layout::cornerRadius(), 1.0f);
 }
 
 void AdsrComponent::resized()
 {
+    UiHelpers::configureVerticalSlider(m_attackSlider);
+    UiHelpers::configureVerticalSlider(m_decaySlider);
+    UiHelpers::configureVerticalSlider(m_sustainSlider);
+    UiHelpers::configureVerticalSlider(m_releaseSlider);
+
     const auto bounds = getLocalBounds();
     const auto layout = ComponentLayout(bounds.reduced(
-        juce::jmin(UiHelpers::Layout::defaultPadding, bounds.getWidth() / 2),
-        juce::jmin(UiHelpers::Layout::defaultPadding, bounds.getHeight() / 2)), 4);
+        juce::jmin(UiHelpers::Layout::padding(), bounds.getWidth() / 2),
+        juce::jmin(UiHelpers::Layout::padding(), bounds.getHeight() / 2)), 4);
     const auto col1Bounds = layout.getControlBlockBounds(0);
     const auto col2Bounds = layout.getControlBlockBounds(1);
     const auto col3Bounds = layout.getControlBlockBounds(2);

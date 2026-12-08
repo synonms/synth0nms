@@ -35,28 +35,28 @@ void MeterComponent::timerCallback()
 
 void MeterComponent::paint(juce::Graphics& graphics)
 {
-    graphics.fillAll(juce::Colours::black);
+    const auto bounds = getLocalBounds().reduced(UiHelpers::Layout::padding()).toFloat();
 
-    const auto bounds = getLocalBounds().toFloat();
+    graphics.setColour(juce::Colours::darkgrey);
+    graphics.fillRect(bounds);
 
-    const auto width = (bounds.getWidth() / 2) - UiHelpers::Controls::defaultMeterSpacing;
-    const float heightLeft = bounds.getHeight() * m_currentLevelLeft;
-    const float heightRight = bounds.getHeight() * m_currentLevelRight;
+    const auto height = (bounds.getHeight() / 2) - static_cast<float>(UiHelpers::Controls::Meter::spacing());
+    const float widthLeft = bounds.getWidth() * m_currentLevelLeft;
+    const float widthRight = bounds.getWidth() * m_currentLevelRight;
 
     const auto leftBounds = juce::Rectangle<float>()
         .withX(bounds.getX())
-        .withY(bounds.getBottom() - heightLeft)
-        .withWidth(width)
-        .withHeight(heightLeft);
+        .withY(bounds.getY())
+        .withWidth(widthLeft)
+        .withHeight(height);
     const auto rightBounds = juce::Rectangle<float>()
-        .withX(bounds.getRight() - width)
-        .withY(bounds.getBottom() - heightRight)
-        .withWidth(width)
-        .withHeight(heightRight);
+        .withX(bounds.getX())
+        .withY(bounds.getY() + height + static_cast<float>(UiHelpers::Controls::Meter::spacing()))
+        .withWidth(widthRight)
+        .withHeight(height);
 
     graphics.setColour(juce::Colours::green);
 
     graphics.fillRect(leftBounds);
     graphics.fillRect(rightBounds);
 }
-

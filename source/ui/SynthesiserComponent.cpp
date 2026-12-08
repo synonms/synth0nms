@@ -14,11 +14,11 @@ SynthesiserComponent::SynthesiserComponent(Synth0nmsAudioProcessor& audioProcess
     addAndMakeVisible(m_channel2Component);
     addAndMakeVisible(m_channel3Component);
 
-    addAndMakeVisible(m_masterComponent);
     addAndMakeVisible(m_distortionComponent);
     addAndMakeVisible(m_delayComponent);
     addAndMakeVisible(m_reverbComponent);
 
+    addAndMakeVisible(m_masterComponent);
     addAndMakeVisible(m_keyboardComponent);
 }
 
@@ -31,13 +31,13 @@ void SynthesiserComponent::resized()
 {
     /*
     --------------------------
-    CHANNEL 1     | MASTER
-    --------------| DISTORTION
+    CHANNEL 1     | DISTORTION
+    --------------|-----------
     CHANNEL 2     | DELAY
-    --------------| REVERB
-    CHANNEL 3     |
-    ---------------
-    KEYBOARD      |
+    --------------|-----------
+    CHANNEL 3     | REVERB
+    --------------|-----------
+    KEYBOARD      | MASTER
     --------------------------
     */
     const auto bounds = getLocalBounds();
@@ -45,16 +45,15 @@ void SynthesiserComponent::resized()
     const auto channelWidth = columnWidth * 3;
     const auto rowHeight = bounds.getHeight() / 7;
     const auto channelHeight = rowHeight * 2;
-    const auto effectsHeight = (rowHeight * 4) / 3;
 
     m_channel1Component.setBounds(0, 0, channelWidth, channelHeight);
     m_channel2Component.setBounds(0, m_channel1Component.getBottom(), channelWidth, channelHeight);
     m_channel3Component.setBounds(0, m_channel2Component.getBottom(), channelWidth, channelHeight);
 
-    m_masterComponent.setBounds(channelWidth, 0, columnWidth, channelHeight);
-    m_distortionComponent.setBounds(channelWidth, m_masterComponent.getBottom(), columnWidth, effectsHeight);
-    m_delayComponent.setBounds(channelWidth, m_distortionComponent.getBottom(), columnWidth, effectsHeight);
-    m_reverbComponent.setBounds(channelWidth, m_delayComponent.getBottom(), columnWidth, effectsHeight);
+    m_distortionComponent.setBounds(channelWidth, 0, columnWidth, channelHeight);
+    m_delayComponent.setBounds(channelWidth, m_distortionComponent.getBottom(), columnWidth, channelHeight);
+    m_reverbComponent.setBounds(channelWidth, m_delayComponent.getBottom(), columnWidth, channelHeight);
 
     m_keyboardComponent.setBounds(0, rowHeight * 6, channelWidth, rowHeight);
+    m_masterComponent.setBounds(channelWidth, rowHeight * 6, columnWidth, rowHeight);
 }

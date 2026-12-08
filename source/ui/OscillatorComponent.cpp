@@ -37,11 +37,15 @@ OscillatorComponent::OscillatorComponent(Synth0nmsAudioProcessor& audioProcessor
 void OscillatorComponent::paint(juce::Graphics& graphics)
 {
     graphics.setColour(juce::Colours::darkgrey);
-    graphics.drawRoundedRectangle(getLocalBounds().toFloat(), UiHelpers::Layout::defaultCornerRadius, 1.0);
+    graphics.drawRoundedRectangle(getLocalBounds().toFloat(), UiHelpers::Layout::cornerRadius(), 1.0f);
 }
 
 void OscillatorComponent::resized()
 {
+    UiHelpers::configureVerticalBarSlider(m_waveformBlendSlider, false);
+    UiHelpers::configureRotarySlider(m_detuneSlider);
+    UiHelpers::configureHorizontalSlider(m_lfoFreqModDepthSlider, false);
+
     /*
     -------------------
     | WAVE B |        |
@@ -54,8 +58,8 @@ void OscillatorComponent::resized()
 
     const auto bounds = getLocalBounds();
     const auto layout = ComponentLayout(bounds.reduced(
-        juce::jmin(UiHelpers::Layout::defaultPadding, bounds.getWidth() / 2),
-        juce::jmin(UiHelpers::Layout::defaultPadding, bounds.getHeight() / 2)), 2);
+        juce::jmin(UiHelpers::Layout::padding(), bounds.getWidth() / 2),
+        juce::jmin(UiHelpers::Layout::padding(), bounds.getHeight() / 2)), 2);
     const auto col1Bounds = layout.getControlBlockBounds(0);
     const auto col2Bounds = layout.getControlBlockBounds(1);
 

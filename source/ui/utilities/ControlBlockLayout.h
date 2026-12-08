@@ -20,7 +20,7 @@ public:
     [[nodiscard]] juce::Rectangle<int> getHeaderBounds() const
     {
         auto bounds = getUsableBounds();
-        return bounds.removeFromTop(UiHelpers::Layout::defaultHeaderHeight);
+        return bounds.removeFromTop(UiHelpers::Layout::headerHeight());
     }
 
     /*
@@ -29,38 +29,38 @@ public:
     [[nodiscard]] juce::Rectangle<int> getFullBodyBounds() const
     {
         auto bounds = getBoundsBetweenHeaderAndFooter();
-        const auto availablePadding = juce::jmax(0, bounds.getHeight() - UiHelpers::Layout::defaultLabelHeight);
-        bounds.removeFromTop(juce::jmin(UiHelpers::Layout::defaultPadding, availablePadding));
-        bounds.removeFromBottom(juce::jmin(UiHelpers::Layout::defaultPadding, availablePadding));
+        const auto availablePadding = juce::jmax(0, bounds.getHeight() - UiHelpers::Layout::labelHeight());
+        bounds.removeFromTop(juce::jmin(UiHelpers::Layout::padding(), availablePadding));
+        bounds.removeFromBottom(juce::jmin(UiHelpers::Layout::padding(), availablePadding));
         return bounds;
     }
 
     [[nodiscard]] juce::Rectangle<int> getBodyBounds() const
     {
         auto bounds = getBoundsBetweenHeaderAndFooter();
-        bounds.removeFromBottom(UiHelpers::Layout::defaultLabelHeight);
-        bounds.removeFromBottom(UiHelpers::Layout::defaultPadding);
-        bounds.removeFromTop(UiHelpers::Layout::defaultPadding);
+        bounds.removeFromBottom(UiHelpers::Layout::labelHeight());
+        bounds.removeFromBottom(UiHelpers::Layout::padding());
+        bounds.removeFromTop(UiHelpers::Layout::padding());
         return bounds;
     }
 
     [[nodiscard]] juce::Rectangle<int> getLabelBounds() const
     {
         auto bounds = getBoundsBetweenHeaderAndFooter();
-        return bounds.removeFromBottom(UiHelpers::Layout::defaultLabelHeight);
+        return bounds.removeFromBottom(UiHelpers::Layout::labelHeight());
     }
 
     [[nodiscard]] juce::Rectangle<int> getFooterBounds() const
     {
         auto bounds = getUsableBounds();
-        bounds.removeFromTop(UiHelpers::Layout::defaultHeaderHeight);
-        return bounds.removeFromBottom(UiHelpers::Layout::defaultFooterHeight);
+        bounds.removeFromTop(UiHelpers::Layout::headerHeight());
+        return bounds.removeFromBottom(UiHelpers::Layout::footerHeight());
     }
 
     [[nodiscard]] juce::Rectangle<int> getLfoModFooterBounds() const
     {
         auto bounds = getFooterBounds();
-        bounds.translate(0, UiHelpers::Layout::defaultPadding);
+        bounds.translate(0, UiHelpers::Layout::padding());
         return bounds;
     }
 
@@ -73,8 +73,8 @@ private:
     [[nodiscard]] juce::Rectangle<int> getBoundsBetweenHeaderAndFooter() const
     {
         auto bounds = getUsableBounds();
-        bounds.removeFromTop(UiHelpers::Layout::defaultHeaderHeight);
-        bounds.removeFromBottom(UiHelpers::Layout::defaultFooterHeight);
+        bounds.removeFromTop(UiHelpers::Layout::headerHeight());
+        bounds.removeFromBottom(UiHelpers::Layout::footerHeight());
         return bounds;
     }
 

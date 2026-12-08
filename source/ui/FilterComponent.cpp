@@ -39,11 +39,16 @@ FilterComponent::FilterComponent(Synth0nmsAudioProcessor& audioProcessor, const 
 void FilterComponent::paint(juce::Graphics& graphics)
 {
     graphics.setColour(juce::Colours::darkgrey);
-    graphics.drawRoundedRectangle(getLocalBounds().toFloat(), UiHelpers::Layout::defaultCornerRadius, 1.0);
+    graphics.drawRoundedRectangle(getLocalBounds().toFloat(), UiHelpers::Layout::cornerRadius(), 1.0f);
 }
 
 void FilterComponent::resized()
 {
+    UiHelpers::configureRotarySlider(m_cutoffSlider);
+    UiHelpers::configureHorizontalSlider(m_lfoCutoffModSlider, false);
+    UiHelpers::configureRotarySlider(m_resonanceSlider);
+    UiHelpers::configureHorizontalSlider(m_lfoResModSlider, false);
+
     /*
     ---------------------
     |   TYPE            |
@@ -56,8 +61,8 @@ void FilterComponent::resized()
 
     const auto bounds = getLocalBounds();
     const auto layout = ComponentLayout(bounds.reduced(
-        juce::jmin(UiHelpers::Layout::defaultPadding, bounds.getWidth() / 2),
-        juce::jmin(UiHelpers::Layout::defaultPadding, bounds.getHeight() / 2)), 2);
+        juce::jmin(UiHelpers::Layout::padding(), bounds.getWidth() / 2),
+        juce::jmin(UiHelpers::Layout::padding(), bounds.getHeight() / 2)), 2);
     const auto col1Bounds = layout.getControlBlockBounds(0);
     const auto col2Bounds = layout.getControlBlockBounds(1);
 

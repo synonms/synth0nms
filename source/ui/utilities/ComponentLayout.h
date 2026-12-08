@@ -26,7 +26,7 @@ public:
 
         const int width = juce::jmax(0, m_bounds.getWidth());
         const int padding = m_numColumns > 1
-            ? juce::jmin(UiHelpers::Layout::defaultPadding, width / (m_numColumns - 1))
+            ? juce::jmin(UiHelpers::Layout::padding(), width / (m_numColumns - 1))
             : 0;
         const int columnWidth = (width - padding * (m_numColumns - 1)) / m_numColumns;
 

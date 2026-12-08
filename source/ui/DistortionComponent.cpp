@@ -44,37 +44,41 @@ void DistortionComponent::paint(juce::Graphics& graphics)
 {
     const auto bounds = getLocalBounds().toFloat();
     auto bodyBounds = bounds;
-    bodyBounds.removeFromTop(UiHelpers::Layout::defaultChromeThickness);
+    bodyBounds.removeFromTop(static_cast<float>(UiHelpers::Layout::chromeThickness()));
 
     graphics.fillAll(juce::Colours::darkgrey);
 
     graphics.setColour(juce::Colours::ivory);
-    graphics.fillRoundedRectangle(bodyBounds, UiHelpers::Layout::defaultCornerRadius);
+    graphics.fillRoundedRectangle(bodyBounds, UiHelpers::Layout::cornerRadius());
 
     graphics.setColour(juce::Colours::darkgrey.darker());
-    graphics.drawRoundedRectangle(bounds, UiHelpers::Layout::defaultCornerRadius, 4.0f);
+    graphics.drawRoundedRectangle(bounds, UiHelpers::Layout::cornerRadius(), 4.0f);
 }
 
 void DistortionComponent::resized()
 {
+    UiHelpers::configureRotarySlider(m_driveSlider);
+    UiHelpers::configureRotarySlider(m_inertiaSlider);
+    UiHelpers::configureRotarySlider(m_dryWetSlider);
+
     const auto bounds = getLocalBounds();
     auto titleBounds = bounds;
-    titleBounds.removeFromBottom(bounds.getHeight() - UiHelpers::Layout::defaultChromeThickness);
+    titleBounds.removeFromBottom(bounds.getHeight() - UiHelpers::Layout::chromeThickness());
     auto bodyBounds = bounds;
-    bodyBounds.removeFromTop(UiHelpers::Layout::defaultChromeThickness);
+    bodyBounds.removeFromTop(UiHelpers::Layout::chromeThickness());
 
     const auto layout = ComponentLayout(bodyBounds.reduced(
-        juce::jmin(UiHelpers::Layout::defaultPadding, bodyBounds.getWidth() / 2),
-        juce::jmin(UiHelpers::Layout::defaultPadding, bodyBounds.getHeight() / 2)), 3);
+        juce::jmin(UiHelpers::Layout::padding(), bodyBounds.getWidth() / 2),
+        juce::jmin(UiHelpers::Layout::padding(), bodyBounds.getHeight() / 2)), 3);
     const auto driveBounds = layout.getControlBlockBounds(0);
     const auto inertiaBounds = layout.getControlBlockBounds(1);
     const auto mixBounds = layout.getControlBlockBounds(2);
-    const auto buttonSize = UiHelpers::Layout::defaultChromeThickness
-                          - (UiHelpers::Layout::defaultPadding * 2);
+    const auto buttonSize = UiHelpers::Layout::chromeThickness()
+                          - (UiHelpers::Layout::padding() * 2);
 
     m_isEnabledButton.setBounds(
-        titleBounds.getX() + UiHelpers::Layout::defaultPadding,
-        titleBounds.getY() + UiHelpers::Layout::defaultPadding,
+        titleBounds.getX() + UiHelpers::Layout::padding(),
+        titleBounds.getY() + UiHelpers::Layout::padding(),
         buttonSize,
         buttonSize);
 

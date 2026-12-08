@@ -28,11 +28,13 @@ LfoComponent::LfoComponent(Synth0nmsAudioProcessor& audioProcessor, const std::s
 void LfoComponent::paint(juce::Graphics& graphics)
 {
     graphics.setColour(juce::Colours::darkgrey);
-    graphics.drawRoundedRectangle(getLocalBounds().toFloat(), UiHelpers::Layout::defaultCornerRadius, 1.0);
+    graphics.drawRoundedRectangle(getLocalBounds().toFloat(), UiHelpers::Layout::cornerRadius(), 1.0f);
 }
 
 void LfoComponent::resized()
 {
+    UiHelpers::configureRotarySlider(m_frequencySlider);
+
     /*
     ------------
     | WAVEFORM |
@@ -45,8 +47,8 @@ void LfoComponent::resized()
 
     const auto bounds = getLocalBounds();
     const auto layout = ComponentLayout(bounds.reduced(
-        juce::jmin(UiHelpers::Layout::defaultPadding, bounds.getWidth() / 2),
-        juce::jmin(UiHelpers::Layout::defaultPadding, bounds.getHeight() / 2)), 1);
+        juce::jmin(UiHelpers::Layout::padding(), bounds.getWidth() / 2),
+        juce::jmin(UiHelpers::Layout::padding(), bounds.getHeight() / 2)), 1);
     const auto col1Bounds = layout.getControlBlockBounds(0);
 
     m_waveformComboBox.setBounds(col1Bounds.getHeaderBounds());

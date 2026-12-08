@@ -86,10 +86,27 @@ void checkInvalidColumns()
     require(layout.getControlBlockBounds(3).getHeaderBounds().isEmpty(), "Out-of-range column index must be rejected");
 #endif
 }
+
+void checkScaling()
+{
+    UiHelpers::Window::setSize(
+        UiHelpers::Window::defaultWidth / 2,
+        (UiHelpers::Window::defaultHeight * 3) / 4);
+
+    require(UiHelpers::Window::getHorizontalScale() == 0.5f, "Horizontal window scale");
+    require(UiHelpers::Window::getVerticalScale() == 0.75f, "Vertical window scale");
+    require(UiHelpers::Layout::padding() == 5, "Padding uses the limiting window scale");
+    require(UiHelpers::Layout::headerHeight() == 22, "Vertical sizes use the vertical window scale");
+    require(UiHelpers::Controls::RotarySlider::width() == 40, "Control widths use the horizontal window scale");
+    require(UiHelpers::Controls::RotarySlider::height() == 90, "Control heights use the vertical window scale");
+
+    UiHelpers::Window::setSize(UiHelpers::Window::defaultWidth, UiHelpers::Window::defaultHeight);
+}
 }
 
 int main()
 {
+    checkScaling();
     checkColumns();
     checkSmallBounds();
     checkInvalidColumns();

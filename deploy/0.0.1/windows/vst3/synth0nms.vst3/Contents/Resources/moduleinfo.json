@@ -13,7 +13,7 @@
   },
   "Classes": [
     {
-      "CID": "ABCDEF019182FAEB4D616E7548727A70",
+      "CID": "ABCDEF019182FAEB4D616E754F75666A",
       "Category": "Audio Module Class",
       "Name": "synth0nms",
       "Vendor": "Candidate Studio",
@@ -29,7 +29,7 @@
       ],
     },
     {
-      "CID": "ABCDEF011234ABCD4D616E7548727A70",
+      "CID": "ABCDEF011234ABCD4D616E754F75666A",
       "Category": "Component Controller Class",
       "Name": "synth0nms",
       "Vendor": "Candidate Studio",

@@ -32,6 +32,6 @@ void Synth0nmsAudioProcessorEditor::paint (juce::Graphics& graphics)
 
 void Synth0nmsAudioProcessorEditor::resized()
 {
+    UiHelpers::Window::setSize(getWidth(), getHeight());
     m_synthesiserComponent.setBounds(getLocalBounds());
 }
-
