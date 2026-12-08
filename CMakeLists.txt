@@ -137,7 +137,7 @@ if(SYNTH0NMS_BUILD_TESTS)
     target_link_libraries(LfoModulationTests PRIVATE ${TARGET} juce::juce_audio_utils juce::juce_dsp juce::juce_recommended_config_flags)
     add_test(NAME LfoModulationTests COMMAND LfoModulationTests)
 
-    add_executable(LayoutTests tests/LayoutTests.cpp source/ui/UiHelpers.cpp)
+    add_executable(LayoutTests tests/LayoutTests.cpp source/ui/Synth0nmsLookAndFeel.cpp)
     target_include_directories(LayoutTests PRIVATE source)
     target_compile_definitions(LayoutTests PRIVATE JUCE_DISABLE_ASSERTIONS=1)
     target_link_libraries(LayoutTests PRIVATE juce::juce_gui_basics juce::juce_recommended_config_flags)

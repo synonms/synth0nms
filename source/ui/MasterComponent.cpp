@@ -1,24 +1,24 @@
 #include "MasterComponent.h"
 
 #include "BinaryData.h"
-#include "UiHelpers.h"
+#include "Synth0nmsLookAndFeel.h"
 #include "utilities/ComponentLayout.h"
 
 MasterComponent::MasterComponent(Synth0nmsAudioProcessor& audioProcessor)
     : m_meterComponent(audioProcessor)
 {
-    UiHelpers::configureTitleLabel(m_titleLabel);
+    Synth0nmsLookAndFeel::configureTitleLabel(m_titleLabel);
     addAndMakeVisible(m_titleLabel);
 
-    UiHelpers::configureHorizontalSlider(m_gainSlider, false);
+    Synth0nmsLookAndFeel::configureHorizontalSlider(m_gainSlider, false);
     addAndMakeVisible(m_gainSlider);
 
-    UiHelpers::configureLabel(m_gainLabel);
+    Synth0nmsLookAndFeel::configureLabel(m_gainLabel);
     addAndMakeVisible(m_gainLabel);
 
-    UiHelpers::configureLabel(m_leftMeterLabel);
+    Synth0nmsLookAndFeel::configureLabel(m_leftMeterLabel);
     addAndMakeVisible(m_leftMeterLabel);
-    UiHelpers::configureLabel(m_rightMeterLabel);
+    Synth0nmsLookAndFeel::configureLabel(m_rightMeterLabel);
     addAndMakeVisible(m_rightMeterLabel);
 
     addAndMakeVisible(m_meterComponent);
@@ -32,15 +32,15 @@ void MasterComponent::paint(juce::Graphics& graphics)
 {
     const auto bounds = getLocalBounds().toFloat();
     auto bodyBounds = bounds;
-    bodyBounds.removeFromTop(static_cast<float>(UiHelpers::Layout::chromeThickness()));
+    bodyBounds.removeFromTop(static_cast<float>(Synth0nmsLookAndFeel::Layout::chromeThickness()));
 
     graphics.fillAll(juce::Colours::darkgrey);
 
     graphics.setColour(juce::Colours::ivory);
-    graphics.fillRoundedRectangle(bodyBounds, UiHelpers::Layout::cornerRadius());
+    graphics.fillRoundedRectangle(bodyBounds, Synth0nmsLookAndFeel::Layout::cornerRadius());
 
     graphics.setColour(juce::Colours::darkgrey.darker());
-    graphics.drawRoundedRectangle(bounds, UiHelpers::Layout::cornerRadius(), 4.0f);
+    graphics.drawRoundedRectangle(bounds, Synth0nmsLookAndFeel::Layout::cornerRadius(), 4.0f);
 
     const auto columnWidth = bounds.getWidth() / 3;
 
@@ -60,9 +60,9 @@ void MasterComponent::resized()
 
     const auto bounds = getLocalBounds();
     auto titleBounds = bounds;
-    titleBounds.removeFromBottom(bounds.getHeight() - UiHelpers::Layout::chromeThickness());
+    titleBounds.removeFromBottom(bounds.getHeight() - Synth0nmsLookAndFeel::Layout::chromeThickness());
     auto bodyBounds = bounds;
-    bodyBounds.removeFromTop(UiHelpers::Layout::chromeThickness());
+    bodyBounds.removeFromTop(Synth0nmsLookAndFeel::Layout::chromeThickness());
     auto labelBounds = bodyBounds.removeFromLeft(bodyBounds.getWidth() / 3);
     const auto rowHeight = bodyBounds.getHeight() / 3;
 

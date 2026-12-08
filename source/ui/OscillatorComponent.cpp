@@ -1,6 +1,6 @@
 #include "OscillatorComponent.h"
 
-#include "UiHelpers.h"
+#include "Synth0nmsLookAndFeel.h"
 #include "utilities/ComponentLayout.h"
 #include "utilities/ControlBlockLayout.h"
 
@@ -12,17 +12,17 @@ OscillatorComponent::OscillatorComponent(Synth0nmsAudioProcessor& audioProcessor
     addAndMakeVisible(m_waveformAComboBox);
     addAndMakeVisible(m_waveformBComboBox);
 
-    UiHelpers::configureVerticalBarSlider(m_waveformBlendSlider, false);
+    Synth0nmsLookAndFeel::configureVerticalBarSlider(m_waveformBlendSlider, false);
     m_waveformBlendSlider.setTitle("lfo");
     addAndMakeVisible(m_waveformBlendSlider);
 
-    UiHelpers::configureRotarySlider(m_detuneSlider);
+    Synth0nmsLookAndFeel::configureRotarySlider(m_detuneSlider);
     addAndMakeVisible(m_detuneSlider);
 
-    UiHelpers::configureLabel(m_detuneLabel);
+    Synth0nmsLookAndFeel::configureLabel(m_detuneLabel);
     addAndMakeVisible(m_detuneLabel);
 
-    UiHelpers::configureHorizontalSlider(m_lfoFreqModDepthSlider, false);
+    Synth0nmsLookAndFeel::configureHorizontalSlider(m_lfoFreqModDepthSlider, false);
     addAndMakeVisible(m_lfoFreqModDepthSlider);
 
     Synth0nmsState& state = audioProcessor.getState();
@@ -37,14 +37,14 @@ OscillatorComponent::OscillatorComponent(Synth0nmsAudioProcessor& audioProcessor
 void OscillatorComponent::paint(juce::Graphics& graphics)
 {
     graphics.setColour(juce::Colours::darkgrey);
-    graphics.drawRoundedRectangle(getLocalBounds().toFloat(), UiHelpers::Layout::cornerRadius(), 1.0f);
+    graphics.drawRoundedRectangle(getLocalBounds().toFloat(), Synth0nmsLookAndFeel::Layout::cornerRadius(), 1.0f);
 }
 
 void OscillatorComponent::resized()
 {
-    UiHelpers::configureVerticalBarSlider(m_waveformBlendSlider, false);
-    UiHelpers::configureRotarySlider(m_detuneSlider);
-    UiHelpers::configureHorizontalSlider(m_lfoFreqModDepthSlider, false);
+    Synth0nmsLookAndFeel::configureVerticalBarSlider(m_waveformBlendSlider, false);
+    Synth0nmsLookAndFeel::configureRotarySlider(m_detuneSlider);
+    Synth0nmsLookAndFeel::configureHorizontalSlider(m_lfoFreqModDepthSlider, false);
 
     /*
     -------------------
@@ -58,8 +58,8 @@ void OscillatorComponent::resized()
 
     const auto bounds = getLocalBounds();
     const auto layout = ComponentLayout(bounds.reduced(
-        juce::jmin(UiHelpers::Layout::padding(), bounds.getWidth() / 2),
-        juce::jmin(UiHelpers::Layout::padding(), bounds.getHeight() / 2)), 2);
+        juce::jmin(Synth0nmsLookAndFeel::Layout::padding(), bounds.getWidth() / 2),
+        juce::jmin(Synth0nmsLookAndFeel::Layout::padding(), bounds.getHeight() / 2)), 2);
     const auto col1Bounds = layout.getControlBlockBounds(0);
     const auto col2Bounds = layout.getControlBlockBounds(1);
 

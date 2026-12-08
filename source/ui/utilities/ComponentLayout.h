@@ -3,7 +3,7 @@
 #include <juce_graphics/juce_graphics.h>
 
 #include "ControlBlockLayout.h"
-#include "../UiHelpers.h"
+#include "../Synth0nmsLookAndFeel.h"
 
 class ComponentLayout
 {
@@ -26,7 +26,7 @@ public:
 
         const int width = juce::jmax(0, m_bounds.getWidth());
         const int padding = m_numColumns > 1
-            ? juce::jmin(UiHelpers::Layout::padding(), width / (m_numColumns - 1))
+            ? juce::jmin(Synth0nmsLookAndFeel::Layout::padding(), width / (m_numColumns - 1))
             : 0;
         const int columnWidth = (width - padding * (m_numColumns - 1)) / m_numColumns;
 

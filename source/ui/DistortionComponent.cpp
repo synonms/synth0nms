@@ -1,31 +1,31 @@
 #include "DistortionComponent.h"
 
-#include "UiHelpers.h"
+#include "Synth0nmsLookAndFeel.h"
 #include "utilities/ComponentLayout.h"
 
 DistortionComponent::DistortionComponent(Synth0nmsAudioProcessor& audioProcessor)
 {
-    UiHelpers::configureToggleButton(m_isEnabledButton, "O");
+    Synth0nmsLookAndFeel::configureToggleButton(m_isEnabledButton, "O");
     m_isEnabledButton.setToggleState(false, juce::dontSendNotification);
     addAndMakeVisible(m_isEnabledButton);
 
-    UiHelpers::configureTitleLabel(m_titleLabel);
+    Synth0nmsLookAndFeel::configureTitleLabel(m_titleLabel);
     m_titleLabel.setInterceptsMouseClicks(false, false);
     addAndMakeVisible(m_titleLabel);
 
-    UiHelpers::configureRotarySlider(m_driveSlider);
+    Synth0nmsLookAndFeel::configureRotarySlider(m_driveSlider);
     addAndMakeVisible(m_driveSlider);
-    UiHelpers::configureLabel(m_driveLabel);
+    Synth0nmsLookAndFeel::configureLabel(m_driveLabel);
     addAndMakeVisible(m_driveLabel);
 
-    UiHelpers::configureRotarySlider(m_inertiaSlider);
+    Synth0nmsLookAndFeel::configureRotarySlider(m_inertiaSlider);
     addAndMakeVisible(m_inertiaSlider);
-    UiHelpers::configureLabel(m_inertiaLabel);
+    Synth0nmsLookAndFeel::configureLabel(m_inertiaLabel);
     addAndMakeVisible(m_inertiaLabel);
 
-    UiHelpers::configureRotarySlider(m_dryWetSlider);
+    Synth0nmsLookAndFeel::configureRotarySlider(m_dryWetSlider);
     addAndMakeVisible(m_dryWetSlider);
-    UiHelpers::configureLabel(m_dryWetLabel);
+    Synth0nmsLookAndFeel::configureLabel(m_dryWetLabel);
     addAndMakeVisible(m_dryWetLabel);
 
     Synth0nmsState& state = audioProcessor.getState();
@@ -44,41 +44,41 @@ void DistortionComponent::paint(juce::Graphics& graphics)
 {
     const auto bounds = getLocalBounds().toFloat();
     auto bodyBounds = bounds;
-    bodyBounds.removeFromTop(static_cast<float>(UiHelpers::Layout::chromeThickness()));
+    bodyBounds.removeFromTop(static_cast<float>(Synth0nmsLookAndFeel::Layout::chromeThickness()));
 
     graphics.fillAll(juce::Colours::darkgrey);
 
     graphics.setColour(juce::Colours::ivory);
-    graphics.fillRoundedRectangle(bodyBounds, UiHelpers::Layout::cornerRadius());
+    graphics.fillRoundedRectangle(bodyBounds, Synth0nmsLookAndFeel::Layout::cornerRadius());
 
     graphics.setColour(juce::Colours::darkgrey.darker());
-    graphics.drawRoundedRectangle(bounds, UiHelpers::Layout::cornerRadius(), 4.0f);
+    graphics.drawRoundedRectangle(bounds, Synth0nmsLookAndFeel::Layout::cornerRadius(), 4.0f);
 }
 
 void DistortionComponent::resized()
 {
-    UiHelpers::configureRotarySlider(m_driveSlider);
-    UiHelpers::configureRotarySlider(m_inertiaSlider);
-    UiHelpers::configureRotarySlider(m_dryWetSlider);
+    Synth0nmsLookAndFeel::configureRotarySlider(m_driveSlider);
+    Synth0nmsLookAndFeel::configureRotarySlider(m_inertiaSlider);
+    Synth0nmsLookAndFeel::configureRotarySlider(m_dryWetSlider);
 
     const auto bounds = getLocalBounds();
     auto titleBounds = bounds;
-    titleBounds.removeFromBottom(bounds.getHeight() - UiHelpers::Layout::chromeThickness());
+    titleBounds.removeFromBottom(bounds.getHeight() - Synth0nmsLookAndFeel::Layout::chromeThickness());
     auto bodyBounds = bounds;
-    bodyBounds.removeFromTop(UiHelpers::Layout::chromeThickness());
+    bodyBounds.removeFromTop(Synth0nmsLookAndFeel::Layout::chromeThickness());
 
     const auto layout = ComponentLayout(bodyBounds.reduced(
-        juce::jmin(UiHelpers::Layout::padding(), bodyBounds.getWidth() / 2),
-        juce::jmin(UiHelpers::Layout::padding(), bodyBounds.getHeight() / 2)), 3);
+        juce::jmin(Synth0nmsLookAndFeel::Layout::padding(), bodyBounds.getWidth() / 2),
+        juce::jmin(Synth0nmsLookAndFeel::Layout::padding(), bodyBounds.getHeight() / 2)), 3);
     const auto driveBounds = layout.getControlBlockBounds(0);
     const auto inertiaBounds = layout.getControlBlockBounds(1);
     const auto mixBounds = layout.getControlBlockBounds(2);
-    const auto buttonSize = UiHelpers::Layout::chromeThickness()
-                          - (UiHelpers::Layout::padding() * 2);
+    const auto buttonSize = Synth0nmsLookAndFeel::Layout::chromeThickness()
+                          - (Synth0nmsLookAndFeel::Layout::padding() * 2);
 
     m_isEnabledButton.setBounds(
-        titleBounds.getX() + UiHelpers::Layout::padding(),
-        titleBounds.getY() + UiHelpers::Layout::padding(),
+        titleBounds.getX() + Synth0nmsLookAndFeel::Layout::padding(),
+        titleBounds.getY() + Synth0nmsLookAndFeel::Layout::padding(),
         buttonSize,
         buttonSize);
 

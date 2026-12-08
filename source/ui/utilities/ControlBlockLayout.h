@@ -2,7 +2,7 @@
 
 #include <juce_graphics/juce_graphics.h>
 
-#include "../UiHelpers.h"
+#include "../Synth0nmsLookAndFeel.h"
 
 class ControlBlockLayout
 {
@@ -20,7 +20,7 @@ public:
     [[nodiscard]] juce::Rectangle<int> getHeaderBounds() const
     {
         auto bounds = getUsableBounds();
-        return bounds.removeFromTop(UiHelpers::Layout::headerHeight());
+        return bounds.removeFromTop(Synth0nmsLookAndFeel::Layout::headerHeight());
     }
 
     /*
@@ -29,38 +29,38 @@ public:
     [[nodiscard]] juce::Rectangle<int> getFullBodyBounds() const
     {
         auto bounds = getBoundsBetweenHeaderAndFooter();
-        const auto availablePadding = juce::jmax(0, bounds.getHeight() - UiHelpers::Layout::labelHeight());
-        bounds.removeFromTop(juce::jmin(UiHelpers::Layout::padding(), availablePadding));
-        bounds.removeFromBottom(juce::jmin(UiHelpers::Layout::padding(), availablePadding));
+        const auto availablePadding = juce::jmax(0, bounds.getHeight() - Synth0nmsLookAndFeel::Layout::labelHeight());
+        bounds.removeFromTop(juce::jmin(Synth0nmsLookAndFeel::Layout::padding(), availablePadding));
+        bounds.removeFromBottom(juce::jmin(Synth0nmsLookAndFeel::Layout::padding(), availablePadding));
         return bounds;
     }
 
     [[nodiscard]] juce::Rectangle<int> getBodyBounds() const
     {
         auto bounds = getBoundsBetweenHeaderAndFooter();
-        bounds.removeFromBottom(UiHelpers::Layout::labelHeight());
-        bounds.removeFromBottom(UiHelpers::Layout::padding());
-        bounds.removeFromTop(UiHelpers::Layout::padding());
+        bounds.removeFromBottom(Synth0nmsLookAndFeel::Layout::labelHeight());
+        bounds.removeFromBottom(Synth0nmsLookAndFeel::Layout::padding());
+        bounds.removeFromTop(Synth0nmsLookAndFeel::Layout::padding());
         return bounds;
     }
 
     [[nodiscard]] juce::Rectangle<int> getLabelBounds() const
     {
         auto bounds = getBoundsBetweenHeaderAndFooter();
-        return bounds.removeFromBottom(UiHelpers::Layout::labelHeight());
+        return bounds.removeFromBottom(Synth0nmsLookAndFeel::Layout::labelHeight());
     }
 
     [[nodiscard]] juce::Rectangle<int> getFooterBounds() const
     {
         auto bounds = getUsableBounds();
-        bounds.removeFromTop(UiHelpers::Layout::headerHeight());
-        return bounds.removeFromBottom(UiHelpers::Layout::footerHeight());
+        bounds.removeFromTop(Synth0nmsLookAndFeel::Layout::headerHeight());
+        return bounds.removeFromBottom(Synth0nmsLookAndFeel::Layout::footerHeight());
     }
 
     [[nodiscard]] juce::Rectangle<int> getLfoModFooterBounds() const
     {
         auto bounds = getFooterBounds();
-        bounds.translate(0, UiHelpers::Layout::padding());
+        bounds.translate(0, Synth0nmsLookAndFeel::Layout::padding());
         return bounds;
     }
 
@@ -73,8 +73,8 @@ private:
     [[nodiscard]] juce::Rectangle<int> getBoundsBetweenHeaderAndFooter() const
     {
         auto bounds = getUsableBounds();
-        bounds.removeFromTop(UiHelpers::Layout::headerHeight());
-        bounds.removeFromBottom(UiHelpers::Layout::footerHeight());
+        bounds.removeFromTop(Synth0nmsLookAndFeel::Layout::headerHeight());
+        bounds.removeFromBottom(Synth0nmsLookAndFeel::Layout::footerHeight());
         return bounds;
     }
 

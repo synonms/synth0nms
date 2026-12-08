@@ -1,6 +1,6 @@
 #include "FilterComponent.h"
 
-#include "UiHelpers.h"
+#include "Synth0nmsLookAndFeel.h"
 #include "utilities/ComponentLayout.h"
 
 FilterComponent::FilterComponent(Synth0nmsAudioProcessor& audioProcessor, const std::string& parameterPrefix)
@@ -9,22 +9,22 @@ FilterComponent::FilterComponent(Synth0nmsAudioProcessor& audioProcessor, const 
     m_filterTypeComboBox.addItemList(filterTypes, 1);
     addAndMakeVisible(m_filterTypeComboBox);
 
-    UiHelpers::configureRotarySlider(m_cutoffSlider);
+    Synth0nmsLookAndFeel::configureRotarySlider(m_cutoffSlider);
     addAndMakeVisible(m_cutoffSlider);
 
-    UiHelpers::configureLabel(m_cutoffLabel);
+    Synth0nmsLookAndFeel::configureLabel(m_cutoffLabel);
     addAndMakeVisible(m_cutoffLabel);
 
-    UiHelpers::configureHorizontalSlider(m_lfoCutoffModSlider, false);
+    Synth0nmsLookAndFeel::configureHorizontalSlider(m_lfoCutoffModSlider, false);
     addAndMakeVisible(m_lfoCutoffModSlider);
 
-    UiHelpers::configureRotarySlider(m_resonanceSlider);
+    Synth0nmsLookAndFeel::configureRotarySlider(m_resonanceSlider);
     addAndMakeVisible(m_resonanceSlider);
 
-    UiHelpers::configureLabel(m_resonanceLabel);
+    Synth0nmsLookAndFeel::configureLabel(m_resonanceLabel);
     addAndMakeVisible(m_resonanceLabel);
 
-    UiHelpers::configureHorizontalSlider(m_lfoResModSlider, false);
+    Synth0nmsLookAndFeel::configureHorizontalSlider(m_lfoResModSlider, false);
     addAndMakeVisible(m_lfoResModSlider);
 
     Synth0nmsState& state = audioProcessor.getState();
@@ -39,15 +39,15 @@ FilterComponent::FilterComponent(Synth0nmsAudioProcessor& audioProcessor, const 
 void FilterComponent::paint(juce::Graphics& graphics)
 {
     graphics.setColour(juce::Colours::darkgrey);
-    graphics.drawRoundedRectangle(getLocalBounds().toFloat(), UiHelpers::Layout::cornerRadius(), 1.0f);
+    graphics.drawRoundedRectangle(getLocalBounds().toFloat(), Synth0nmsLookAndFeel::Layout::cornerRadius(), 1.0f);
 }
 
 void FilterComponent::resized()
 {
-    UiHelpers::configureRotarySlider(m_cutoffSlider);
-    UiHelpers::configureHorizontalSlider(m_lfoCutoffModSlider, false);
-    UiHelpers::configureRotarySlider(m_resonanceSlider);
-    UiHelpers::configureHorizontalSlider(m_lfoResModSlider, false);
+    Synth0nmsLookAndFeel::configureRotarySlider(m_cutoffSlider);
+    Synth0nmsLookAndFeel::configureHorizontalSlider(m_lfoCutoffModSlider, false);
+    Synth0nmsLookAndFeel::configureRotarySlider(m_resonanceSlider);
+    Synth0nmsLookAndFeel::configureHorizontalSlider(m_lfoResModSlider, false);
 
     /*
     ---------------------
@@ -61,8 +61,8 @@ void FilterComponent::resized()
 
     const auto bounds = getLocalBounds();
     const auto layout = ComponentLayout(bounds.reduced(
-        juce::jmin(UiHelpers::Layout::padding(), bounds.getWidth() / 2),
-        juce::jmin(UiHelpers::Layout::padding(), bounds.getHeight() / 2)), 2);
+        juce::jmin(Synth0nmsLookAndFeel::Layout::padding(), bounds.getWidth() / 2),
+        juce::jmin(Synth0nmsLookAndFeel::Layout::padding(), bounds.getHeight() / 2)), 2);
     const auto col1Bounds = layout.getControlBlockBounds(0);
     const auto col2Bounds = layout.getControlBlockBounds(1);
 

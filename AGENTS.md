@@ -95,7 +95,7 @@ Each child component is laid out as a row of control blocks where each block con
   </tr>
 </table>
 
-`ComponentLayout` lays out a series of `ControlBlockLayout` objects for a given component and provides calculated bounds the consumer can use to resize its controls. Default sizes for the various sections and controls are provided in `UiHelpers`. Generally, the Header contains special controls like buttons, Body contains the core control like a rotary slider, Label contains human-readable labels and the footer contains other special controls like LFO modulation sliders.
+`ComponentLayout` lays out a series of `ControlBlockLayout` objects for a given component and provides calculated bounds the consumer can use to resize its controls. Default and scaled sizes for the various sections and controls are provided by `Synth0nmsLookAndFeel`. Generally, the Header contains special controls like buttons, Body contains the core control like a rotary slider, Label contains human-readable labels and the footer contains other special controls like LFO modulation sliders.
 
 ## Planned features
 
@@ -105,4 +105,3 @@ Each child component is laid out as a row of control blocks where each block con
   - Reverb
   - Chorus
   - Tremelo
-

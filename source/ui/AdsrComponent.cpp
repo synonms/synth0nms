@@ -1,32 +1,32 @@
 #include "AdsrComponent.h"
 
-#include "UiHelpers.h"
+#include "Synth0nmsLookAndFeel.h"
 #include "utilities/ComponentLayout.h"
 
 AdsrComponent::AdsrComponent(Synth0nmsAudioProcessor& audioProcessor, const juce::String& parameterPrefix)
 {
-    UiHelpers::configureVerticalSlider(m_attackSlider);
+    Synth0nmsLookAndFeel::configureVerticalSlider(m_attackSlider);
     addAndMakeVisible(m_attackSlider);
 
-    UiHelpers::configureLabel(m_attackLabel);
+    Synth0nmsLookAndFeel::configureLabel(m_attackLabel);
     addAndMakeVisible(m_attackLabel);
 
-    UiHelpers::configureVerticalSlider(m_decaySlider);
+    Synth0nmsLookAndFeel::configureVerticalSlider(m_decaySlider);
     addAndMakeVisible(m_decaySlider);
 
-    UiHelpers::configureLabel(m_decayLabel);
+    Synth0nmsLookAndFeel::configureLabel(m_decayLabel);
     addAndMakeVisible(m_decayLabel);
 
-    UiHelpers::configureVerticalSlider(m_sustainSlider);
+    Synth0nmsLookAndFeel::configureVerticalSlider(m_sustainSlider);
     addAndMakeVisible(m_sustainSlider);
 
-    UiHelpers::configureLabel(m_sustainLabel);
+    Synth0nmsLookAndFeel::configureLabel(m_sustainLabel);
     addAndMakeVisible(m_sustainLabel);
 
-    UiHelpers::configureVerticalSlider(m_releaseSlider);
+    Synth0nmsLookAndFeel::configureVerticalSlider(m_releaseSlider);
     addAndMakeVisible(m_releaseSlider);
 
-    UiHelpers::configureLabel(m_releaseLabel);
+    Synth0nmsLookAndFeel::configureLabel(m_releaseLabel);
     addAndMakeVisible(m_releaseLabel);
 
     Synth0nmsState& state = audioProcessor.getState();
@@ -40,20 +40,20 @@ AdsrComponent::AdsrComponent(Synth0nmsAudioProcessor& audioProcessor, const juce
 void AdsrComponent::paint(juce::Graphics& graphics)
 {
     graphics.setColour(juce::Colours::darkgrey);
-    graphics.drawRoundedRectangle(getLocalBounds().toFloat(), UiHelpers::Layout::cornerRadius(), 1.0f);
+    graphics.drawRoundedRectangle(getLocalBounds().toFloat(), Synth0nmsLookAndFeel::Layout::cornerRadius(), 1.0f);
 }
 
 void AdsrComponent::resized()
 {
-    UiHelpers::configureVerticalSlider(m_attackSlider);
-    UiHelpers::configureVerticalSlider(m_decaySlider);
-    UiHelpers::configureVerticalSlider(m_sustainSlider);
-    UiHelpers::configureVerticalSlider(m_releaseSlider);
+    Synth0nmsLookAndFeel::configureVerticalSlider(m_attackSlider);
+    Synth0nmsLookAndFeel::configureVerticalSlider(m_decaySlider);
+    Synth0nmsLookAndFeel::configureVerticalSlider(m_sustainSlider);
+    Synth0nmsLookAndFeel::configureVerticalSlider(m_releaseSlider);
 
     const auto bounds = getLocalBounds();
     const auto layout = ComponentLayout(bounds.reduced(
-        juce::jmin(UiHelpers::Layout::padding(), bounds.getWidth() / 2),
-        juce::jmin(UiHelpers::Layout::padding(), bounds.getHeight() / 2)), 4);
+        juce::jmin(Synth0nmsLookAndFeel::Layout::padding(), bounds.getWidth() / 2),
+        juce::jmin(Synth0nmsLookAndFeel::Layout::padding(), bounds.getHeight() / 2)), 4);
     const auto col1Bounds = layout.getControlBlockBounds(0);
     const auto col2Bounds = layout.getControlBlockBounds(1);
     const auto col3Bounds = layout.getControlBlockBounds(2);
