@@ -73,6 +73,41 @@ target_include_directories(${TARGET} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/modules/JUCE/modules
 )
 
+set(SYNTH0NMS_DEPLOY_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/deploy" CACHE PATH
+    "Root directory for release deployment artefacts")
+
+if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
+    set(SYNTH0NMS_DEPLOY_OS "windows")
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
+    set(SYNTH0NMS_DEPLOY_OS "macos")
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    set(SYNTH0NMS_DEPLOY_OS "linux")
+else()
+    string(TOLOWER "${CMAKE_SYSTEM_NAME}" SYNTH0NMS_DEPLOY_OS)
+endif()
+
+foreach(FORMAT IN LISTS FORMATS)
+    set(FORMAT_TARGET "${TARGET}_${FORMAT}")
+
+    if(TARGET "${FORMAT_TARGET}")
+        string(TOLOWER "${FORMAT}" DEPLOY_FORMAT)
+        get_target_property(ARTEFACT "${FORMAT_TARGET}" JUCE_PLUGIN_ARTEFACT_FILE)
+
+        if(NOT ARTEFACT)
+            message(FATAL_ERROR "JUCE did not set an artefact path for ${FORMAT_TARGET}")
+        endif()
+
+        add_custom_command(TARGET "${FORMAT_TARGET}" POST_BUILD
+            COMMAND "${CMAKE_COMMAND}"
+                "-DSOURCE=${ARTEFACT}"
+                "-DDESTINATION=${SYNTH0NMS_DEPLOY_ROOT}/${CURRENT_VERSION}/${SYNTH0NMS_DEPLOY_OS}/${DEPLOY_FORMAT}"
+                "-DBUILD_CONFIG=$<CONFIG>"
+                -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/DeployArtifact.cmake"
+            COMMENT "Deploying ${FORMAT} artefact for ${SYNTH0NMS_DEPLOY_OS} (${CURRENT_VERSION})"
+            VERBATIM)
+    endif()
+endforeach()
+
 option(SYNTH0NMS_BUILD_TESTS "Build regression tests" OFF)
 if(SYNTH0NMS_BUILD_TESTS)
     enable_testing()

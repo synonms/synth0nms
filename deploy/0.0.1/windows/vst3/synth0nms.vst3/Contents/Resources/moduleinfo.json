@@ -1,0 +1,48 @@
+{
+  "Name": "synth0nms",
+  "Version": "0.0.1",
+  "Factory Info": {
+    "Vendor": "Candidate Studio",
+    "URL": "",
+    "E-Mail": "",
+    "Flags": {
+      "Unicode": true,
+      "Classes Discardable": false,
+      "Component Non Discardable": false,
+    },
+  },
+  "Classes": [
+    {
+      "CID": "ABCDEF019182FAEB4D616E7548727A70",
+      "Category": "Audio Module Class",
+      "Name": "synth0nms",
+      "Vendor": "Candidate Studio",
+      "Version": "0.0.1",
+      "SDKVersion": "VST 3.8.0",
+      "Sub Categories": [
+        "Instrument",
+        "Synth",
+      ],
+      "Class Flags": 2,
+      "Cardinality": 2147483647,
+      "Snapshots": [
+      ],
+    },
+    {
+      "CID": "ABCDEF011234ABCD4D616E7548727A70",
+      "Category": "Component Controller Class",
+      "Name": "synth0nms",
+      "Vendor": "Candidate Studio",
+      "Version": "0.0.1",
+      "SDKVersion": "VST 3.8.0",
+      "Sub Categories": [
+        "Instrument",
+        "Synth",
+      ],
+      "Class Flags": 2,
+      "Cardinality": 2147483647,
+      "Snapshots": [
+      ],
+    },
+  ],
+}
